@@ -287,13 +287,13 @@ function PresetSaveSection({ clip }: { clip: Clip }) {
 
 /** 上書きするプリセットを見本付きで選ぶ */
 function OverwritePicker({ mine, overrides, onPick, onClose }: { mine: UserTextPreset[]; overrides: Record<string, { savedAt: number }>; onPick: (id: string) => void; onClose: () => void }) {
-  const [cat, setCat] = useState<'mine' | 'ymm4' | 'other'>(mine.length ? 'mine' : 'ymm4');
-  const items = cat === 'mine' ? mine.map(userPresetToPreset) : PRESETS.filter((p) => p.kind === 'text' && (cat === 'ymm4' ? p.category === 'ymm4' : p.category !== 'ymm4'));
+  const [cat, setCat] = useState<'mine' | 'fav' | 'other'>(mine.length ? 'mine' : 'fav');
+  const items = cat === 'mine' ? mine.map(userPresetToPreset) : PRESETS.filter((p) => p.kind === 'text' && (cat === 'fav' ? p.category === 'fav' : p.category !== 'fav'));
   return (
     <div className="dialog-backdrop" onClick={onClose}>
       <div className="dialog picker" role="dialog" aria-modal="true" aria-label="上書きするプリセットを選ぶ" onClick={(e) => e.stopPropagation()}>
         <h3>上書きするプリセットを選ぶ</h3>
-        <Chips value={cat} options={[['mine', 'マイプリセット'], ['ymm4', 'YMM4テンプレ'], ['other', 'その他のテロップ']]} onChange={setCat} />
+        <Chips value={cat} options={[['mine', 'マイプリセット'], ['fav', 'お気に入り'], ['other', 'その他のテロップ']]} onChange={setCat} />
         {items.length === 0 ? (
           <p className="hint">まだありません。「新しいプリセットとして保存」で作れます。</p>
         ) : (

@@ -1,4 +1,5 @@
-// 「YMM4テンプレ」: ゆっくりMovieMaker4 で定番のテキストテンプレート (39 種類) を再現したテロップ
+// 「お気に入り」: 利用者が選んだ 39 種類のテロップデザイン
+// ID (fav 用の固定 ID) は、端末に保存済みの上書き内容と対応させるため変更しないこと
 import type { Fill, Stroke, TextStyle } from '../model/types';
 import { defaultTextStyle } from '../model/defaults';
 
@@ -48,7 +49,7 @@ function style(o: Opt): TextStyle {
   return s;
 }
 
-export interface YmmTemplate {
+export interface FavoriteTemplate {
   id: string;
   name: string;
   style: TextStyle;
@@ -101,4 +102,4 @@ const T: [string, Opt][] = [
   ['桃金の行書', { font: 'calli', size: 92, fill: grad('#fff4e8', '#ffc080', '#ff9a00'), glow: ['#ff7a00', 8, 0.6] }],
 ];
 
-export const YMM4_TEMPLATES: YmmTemplate[] = T.map(([name, o], i) => ({ id: `ymm4-${String(i + 1).padStart(2, '0')}`, name: `${String(i + 1).padStart(2, '0')} ${name}`, style: style(o) }));
+export const FAVORITE_TEMPLATES: FavoriteTemplate[] = T.map(([name, o], i) => ({ id: `ymm4-${String(i + 1).padStart(2, '0')}`, name: `${String(i + 1).padStart(2, '0')} ${name}`, style: style(o) }));

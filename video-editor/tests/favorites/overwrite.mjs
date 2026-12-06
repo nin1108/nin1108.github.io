@@ -27,9 +27,9 @@ const clipState = () => S(() => {
   return c && { presetId: c.text.presetId, stroke0: c.text.style.strokes[0].color, fill: c.text.style.fill.stops?.[0] ?? c.text.style.fill.color };
 });
 
-// 1. YMM4 05 を適用
+// 1. お気に入り 05 を適用
 await p.getByRole('button', { name: 'プリセット' }).click();
-await p.getByRole('button', { name: 'YMM4テンプレ', exact: true }).click();
+await p.getByRole('button', { name: 'お気に入り', exact: true }).click();
 await p.getByRole('button', { name: /05 紺の白縁/ }).click();
 let c = await clipState();
 check('プリセット適用で元のプリセットを記録', c?.presetId === 'ymm4-05', JSON.stringify(c));
@@ -98,7 +98,7 @@ await S(() => {
   s.select([]);
   s.setPanel('presets');
 });
-await p.getByRole('button', { name: 'YMM4テンプレ', exact: true }).click();
+await p.getByRole('button', { name: 'お気に入り', exact: true }).click();
 await p.getByRole('button', { name: /05 紺の白縁/ }).click();
 c = await clipState();
 check('再読み込み後も上書き内容を保持', c?.stroke0 === '#ff0000', JSON.stringify(c));
@@ -129,7 +129,7 @@ await S(() => {
   window.__MVE__.store.useStore.getState().setPanel('text');
 });
 await p.getByRole('button', { name: 'プリセットに上書き保存…' }).click();
-await p.locator('.dialog.picker').getByRole('button', { name: 'YMM4テンプレ', exact: true }).click();
+await p.locator('.dialog.picker').getByRole('button', { name: 'お気に入り', exact: true }).click();
 await p.locator('.dialog.picker').getByRole('button', { name: /07 山吹の茶縁/ }).click();
 await p.getByRole('button', { name: '上書き保存', exact: true }).click();
 await p.waitForTimeout(400);

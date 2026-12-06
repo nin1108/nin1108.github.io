@@ -2,15 +2,15 @@
 import type { CharAnimation, Clip, Ease, EffectType, Project, TextStyle, TransitionType } from '../model/types';
 import { createClip, createEffect, defaultCurves, defaultParticles, defaultShape, defaultTextStyle, uid } from '../model/defaults';
 import { findFreeTrack } from '../model/ops';
-import { YMM4_TEMPLATES } from './ymm4';
+import { FAVORITE_TEMPLATES } from './favorites';
 import { getPresetOverride, usePresetStore, USER_PREFIX, type UserTextPreset } from './userPresets';
 
-export type PresetCategory = 'mine' | 'ymm4' | 'tv' | 'science' | 'space' | 'neon' | 'news' | 'cinema' | 'gold' | 'kinetic' | 'shorts' | 'tiktok';
+export type PresetCategory = 'mine' | 'fav' | 'tv' | 'science' | 'space' | 'neon' | 'news' | 'cinema' | 'gold' | 'kinetic' | 'shorts' | 'tiktok';
 export type PresetKind = 'text' | 'anim' | 'effect' | 'look' | 'template';
 
 export const CATEGORY_LABELS: Record<PresetCategory, string> = {
   mine: 'マイプリセット',
-  ymm4: 'YMM4テンプレ',
+  fav: 'お気に入り',
   tv: 'テレビ番組風',
   science: '科学解説風',
   space: '宇宙ドキュメンタリー風',
@@ -599,9 +599,9 @@ const TEMPLATE_PRESETS: Preset[] = [
   }),
 ];
 
-const YMM4_PRESETS: Preset[] = YMM4_TEMPLATES.map((t) => textPreset(t.id, t.name, 'ymm4', t.style));
+const FAVORITE_PRESETS: Preset[] = FAVORITE_TEMPLATES.map((t) => textPreset(t.id, t.name, 'fav', t.style));
 
-export const PRESETS: Preset[] = [...YMM4_PRESETS, ...TEXT_PRESETS, ...ANIM_PRESETS, ...EFFECT_PRESETS, ...LOOK_PRESETS, ...TEMPLATE_PRESETS];
+export const PRESETS: Preset[] = [...FAVORITE_PRESETS, ...TEXT_PRESETS, ...ANIM_PRESETS, ...EFFECT_PRESETS, ...LOOK_PRESETS, ...TEMPLATE_PRESETS];
 
 export const TRANSITION_LABELS: Record<TransitionType, string> = {
   crossfade: 'クロスフェード',
