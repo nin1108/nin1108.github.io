@@ -1,0 +1,4 @@
+roomtour/assets/*
+!roomtour/assets/asset_manifest.json
+roomtour/blend/
+__pycache__/

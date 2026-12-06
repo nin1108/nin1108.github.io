@@ -1,0 +1,839 @@
+[
+ {
+  "id": "qwantani_dusk_2",
+  "type": "hdri",
+  "name": "Qwantani Dusk 2",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "url": "https://polyhaven.com/a/qwantani_dusk_2",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "hdri/qwantani_dusk_2_4k.hdr"
+  ]
+ },
+ {
+  "id": "laminate_floor_02",
+  "type": "texture",
+  "name": "Laminate Floor 02",
+  "authors": [
+   "Dario Barresi",
+   "Charlotte Baglioni"
+  ],
+  "url": "https://polyhaven.com/a/laminate_floor_02",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/laminate_floor_02/laminate_floor_02_diff_2k.jpg",
+   "textures/laminate_floor_02/laminate_floor_02_nor_gl_2k.jpg",
+   "textures/laminate_floor_02/laminate_floor_02_rough_2k.jpg",
+   "textures/laminate_floor_02/laminate_floor_02_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "castle_wall_slates",
+  "type": "texture",
+  "name": "Castle Wall Slates",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "url": "https://polyhaven.com/a/castle_wall_slates",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/castle_wall_slates/castle_wall_slates_diff_2k.jpg",
+   "textures/castle_wall_slates/castle_wall_slates_nor_gl_2k.jpg",
+   "textures/castle_wall_slates/castle_wall_slates_rough_2k.jpg",
+   "textures/castle_wall_slates/castle_wall_slates_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "plastered_wall_04",
+  "type": "texture",
+  "name": "Plastered Wall 04",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "url": "https://polyhaven.com/a/plastered_wall_04",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/plastered_wall_04/plastered_wall_04_diff_2k.jpg",
+   "textures/plastered_wall_04/plastered_wall_04_nor_gl_2k.jpg",
+   "textures/plastered_wall_04/plastered_wall_04_rough_2k.jpg",
+   "textures/plastered_wall_04/plastered_wall_04_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "rough_linen",
+  "type": "texture",
+  "name": "Rough Linen",
+  "authors": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/rough_linen",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/rough_linen/rough_linen_diff_2k.jpg",
+   "textures/rough_linen/rough_linen_nor_gl_2k.jpg",
+   "textures/rough_linen/rough_linen_rough_2k.jpg",
+   "textures/rough_linen/rough_linen_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "curly_teddy_natural",
+  "type": "texture",
+  "name": "Curly Teddy Natural",
+  "authors": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/curly_teddy_natural",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/curly_teddy_natural/curly_teddy_natural_diff_2k.jpg",
+   "textures/curly_teddy_natural/curly_teddy_natural_nor_gl_2k.jpg",
+   "textures/curly_teddy_natural/curly_teddy_natural_rough_2k.jpg",
+   "textures/curly_teddy_natural/curly_teddy_natural_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "velour_velvet",
+  "type": "texture",
+  "name": "Velour Velvet",
+  "authors": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/velour_velvet",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/velour_velvet/velour_velvet_diff_1k.jpg",
+   "textures/velour_velvet/velour_velvet_nor_gl_1k.jpg",
+   "textures/velour_velvet/velour_velvet_rough_1k.jpg",
+   "textures/velour_velvet/velour_velvet_disp_1k.jpg"
+  ]
+ },
+ {
+  "id": "terry_cloth",
+  "type": "texture",
+  "name": "Terry Cloth",
+  "authors": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/terry_cloth",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/terry_cloth/terry_cloth_diff_1k.jpg",
+   "textures/terry_cloth/terry_cloth_nor_gl_1k.jpg",
+   "textures/terry_cloth/terry_cloth_rough_1k.jpg",
+   "textures/terry_cloth/terry_cloth_disp_1k.jpg"
+  ]
+ },
+ {
+  "id": "poly_wool_herringbone",
+  "type": "texture",
+  "name": "Poly Wool Herringbone",
+  "authors": [
+   "colormass",
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/poly_wool_herringbone",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/poly_wool_herringbone/poly_wool_herringbone_diff_2k.jpg",
+   "textures/poly_wool_herringbone/poly_wool_herringbone_nor_gl_2k.jpg",
+   "textures/poly_wool_herringbone/poly_wool_herringbone_rough_2k.jpg",
+   "textures/poly_wool_herringbone/poly_wool_herringbone_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "white_oak_veneer",
+  "type": "texture",
+  "name": "White Oak Veneer",
+  "authors": [
+   "Jenelle van Heerden"
+  ],
+  "url": "https://polyhaven.com/a/white_oak_veneer",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/white_oak_veneer/white_oak_veneer_diff_2k.jpg",
+   "textures/white_oak_veneer/white_oak_veneer_nor_gl_2k.jpg",
+   "textures/white_oak_veneer/white_oak_veneer_rough_2k.jpg",
+   "textures/white_oak_veneer/white_oak_veneer_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "smoked_walnut_veneer",
+  "type": "texture",
+  "name": "Smoked Walnut Veneer",
+  "authors": [
+   "Jenelle van Heerden"
+  ],
+  "url": "https://polyhaven.com/a/smoked_walnut_veneer",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/smoked_walnut_veneer/smoked_walnut_veneer_diff_2k.jpg",
+   "textures/smoked_walnut_veneer/smoked_walnut_veneer_nor_gl_2k.jpg",
+   "textures/smoked_walnut_veneer/smoked_walnut_veneer_rough_2k.jpg",
+   "textures/smoked_walnut_veneer/smoked_walnut_veneer_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "washed_grey_oak_veneer",
+  "type": "texture",
+  "name": "Washed Grey Oak Veneer",
+  "authors": [
+   "Jenelle van Heerden"
+  ],
+  "url": "https://polyhaven.com/a/washed_grey_oak_veneer",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/washed_grey_oak_veneer/washed_grey_oak_veneer_diff_2k.jpg",
+   "textures/washed_grey_oak_veneer/washed_grey_oak_veneer_nor_gl_2k.jpg",
+   "textures/washed_grey_oak_veneer/washed_grey_oak_veneer_rough_2k.jpg",
+   "textures/washed_grey_oak_veneer/washed_grey_oak_veneer_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "snow_02",
+  "type": "texture",
+  "name": "Snow 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "url": "https://polyhaven.com/a/snow_02",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/snow_02/snow_02_diff_2k.jpg",
+   "textures/snow_02/snow_02_nor_gl_2k.jpg",
+   "textures/snow_02/snow_02_rough_2k.jpg",
+   "textures/snow_02/snow_02_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "rock_face",
+  "type": "texture",
+  "name": "Rock Face",
+  "authors": [
+   "Greg Zaal",
+   "Dario Barresi"
+  ],
+  "url": "https://polyhaven.com/a/rock_face",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/rock_face/rock_face_diff_2k.jpg",
+   "textures/rock_face/rock_face_nor_gl_2k.jpg",
+   "textures/rock_face/rock_face_rough_2k.jpg",
+   "textures/rock_face/rock_face_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "pine_bark",
+  "type": "texture",
+  "name": "Pine Bark",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "url": "https://polyhaven.com/a/pine_bark",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/pine_bark/pine_bark_diff_1k.jpg",
+   "textures/pine_bark/pine_bark_nor_gl_1k.jpg",
+   "textures/pine_bark/pine_bark_rough_1k.jpg",
+   "textures/pine_bark/pine_bark_disp_1k.jpg"
+  ]
+ },
+ {
+  "id": "granite_tile",
+  "type": "texture",
+  "name": "Granite Tile",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "url": "https://polyhaven.com/a/granite_tile",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/granite_tile/granite_tile_diff_2k.jpg",
+   "textures/granite_tile/granite_tile_nor_gl_2k.jpg",
+   "textures/granite_tile/granite_tile_rough_2k.jpg",
+   "textures/granite_tile/granite_tile_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "fabric_leather_02",
+  "type": "texture",
+  "name": "Fabric Leather 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "url": "https://polyhaven.com/a/fabric_leather_02",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/fabric_leather_02/fabric_leather_02_diff_1k.jpg",
+   "textures/fabric_leather_02/fabric_leather_02_nor_gl_1k.jpg",
+   "textures/fabric_leather_02/fabric_leather_02_rough_1k.jpg",
+   "textures/fabric_leather_02/fabric_leather_02_disp_1k.jpg"
+  ]
+ },
+ {
+  "id": "brushed_concrete",
+  "type": "texture",
+  "name": "Brushed Concrete ",
+  "authors": [
+   "Dario Barresi",
+   "Dimitrios Savva"
+  ],
+  "url": "https://polyhaven.com/a/brushed_concrete",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "textures/brushed_concrete/brushed_concrete_diff_2k.jpg",
+   "textures/brushed_concrete/brushed_concrete_nor_gl_2k.jpg",
+   "textures/brushed_concrete/brushed_concrete_rough_2k.jpg",
+   "textures/brushed_concrete/brushed_concrete_disp_2k.jpg"
+  ]
+ },
+ {
+  "id": "mid_century_lounge_chair",
+  "type": "model",
+  "name": "Mid Century Lounge Chair",
+  "authors": [
+   "Kuutti Siitonen"
+  ],
+  "url": "https://polyhaven.com/a/mid_century_lounge_chair",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/mid_century_lounge_chair/mid_century_lounge_chair_1k.blend",
+   "models/mid_century_lounge_chair/textures/mid_century_lounge_chair_diff_1k.jpg",
+   "models/mid_century_lounge_chair/textures/mid_century_lounge_chair_metal_1k.exr",
+   "models/mid_century_lounge_chair/textures/mid_century_lounge_chair_nor_gl_1k.exr",
+   "models/mid_century_lounge_chair/textures/mid_century_lounge_chair_rough_1k.exr"
+  ]
+ },
+ {
+  "id": "modern_arm_chair_01",
+  "type": "model",
+  "name": "Modern Arm Chair 01",
+  "authors": [
+   "Vibrant Nordic"
+  ],
+  "url": "https://polyhaven.com/a/modern_arm_chair_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/modern_arm_chair_01/modern_arm_chair_01_1k.blend",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_rough_1k.png",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_diff_1k.png",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_nor_gl_1k.png",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_legs_nor_gl_1k.png",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_legs_rough_1k.png",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_pillow_metal_1k.png",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_legs_diff_1k.png",
+   "models/modern_arm_chair_01/textures/modern_arm_chair_01_legs_metal_1k.png"
+  ]
+ },
+ {
+  "id": "modern_coffee_table_01",
+  "type": "model",
+  "name": "Modern Coffee Table 01",
+  "authors": [
+   "Amin"
+  ],
+  "url": "https://polyhaven.com/a/modern_coffee_table_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/modern_coffee_table_01/modern_coffee_table_01_1k.blend",
+   "models/modern_coffee_table_01/textures/modern_coffee_table_01_rough_1k.exr",
+   "models/modern_coffee_table_01/textures/modern_coffee_table_01_diff_1k.jpg",
+   "models/modern_coffee_table_01/textures/modern_coffee_table_01_nor_gl_1k.exr"
+  ]
+ },
+ {
+  "id": "modern_wooden_cabinet",
+  "type": "model",
+  "name": "Modern Wooden Cabinet",
+  "authors": [
+   "Patrik Pangerl"
+  ],
+  "url": "https://polyhaven.com/a/modern_wooden_cabinet",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/modern_wooden_cabinet/modern_wooden_cabinet_1k.blend",
+   "models/modern_wooden_cabinet/textures/modern_wooden_cabinet_diff_1k.jpg",
+   "models/modern_wooden_cabinet/textures/modern_wooden_cabinet_nor_gl_1k.exr",
+   "models/modern_wooden_cabinet/textures/modern_wooden_cabinet_rough_1k.exr"
+  ]
+ },
+ {
+  "id": "modern_ceiling_lamp_01",
+  "type": "model",
+  "name": "Modern Ceiling Lamp 01",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.blend",
+   "models/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_metal_1k.exr",
+   "models/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_diff_1k.jpg",
+   "models/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_rough_1k.jpg",
+   "models/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_nor_gl_1k.exr"
+  ]
+ },
+ {
+  "id": "side_table_01",
+  "type": "model",
+  "name": "Side Table 01",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/side_table_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/side_table_01/side_table_01_1k.blend",
+   "models/side_table_01/textures/side_table_01_metal_1k.exr",
+   "models/side_table_01/textures/side_table_01_diff_1k.jpg",
+   "models/side_table_01/textures/side_table_01_rough_1k.jpg",
+   "models/side_table_01/textures/side_table_01_nor_gl_1k.exr"
+  ]
+ },
+ {
+  "id": "potted_plant_01",
+  "type": "model",
+  "name": "Potted Plant 01",
+  "authors": [
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/potted_plant_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/potted_plant_01/potted_plant_01_1k.blend",
+   "models/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.png",
+   "models/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.png",
+   "models/potted_plant_01/textures/potted_plant_01_pot_rough_1k.png",
+   "models/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.png",
+   "models/potted_plant_01/textures/potted_plant_01_pot_diff_1k.png",
+   "models/potted_plant_01/textures/potted_plant_01_leaves_alpha_1k.png",
+   "models/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.png"
+  ]
+ },
+ {
+  "id": "potted_plant_02",
+  "type": "model",
+  "name": "Potted Plant 02",
+  "authors": [
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/potted_plant_02",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/potted_plant_02/potted_plant_02_1k.blend",
+   "models/potted_plant_02/textures/potted_plant_02_pot_rough_1k.png",
+   "models/potted_plant_02/textures/potted_plant_02_pot_diff_1k.png",
+   "models/potted_plant_02/textures/potted_plant_02_leaves_rough_1k.png",
+   "models/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.png",
+   "models/potted_plant_02/textures/potted_plant_02_leaves_alpha_1k.png",
+   "models/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.png",
+   "models/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.png"
+  ]
+ },
+ {
+  "id": "potted_plant_04",
+  "type": "model",
+  "name": "Potted Plant 04",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/potted_plant_04",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/potted_plant_04/potted_plant_04_1k.blend",
+   "models/potted_plant_04/textures/potted_plant_04_nor_gl_1k.exr",
+   "models/potted_plant_04/textures/potted_plant_04_rough_1k.exr",
+   "models/potted_plant_04/textures/potted_plant_04_diff_1k.jpg"
+  ]
+ },
+ {
+  "id": "ceramic_vase_01",
+  "type": "model",
+  "name": "Ceramic Vase 01",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/ceramic_vase_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/ceramic_vase_01/ceramic_vase_01_1k.blend",
+   "models/ceramic_vase_01/textures/ceramic_vase_01_metal_1k.exr",
+   "models/ceramic_vase_01/textures/ceramic_vase_01_diff_1k.jpg",
+   "models/ceramic_vase_01/textures/ceramic_vase_01_nor_gl_1k.exr",
+   "models/ceramic_vase_01/textures/ceramic_vase_01_rough_1k.jpg"
+  ]
+ },
+ {
+  "id": "ceramic_vase_02",
+  "type": "model",
+  "name": "Ceramic Vase 02",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/ceramic_vase_02",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/ceramic_vase_02/ceramic_vase_02_1k.blend",
+   "models/ceramic_vase_02/textures/ceramic_vase_02_nor_gl_1k.exr",
+   "models/ceramic_vase_02/textures/ceramic_vase_02_diff_1k.jpg",
+   "models/ceramic_vase_02/textures/ceramic_vase_02_rough_1k.jpg"
+  ]
+ },
+ {
+  "id": "ceramic_vase_03",
+  "type": "model",
+  "name": "Ceramic Vase 03",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/ceramic_vase_03",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/ceramic_vase_03/ceramic_vase_03_1k.blend",
+   "models/ceramic_vase_03/textures/ceramic_vase_03_rough_1k.jpg",
+   "models/ceramic_vase_03/textures/ceramic_vase_03_nor_gl_1k.exr",
+   "models/ceramic_vase_03/textures/ceramic_vase_03_diff_1k.jpg"
+  ]
+ },
+ {
+  "id": "ceramic_vase_04",
+  "type": "model",
+  "name": "Ceramic Vase 04",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/ceramic_vase_04",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/ceramic_vase_04/ceramic_vase_04_1k.blend",
+   "models/ceramic_vase_04/textures/ceramic_vase_04_nor_gl_1k.exr",
+   "models/ceramic_vase_04/textures/ceramic_vase_04_rough_1k.jpg",
+   "models/ceramic_vase_04/textures/ceramic_vase_04_diff_1k.jpg"
+  ]
+ },
+ {
+  "id": "decorative_book_set_01",
+  "type": "model",
+  "name": "Decorative Book Set 01",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/decorative_book_set_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/decorative_book_set_01/decorative_book_set_01_1k.blend",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover34_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover36_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover35_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_nor_gl_1k.exr",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover75_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_cover57_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_nor_gl_1k.exr",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover37_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover43_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover25_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover27_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover64_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover79_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover28_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_cover10_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover59_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover74_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover89_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_mask02_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_mask02_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_roughness_1k.jpg",
+   "models/decorative_book_set_01/textures/magazine_01_mask02_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_diff_1k.jpg",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover41_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover08_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_cover03_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover18_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover80_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover23_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover48_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover49_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover72_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover73_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover66_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover33_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover11_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover62_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover12_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover50_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover63_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover38_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover56_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover81_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_cover55_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_cover26_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover85_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_cover44_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover52_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover45_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_diff_1k.jpg",
+   "models/decorative_book_set_01/textures/book_hardcover_01_mask01_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_nor_gl_1k.exr",
+   "models/decorative_book_set_01/textures/book_softcover_01_mask01_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover67_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover70_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_roughness_1k.jpg",
+   "models/decorative_book_set_01/textures/magazine_01_mask03_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover78_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover22_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover15_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover13_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover01_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_mask01_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover20_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover21_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover05_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover40_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover04_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_mask03_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_mask03_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_mask02_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_mask01_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_mask02_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover09_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_diff_1k.jpg",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover51_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover54_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover39_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover82_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover46_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover88_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover19_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover86_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover77_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover07_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_diff_1k.jpg",
+   "models/decorative_book_set_01/textures/catalogue_softcover_01_roughness_1k.jpg",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover06_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_nor_gl_1k.exr",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover42_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover17_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover16_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_nor_gl_1k.exr",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover29_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_roughness_1k.jpg",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover24_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover14_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover31_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover65_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover71_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_roughness_1k.jpg",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover47_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_diff_1k.jpg",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover32_1k.png",
+   "models/decorative_book_set_01/textures/catalogue_hardcover_01_cover60_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover69_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover68_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_cover53_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover61_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover58_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover87_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover83_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_mask03_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_mask03_1k.png",
+   "models/decorative_book_set_01/textures/book_hardcover_01_cover02_1k.png",
+   "models/decorative_book_set_01/textures/book_softcover_01_cover76_1k.png",
+   "models/decorative_book_set_01/textures/magazine_01_mask01_1k.png"
+  ]
+ },
+ {
+  "id": "throw_pillows_01",
+  "type": "model",
+  "name": "Throw Pillows 01",
+  "authors": [
+   "Serhii Khromov"
+  ],
+  "url": "https://polyhaven.com/a/throw_pillows_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/throw_pillows_01/throw_pillows_01_1k.blend",
+   "models/throw_pillows_01/textures/throw_pillows_01_rough_1k.jpg",
+   "models/throw_pillows_01/textures/throw_pillows_01_diff_1k.jpg",
+   "models/throw_pillows_01/textures/throw_pillows_01_nor_gl_1k.exr"
+  ]
+ },
+ {
+  "id": "standing_picture_frame_01",
+  "type": "model",
+  "name": "Standing Picture Frame 01",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/standing_picture_frame_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/standing_picture_frame_01/standing_picture_frame_01_1k.blend",
+   "models/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_diff_1k.png",
+   "models/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_nor_gl_1k.png",
+   "models/standing_picture_frame_01/textures/standing_picture_frame_01_nor_gl_1k.exr",
+   "models/standing_picture_frame_01/textures/standing_picture_frame_01_metal_1k.exr",
+   "models/standing_picture_frame_01/textures/standing_picture_frame_01_rough_1k.jpg",
+   "models/standing_picture_frame_01/textures/standing_picture_frame_01_diff_1k.jpg",
+   "models/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_rough_1k.png"
+  ]
+ },
+ {
+  "id": "wooden_bowl_01",
+  "type": "model",
+  "name": "Wooden Bowl 01",
+  "authors": [
+   "Oliver Harries"
+  ],
+  "url": "https://polyhaven.com/a/wooden_bowl_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/wooden_bowl_01/wooden_bowl_01_1k.blend",
+   "models/wooden_bowl_01/textures/wooden_bowl_01_diff_1k.jpg",
+   "models/wooden_bowl_01/textures/wooden_bowl_01_rough_1k.exr",
+   "models/wooden_bowl_01/textures/wooden_bowl_01_nor_gl_1k.exr"
+  ]
+ },
+ {
+  "id": "wooden_cutting_board",
+  "type": "model",
+  "name": "Wooden Cutting Board",
+  "authors": [
+   "Kuutti Siitonen"
+  ],
+  "url": "https://polyhaven.com/a/wooden_cutting_board",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/wooden_cutting_board/wooden_cutting_board_1k.blend",
+   "models/wooden_cutting_board/textures/wooden_cutting_board_rough_1k.exr",
+   "models/wooden_cutting_board/textures/wooden_cutting_board_diff_1k.jpg",
+   "models/wooden_cutting_board/textures/wooden_cutting_board_nor_gl_1k.exr"
+  ]
+ },
+ {
+  "id": "tea_set_01",
+  "type": "model",
+  "name": "Tea Set 01",
+  "authors": [
+   "James Ray Cock",
+   "Rico Cilliers",
+   "Jurita Burger"
+  ],
+  "url": "https://polyhaven.com/a/tea_set_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/tea_set_01/tea_set_01_1k.blend",
+   "models/tea_set_01/textures/tea_set_01_rough_1k.exr",
+   "models/tea_set_01/textures/tea_set_01_nor_gl_1k.exr",
+   "models/tea_set_01/textures/tea_set_01_diff_1k.jpg",
+   "models/tea_set_01/textures/tea_set_01_metal_1k.exr"
+  ]
+ },
+ {
+  "id": "fir_tree_01",
+  "type": "model",
+  "name": "Fir Tree 01",
+  "authors": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/fir_tree_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/fir_tree_01/fir_tree_01_1k.blend",
+   "models/fir_tree_01/textures/fir_tree_01_bark_diff_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_bark_disp_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_bark_nor_gl_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_bark_rough_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_a_diff_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_a_nor_gl_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_a_rough_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_b_diff_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_b_nor_gl_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_b_rough_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_c_diff_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_c_nor_gl_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_trunk_c_rough_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_twig_alpha_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_twig_diff_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_twig_mask_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_twig_nor_gl_1k.png",
+   "models/fir_tree_01/textures/fir_tree_01_twig_rough_1k.png"
+  ]
+ },
+ {
+  "id": "outdoor_table_chair_set_01",
+  "type": "model",
+  "name": "Outdoor Table Chair Set 01",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "url": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/outdoor_table_chair_set_01/outdoor_table_chair_set_01_1k.blend",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_metal_1k.png",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_diff_1k.png",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_nor_gl_1k.png",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_rough_1k.png",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_chair_diff_1k.png",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_metal_1k.png",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_nor_gl_1k.png",
+   "models/outdoor_table_chair_set_01/textures/outdoor_table_chair_set_01_table_rough_1k.png"
+  ]
+ },
+ {
+  "id": "wicker_basket_01",
+  "type": "model",
+  "name": "Wicker Basket 01",
+  "authors": [
+   "Kuutti Siitonen"
+  ],
+  "url": "https://polyhaven.com/a/wicker_basket_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/wicker_basket_01/wicker_basket_01_1k.blend",
+   "models/wicker_basket_01/textures/wicker_basket_01_nor_gl_1k.exr",
+   "models/wicker_basket_01/textures/wicker_basket_01_diff_1k.jpg",
+   "models/wicker_basket_01/textures/wicker_basket_01_rough_1k.exr"
+  ]
+ },
+ {
+  "id": "food_apple_01",
+  "type": "model",
+  "name": "Food Apple 01",
+  "authors": [
+   "Oliver Harries"
+  ],
+  "url": "https://polyhaven.com/a/food_apple_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/food_apple_01/food_apple_01_1k.blend",
+   "models/food_apple_01/textures/food_apple_01_diff_1k.jpg",
+   "models/food_apple_01/textures/food_apple_01_nor_gl_1k.exr",
+   "models/food_apple_01/textures/food_apple_01_rough_1k.jpg"
+  ]
+ },
+ {
+  "id": "lemon",
+  "type": "model",
+  "name": "Lemon",
+  "authors": [
+   "Kuutti Siitonen"
+  ],
+  "url": "https://polyhaven.com/a/lemon",
+  "license": "CC0 1.0 (Poly Haven)",
+  "files": [
+   "models/lemon/lemon_1k.blend",
+   "models/lemon/textures/lemon_diff_1k.jpg",
+   "models/lemon/textures/lemon_nor_gl_1k.exr",
+   "models/lemon/textures/lemon_rough_1k.exr"
+  ]
+ }
+]
