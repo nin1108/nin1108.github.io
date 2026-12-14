@@ -5,7 +5,8 @@
 | 背景の衛星地図 | Blue Marble Next Generation w/ Topography and Bathymetry（2004年7月, 21600×10800, 500m） | NASA Earth Observatory（Reto Stöckli, NASA Goddard Space Flight Center） <https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry> | NASA の画像は原則として著作権の対象外。クレジット表記「NASA Earth Observatory」を推奨 |
 | 海岸線・陸地マスク | Natural Earth 1:10m Land / Lakes | <https://www.naturalearthdata.com/> | パブリックドメイン |
 | 海面水温の平年差（ヒートマップ） | NOAA/NCEI 1/4° Daily OISST v2.1（AVHRR-only）変数 `anom`, 2015-11-01〜2015-11-30 の 30 日平均。平年値は 1971〜2000 年の OI.v2 SST | Huang, B. et al. (2021) *J. Climate* 34, 2923–2939, doi:10.1175/JCLI-D-20-0166.1 / データ: doi:10.25921/RE9P-PT57 <https://www.ncei.noaa.gov/products/optimum-interpolation-sst> | 米国政府の公開データ（利用制限なし）。出典表記を推奨 |
-| ナレーション音声 | Kokoro-82M（声: `jm_kumo`、日本語・男性）による合成音声 | <https://huggingface.co/hexgrad/Kokoro-82M> | Apache License 2.0 |
+| ナレーション音声 | **VOICEVOX:青山龍星**（ノーマル）— VOICEVOX CORE 0.16 で合成 | <https://voicevox.hiroshiba.jp/> / キャラクター利用規約 <https://voicevox.hiroshiba.jp/term/> | VOICEVOX 利用規約・青山龍星の利用規約に従う。**動画内（16.5〜19.5秒の右下）と投稿の概要欄に「VOICEVOX:青山龍星」のクレジット表記が必要** |
+| ナレーション音声（旧版・代替） | Kokoro-82M（`jm_kumo`）— `scripts/tts.py`。`script.json` の `engine` を `kokoro` にすると使用 | <https://huggingface.co/hexgrad/Kokoro-82M> | Apache License 2.0 |
 | 日本語の読み（G2P） | misaki[ja] + UniDic 3.1.0 | <https://github.com/hexgrad/misaki> / <https://clrd.ninjal.ac.jp/unidic/> | Apache 2.0 / BSD・GPL・LGPL のトリプルライセンス |
 | フォント | Noto Sans JP Bold / Black（@fontsource/noto-sans-jp 5.1.0） | Google Fonts | SIL Open Font License 1.1 |
 | 3D 描画 | three.js r170 | <https://threejs.org/> | MIT License |

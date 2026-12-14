@@ -41,7 +41,8 @@ science-shorts/
     ├─ fetch_assets.sh       実データのダウンロード
     ├─ build_map.py          Blue Marble → メルカトル図法 + Natural Earth 海岸線で海を色補正
     ├─ build_sst.py          OISST 日別 → 月平均の平年差テクスチャ + カラーマップ
-    ├─ tts.py                Kokoro-82M でナレーション合成、話速の自動調整、字幕タイミング算出
+    ├─ tts_voicevox.py       VOICEVOX (既定: 青山龍星 ノーマル) でナレーション合成、モーラ長から字幕タイミング算出
+    ├─ tts.py                Kokoro-82M 版 (script.json の engine を kokoro にすると使用)
     ├─ render.mjs            ヘッドレス Chromium で 1 フレームずつ描画 (並列・モーションブラー)
     ├─ audio.py              効果音・BGM の合成とミックス (ダッキング・リミッター)
     ├─ encode.sh             2 パス loudnorm + 2 パス H.264 で最終 MP4
@@ -55,6 +56,8 @@ science-shorts/
 - Python 3.13（numpy, scipy, pillow, netCDF4, pyshp, soundfile）
 - Python 3.12（ナレーション用: `torch`(CPU) `kokoro>=0.9` `misaki[ja]` `soundfile`、`python -m unidic download`）
 - FFmpeg（libx264, AAC）
+- VOICEVOX CORE 0.16（`pip install voicevox_core-0.16.0-cp310-abi3-manylinux_2_34_x86_64.whl` と、公式ダウンローダ `download-linux-x64 --exclude c-api -o /opt/vvx/vc` で ONNX Runtime・辞書・音声モデルを取得。ダウンローダが表示する利用規約に同意が必要。場所は環境変数 `VOICEVOX_DIR`）
+- 話者は `script.json` の `voicevox.speaker` / `style` で変更（男性の例: 青山龍星・玄野武宏・白上虎太郎・剣崎雌雄）。動画と概要欄に `VOICEVOX:<キャラクター名>` の表記が必要
 
 ```bash
 npm install                                   # three, @fontsource/noto-sans-jp, pngjs

@@ -120,6 +120,7 @@ export function buildTimeline(narr) {
     legend: { t0: 9.45, t1: 12.95 },
     caption: { t0: 16.5, t1: 19.45, html: 'エルニーニョ時に起こりやすい天候の傾向<small>※季節・年によって現れ方は異なります（NOAA / 気象庁の解説より）</small>' },
     wipe: { t0: 19.52, dur: 0.42 },
+    voiceCredit: { t0: 16.5, t1: 19.45 },   // 音声クレジット表記 (VOICEVOX 利用規約)
 
     // ---------------- 効果音キュー (秒, 名前, 音量 dB) ----------------
     sfx: [

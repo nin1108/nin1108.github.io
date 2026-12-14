@@ -3,6 +3,8 @@
   "duration": 20.0,
   "fps": 60,
   "voice": "jm_kumo",
+  "engine": "voicevox",
+  "voicevox": {"speaker": "青山龍星", "style": "ノーマル", "speedScale": 1.15, "intonationScale": 1.08},
   "lines": [
     {"id": "L1", "start": 0.08, "max": 2.7, "text": "もし、地球に巨大な扇風機があったら？",
      "subs": ["もし、地球に", "巨大な扇風機が", "あったら？"]},

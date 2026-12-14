@@ -42,7 +42,7 @@ shadowCatcher.receiveShadow = true; shadowCatcher.position.y = 0.12; shadowCatch
 const ui = {
   subs: document.getElementById('subs'), kw: document.getElementById('keyword'), kwText: document.getElementById('kwText'),
   kwGlow: document.getElementById('kwGlow'), legend: document.getElementById('legend'), caption: document.getElementById('caption'),
-  wipe: document.getElementById('wipe'), topshade: document.getElementById('topshade'), flash: document.getElementById('flash'), vignette: document.getElementById('vignette'),
+  wipe: document.getElementById('wipe'), vcredit: document.getElementById('vcredit'), topshade: document.getElementById('topshade'), flash: document.getElementById('flash'), vignette: document.getElementById('vignette'),
 };
 
 let TL, NARR, map, sst, fan, decals = [], clouds = [], streams = [];
@@ -124,6 +124,7 @@ async function init() {
   }
   streams = TL.streams.map(s => FX.makeStreams(s));
   if (TL.caption?.html) ui.caption.innerHTML = TL.caption.html;
+  if (NARR.speaker) ui.vcredit.textContent = NARR.speaker; // 音声クレジット (例: VOICEVOX:青山龍星)
   // 字幕データ
   document.fonts && await document.fonts.ready;
   await Promise.all(['700', '900'].map(w => document.fonts.load(`${w} 64px "Noto Sans JP"`, 'エルニーニョ現象海面水温')));
@@ -172,6 +173,7 @@ function setUI(t) {
     el.style.opacity = a; el.style.transform = `translate(-50%, ${lerp(-14, 0, ease.outCubic(clamp((t - spec.t0) / 0.4)))}px)`;
   }
   ui.topshade.style.opacity = TL.topShade ? env(TL.topShade, t) : 0;
+  if (NARR.speaker && TL.voiceCredit) ui.vcredit.style.opacity = smooth(TL.voiceCredit.t0, TL.voiceCredit.t0 + 0.3, t) * (1 - smooth(TL.voiceCredit.t1, TL.voiceCredit.t1 + 0.3, t));
   // 黒ワイプ
   const wu = clamp((t - TL.wipe.t0) / TL.wipe.dur);
   ui.wipe.style.transform = `translateX(${lerp(115, -15, ease.inOutCubic(wu))}%) skewX(-12deg)`;
