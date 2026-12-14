@@ -1,0 +1,146 @@
+{
+ "theme": "elnino",
+ "sr": 24000,
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0.08,
+   "dur": 2.689,
+   "speed": 1.12,
+   "text": "もし、地球に巨大な扇風機があったら？",
+   "phonemes": "moɕi ʨikʲɨː ɲi kʲodai na sempɯːkʲi ɡa aʔtaɾa?",
+   "subs": [
+    {
+     "text": "もし、地球に",
+     "start": 0.08,
+     "end": 1.188
+    },
+    {
+     "text": "巨大な扇風機が",
+     "start": 1.158,
+     "end": 2.313
+    },
+    {
+     "text": "あったら？",
+     "start": 2.283,
+     "end": 2.769
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 2.86,
+   "dur": 3.117,
+   "speed": 1.278,
+   "text": "普段、貿易風は暖かい海水を西へ運びます。",
+   "phonemes": "ɸɯdaɴ boːekʲiɸɯː βa atatakai kaisɨi o ɲiɕi e hakobʲimasɨ",
+   "subs": [
+    {
+     "text": "普段、貿易風は",
+     "start": 2.86,
+     "end": 4.103
+    },
+    {
+     "text": "暖かい海水を",
+     "start": 4.073,
+     "end": 4.978
+    },
+    {
+     "text": "西へ運びます",
+     "start": 4.948,
+     "end": 5.977
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 6.15,
+   "dur": 2.361,
+   "speed": 1.12,
+   "text": "ところが、この風が弱まると……",
+   "phonemes": "tokoɾo ɡa kono kaʣe ɡa joβamaɾɯ to......",
+   "subs": [
+    {
+     "text": "ところが",
+     "start": 6.15,
+     "end": 6.825
+    },
+    {
+     "text": "この風が弱まると……",
+     "start": 6.795,
+     "end": 8.511
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 9.05,
+   "dur": 3.817,
+   "speed": 1.196,
+   "text": "中部から東部の太平洋で、海面水温が上昇します。",
+   "phonemes": "ʨɨːbɯ kaɾa toːbɯ no taiheːjoː de kaimeɴ sɨioɴ ɡa ʥoːɕoː ɕi masɨ",
+   "subs": [
+    {
+     "text": "中部から東部の",
+     "start": 9.05,
+     "end": 10.308
+    },
+    {
+     "text": "太平洋で",
+     "start": 10.278,
+     "end": 11.033
+    },
+    {
+     "text": "海面水温が上昇します",
+     "start": 11.003,
+     "end": 12.867
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 13.1,
+   "dur": 1.663,
+   "speed": 1.12,
+   "text": "これが、エルニーニョ現象です。",
+   "phonemes": "koɾe ɡa eɾɯɲiːɲo ɡeɴɕoː desɨ",
+   "subs": [
+    {
+     "text": "これが",
+     "start": 13.1,
+     "end": 13.533
+    },
+    {
+     "text": "エルニーニョ現象です",
+     "start": 13.503,
+     "end": 14.763
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 16.1,
+   "dur": 3.34,
+   "speed": 1.12,
+   "text": "その影響は、世界中の天候にまで及びます。",
+   "phonemes": "sono eːkʲoː βa sekai ʨɨː no teŋkoː ɲi made ojobʲimasɨ",
+   "subs": [
+    {
+     "text": "その影響は",
+     "start": 16.1,
+     "end": 17.249
+    },
+    {
+     "text": "世界中の天候にまで",
+     "start": 17.219,
+     "end": 18.774
+    },
+    {
+     "text": "及びます",
+     "start": 18.744,
+     "end": 19.44
+    }
+   ]
+  }
+ ]
+}

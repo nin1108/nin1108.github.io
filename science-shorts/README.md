@@ -1,0 +1,100 @@
+# Science Shorts — 衛星地図 × 3D の縦型科学解説動画エンジン
+
+実在の地球観測データ（NASA Blue Marble / NOAA OISST / Natural Earth）を背景に、
+3D オブジェクト・データ可視化・発光エフェクト・テロップ・ナレーション・効果音を
+**フレーム単位で決定論的に** 合成し、1080×1920 / 60fps の MP4 を書き出す制作一式です。
+同じフレーム番号なら何度レンダリングしても同じ絵・同じ音になります。
+
+第 1 作: **「エルニーニョ現象はなぜ起きるのか」（20 秒）** → `out/elnino_1080x1920_60fps.mp4`
+
+## 納品物
+
+| ファイル | 内容 |
+|---|---|
+| `out/elnino_1080x1920_60fps.mp4` | 完成動画（H.264 High 2 パス 平均 24Mbps / 60fps / AAC 48kHz 320kbps / -14 LUFS） |
+| `out/elnino_narration.md` | ナレーション原稿（開始時刻・尺・話速つき） |
+| `out/elnino_subtitles.srt` / `.json` | 字幕データ（音素の発話時刻に同期） |
+| `audio/elnino/` | ナレーション・BGM・効果音・ミックス（`mix_norm.wav` = -14 LUFS 版）の各ステム（WAV 48kHz/24bit）、`voice/` に行ごとの音声、`sfx/` に個別の効果音 |
+| `out/elnino_timeline.json` | 描画に使ったタイムライン（効果音キュー・字幕タイミング） |
+| `out/elnino_contact_sheet.jpg` | 完成動画から抽出した確認用の静止画 |
+| `assets/build/` | 加工済みの地図・海面水温テクスチャ（`scripts/build_*.py` で再生成可） |
+| `CREDITS.md` | 素材の出典と利用条件、科学的根拠、模式表現と実測の区別 |
+
+## 構成
+
+```
+science-shorts/
+├─ make.sh                   一括制作 (素材 → テクスチャ → ナレーション → 描画 → 音響 → MP4)
+├─ themes/<theme>/
+│   ├─ script.json           ナレーション原稿・字幕の区切り・開始時刻・最大尺
+│   └─ timeline.js           カメラ・3D・エフェクト・ラベル・キーワード・効果音キューの全データ
+├─ src/
+│   ├─ index.html            1080×1920 のステージ (WebGL + 2D Canvas + テロップ DOM)
+│   ├─ main.js               window.renderFrame(f) — フレーム番号から全要素を決定
+│   └─ engine/
+│       ├─ util.js           イージング (easeOutExpo / cubic-bezier(0.22,1,0.36,1) 等)・乱数・キーフレーム
+│       ├─ map.js            衛星地図タイル / 海面水温レイヤー / 地表デカール (GLSL)
+│       ├─ fan.js            手続き的 3D 扇風機 (PBR: 樹脂・塗装金属・クローム、羽根の残像)
+│       ├─ objects.js        3D 雨雲
+│       └─ fx.js             風の流線・電流・火花・煙・手書き楕円・地図ラベル・雨・陽炎・湧昇
+└─ scripts/
+    ├─ fetch_assets.sh       実データのダウンロード
+    ├─ build_map.py          Blue Marble → メルカトル図法 + Natural Earth 海岸線で海を色補正
+    ├─ build_sst.py          OISST 日別 → 月平均の平年差テクスチャ + カラーマップ
+    ├─ tts.py                Kokoro-82M でナレーション合成、話速の自動調整、字幕タイミング算出
+    ├─ render.mjs            ヘッドレス Chromium で 1 フレームずつ描画 (並列・モーションブラー)
+    ├─ audio.py              効果音・BGM の合成とミックス (ダッキング・リミッター)
+    ├─ encode.sh             2 パス loudnorm + 2 パス H.264 で最終 MP4
+    ├─ export_text.py        原稿 Markdown / SRT / JSON の書き出し
+    └─ contact_sheet.py      確認用のコンタクトシート
+```
+
+## 必要環境
+
+- Node.js 18+ と Playwright（Chromium。WebGL は SwiftShader で動作し GPU 不要）
+- Python 3.13（numpy, scipy, pillow, netCDF4, pyshp, soundfile）
+- Python 3.12（ナレーション用: `torch`(CPU) `kokoro>=0.9` `misaki[ja]` `soundfile`、`python -m unidic download`）
+- FFmpeg（libx264, AAC）
+
+```bash
+npm install                                   # three, @fontsource/noto-sans-jp, pngjs
+python3 -m venv /opt/ssvenv && /opt/ssvenv/bin/pip install numpy scipy pillow netCDF4 pyshp soundfile
+uv venv -p python3.12 /opt/ttsvenv && VIRTUAL_ENV=/opt/ttsvenv uv pip install torch --index-url https://download.pytorch.org/whl/cpu \
+  && VIRTUAL_ENV=/opt/ttsvenv uv pip install "kokoro>=0.9" "misaki[ja]" soundfile && /opt/ttsvenv/bin/python -m unidic download
+./make.sh elnino 3                            # 3 並列で描画 (4 コア CPU で約 6 分)
+```
+
+部分的な確認: `node scripts/render.mjs --theme elnino --out build/elnino/preview --frames 0,300,600 --noblur`
+
+## 新しいテーマを作る
+
+1. `themes/elnino` を複製して `themes/<new>` を作る。
+2. `script.json` の `lines`（原稿・字幕の区切り・開始時刻・最大尺）を書き換える。
+3. `timeline.js` を書き換える。主な項目:
+   - `camera.keys` … `{t, v:{lon, lat, w, pitch}, ease}`。`w` は画面幅に映る経度幅（小さいほど寄り）、`pitch` は俯角。
+     高速移動は 0.35〜0.8 秒で `outExpo`、通常は 0.8〜1.5 秒で `premium`(cubic-bezier(0.22,1,0.36,1))、保持区間は `inOutSine` で毎秒 1〜3% のプッシュイン。
+   - `camera.shakes` … 衝撃時のシェイク（0.1〜0.2 秒）。
+   - `fan` … 3D オブジェクトの位置・大きさ・回転数エンベロープ・故障時刻。別の物体にする場合は `engine/fan.js` を参考に部品ごとに作る。
+   - `streams`（流線）/ `decals`（地表の発光パッチ: warm・cold・dry）/ `sst`（データレイヤーのリビール）/
+     `electric`・`sparks`・`smoke` / `ellipses`（手書き楕円）/ `labels`（水色の地名ラベル）/ `keywords`（中央の極太キーワード）/
+     `clouds`・`rain`・`heat`（天候アイコン）/ `legend`・`caption` / `wipe`。
+   - `sfx` … `[秒, 効果音名, dB]`。効果音名は `scripts/audio.py` の `BUILDERS` を参照。`music` で BGM の構成点を指定。
+4. データレイヤーを差し替える場合は `scripts/build_sst.py` を参考に、地図と同じ座標系（x = 経度を -330〜30 に展開、y = メルカトル Y[度]）のテクスチャを作る。
+5. `./make.sh <new>`。
+
+## デザイン仕様（共通）
+
+- 色: 深海 #052B3B / 海洋 #08465B / 浅瀬 #19788C / 冷気 #38BDF8 / 発光ブルー #2563FF / 高温 #FF4D21 / 発光レッド #FF2020 / 黄 #FFD447 / 字幕 #FFFFFF
+- ナレーション字幕: Noto Sans JP Bold 64px・白・画面上端から 70%・中央揃え・ドロップシャドウ・フェード
+- 地名・補足: 水色・半透明・発光、地図座標に追従（投影計算で毎フレーム配置）
+- メインキーワード: Noto Sans JP Black 150px・白文字・青グロー・立体影。スライドイン + 拡大 + ブラー + 108%→100% のオーバーシュート
+- 3D オブジェクトの出現: 0→108%→100%（0.34 秒）。光源は地図の陰影と同じ北西上方。接地影 + シャドウマップ
+- モーションブラー: カメラ速度に応じて 2〜6 サンプルのサブフレームを平均（シャッター角 180°）
+
+## 制作時の品質確認
+
+- 参考動画を 0.5 秒ごとに抽出して構成・カメラ・エフェクト・テロップ配置を分析。
+- 全 1200 フレームを描画後、0.5 秒ごとのコンタクトシートと拡大切り出しで確認し、
+  地図端の黒帯・データレイヤーの深度競合・扇風機の白飛び・世界地図での見切れなどを修正して再レンダリング。
+- ナレーションは音声認識（faster-whisper small）で聞き取れることを確認。
+- ラウドネスは ffmpeg ebur128 で計測し、ナレーションに対して BGM は約 -15dB 以下になるよう調整。

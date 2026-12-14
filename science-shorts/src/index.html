@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Science Short Renderer</title>
+<style>
+  @font-face { font-family: "Noto Sans JP"; font-weight: 700; src: url(../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+  @font-face { font-family: "Noto Sans JP"; font-weight: 700; src: url(../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Noto Sans JP"; font-weight: 900; src: url(../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-latin-900-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+  @font-face { font-family: "Noto Sans JP"; font-weight: 900; src: url(../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-900-normal.woff2) format("woff2"); }
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noto Sans JP", sans-serif; }
+  #gl, #fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,8,14,0.42) 100%); }
+  #topshade { position: absolute; left: 0; top: 0; width: 100%; height: 22%; pointer-events: none; opacity: 0;
+    background: linear-gradient(180deg, rgba(2,9,14,.92) 0%, rgba(2,9,14,.6) 45%, rgba(2,9,14,0) 100%); }
+  #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #e8f6ff, #38BDF8 60%, rgba(37,99,255,0)); opacity: 0; mix-blend-mode: screen; }
+  /* 1. ナレーション字幕: 画面上端から 70% */
+  #subs { position: absolute; left: 50%; top: 70%; transform: translate(-50%, -50%); white-space: nowrap;
+    color: #fff; font-weight: 700; font-size: 64px; letter-spacing: 1px; opacity: 0;
+    text-shadow: 0 3px 3px rgba(0,0,0,.55), 0 0 16px rgba(0,0,0,.45), 0 0 2px rgba(0,0,0,.6); }
+  /* 3. メインキーワード */
+  #keyword { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); opacity: 0; will-change: transform; }
+  #kwGlow { position: absolute; left: 50%; top: 50%; width: 1150px; height: 300px; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(37,99,255,.85), rgba(37,99,255,.35) 45%, rgba(37,99,255,0) 72%); filter: blur(10px); }
+  #kwText { position: relative; white-space: nowrap; color: #fff; font-weight: 900; font-size: 150px; letter-spacing: 2px; line-height: 1;
+    text-shadow: 0 0 6px #cfe2ff, 0 0 22px #2563FF, 0 0 46px #2563FF, 0 0 90px rgba(37,99,255,.9), 0 8px 0 rgba(10,20,70,.55), 0 14px 24px rgba(0,0,0,.45); }
+  /* 凡例・注記 */
+  #legend { position: absolute; left: 50%; top: 7.8%; transform: translateX(-50%); opacity: 0; text-align: center; color: #dff4ff;
+    font-weight: 700; font-size: 36px; text-shadow: 0 2px 6px rgba(0,0,0,.8); white-space: nowrap; }
+  #legend .bar { width: 600px; height: 16px; margin: 12px auto 6px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.5);
+    background: linear-gradient(90deg, #2F8FFB 0%, #38BDF8 8.3%, #5FD3C4 28.3%, #9BE07A 40%, #FFD447 50%, #FF9A2E 63.3%, #FF4D21 76.7%, #D61A2E 90%, #B21339 100%); }
+  #legend .ticks { display: flex; justify-content: space-between; width: 650px; margin: 0 auto; font-size: 27px; color: #cfe9f7; }
+  #legend .src { font-size: 24px; color: rgba(210,235,250,.85); margin-top: 4px; font-weight: 700; }
+  #caption { position: absolute; left: 50%; top: 8%; transform: translateX(-50%); opacity: 0; color: #e6f6ff; font-weight: 700; font-size: 40px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.85); white-space: nowrap; text-align: center; }
+  #caption small { display: block; font-size: 25px; color: rgba(210,235,250,.85); margin-top: 4px; }
+  #wipe { position: absolute; top: -10%; left: 0; width: 140%; height: 120%; background: #000; transform: translateX(115%) skewX(-12deg); opacity: 0;
+    box-shadow: -40px 0 60px rgba(0,0,0,.6); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+  <div id="topshade"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="flash"></div>
+  <div id="legend">
+    <div id="legendTitle">海面水温の平年差</div>
+    <div class="bar"></div>
+    <div class="ticks"><span>-2℃</span><span>0</span><span>+2</span><span>+4℃</span></div>
+    <div class="src">実測データ: NOAA OISST v2.1（2015年11月平均）</div>
+  </div>
+  <div id="caption"></div>
+  <div id="keyword"><div id="kwGlow"></div><div id="kwText"></div></div>
+  <div id="subs"></div>
+  <div id="wipe"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
