@@ -44,20 +44,32 @@ print(f'VOICEVOX:{want_name} ({want_style}) style_id={style_id}')
 SR = 24000
 
 
+def _g(o, k):
+    return o.get(k) if isinstance(o, dict) else getattr(o, k)
+
+
 def moras(q):
     """AudioQuery → [(text, length_sec)] (speedScale 未適用)."""
     out = []
     for ap in q.accent_phrases:
-        for m in ap.moras:
-            out.append((m.text, (m.consonant_length or 0.0) + m.vowel_length))
-        if ap.pause_mora is not None:
-            out.append(('、', ap.pause_mora.vowel_length))
+        for m in _g(ap, 'moras'):
+            out.append((_g(m, 'text'), (_g(m, 'consonant_length') or 0.0) + _g(m, 'vowel_length')))
+        pm = _g(ap, 'pause_mora')
+        if pm is not None:
+            out.append(('、', _g(pm, 'vowel_length')))
     return out
 
 
 def synth_line(text, speed):
     q = synth.create_audio_query(text, style_id)
     q.speed_scale = speed
+    # 読点の間を詰める (テンポを保ったまま区切りを残す)
+    ps = vcfg.get('pauseScale', 0.5)
+    for ap in q.accent_phrases:
+        pm = _g(ap, 'pause_mora')
+        if pm is not None:
+            if isinstance(pm, dict): pm['vowel_length'] *= ps
+            else: pm.vowel_length *= ps
     q.pitch_scale = vcfg.get('pitchScale', 0.0)
     q.intonation_scale = vcfg.get('intonationScale', 1.08)
     q.volume_scale = 1.0
@@ -73,7 +85,7 @@ res = []
 for ln in spec['lines']:
     speed = vcfg.get('speedScale', 1.15)
     for _ in range(8):
-        a, q = synth_line(ln['text'], speed)
+        a, q = synth_line(ln.get('tts', ln['text']), speed)  # tts: 読み・間の調整用 (字幕は text)
         dur = len(a) / SR
         if dur <= ln['max'] or speed >= 1.5:
             break

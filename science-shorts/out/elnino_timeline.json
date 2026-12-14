@@ -196,144 +196,147 @@
  "narration": {
   "theme": "elnino",
   "sr": 24000,
+  "engine": "voicevox",
+  "speaker": "VOICEVOX:青山龍星",
+  "style": "ノーマル",
   "lines": [
    {
     "id": "L1",
     "start": 0.08,
-    "dur": 2.689,
-    "speed": 1.12,
+    "dur": 2.581,
+    "speed": 1.15,
     "text": "もし、地球に巨大な扇風機があったら？",
-    "phonemes": "moɕi ʨikʲɨː ɲi kʲodai na sempɯːkʲi ɡa aʔtaɾa?",
+    "kana": "モ'シ、_チキュウニ'/キョダイナ'/センプ'ウキガ/ア'ッタラ？",
     "subs": [
      {
       "text": "もし、地球に",
       "start": 0.08,
-      "end": 1.188
+      "end": 1.071
      },
      {
       "text": "巨大な扇風機が",
-      "start": 1.158,
-      "end": 2.313
+      "start": 1.041,
+      "end": 2.045
      },
      {
       "text": "あったら？",
-      "start": 2.283,
-      "end": 2.769
+      "start": 2.015,
+      "end": 2.661
      }
     ]
    },
    {
     "id": "L2",
-    "start": 2.86,
-    "dur": 3.117,
-    "speed": 1.278,
+    "start": 2.76,
+    "dur": 3.445,
+    "speed": 1.305,
     "text": "普段、貿易風は暖かい海水を西へ運びます。",
-    "phonemes": "ɸɯdaɴ boːekʲiɸɯː βa atatakai kaisɨi o ɲiɕi e hakobʲimasɨ",
+    "kana": "フ'ダン、ボオエキ'フウワ、アタタカ'イ/カイスイオ'、ニシエ'/ハコビマ'_ス",
     "subs": [
      {
       "text": "普段、貿易風は",
-      "start": 2.86,
-      "end": 4.103
+      "start": 2.76,
+      "end": 4.232
      },
      {
       "text": "暖かい海水を",
-      "start": 4.073,
-      "end": 4.978
+      "start": 4.202,
+      "end": 5.179
      },
      {
       "text": "西へ運びます",
-      "start": 4.948,
-      "end": 5.977
+      "start": 5.149,
+      "end": 6.205
      }
     ]
    },
    {
     "id": "L3",
-    "start": 6.15,
-    "dur": 2.361,
-    "speed": 1.12,
+    "start": 6.3,
+    "dur": 1.792,
+    "speed": 1.15,
     "text": "ところが、この風が弱まると……",
-    "phonemes": "tokoɾo ɡa kono kaʣe ɡa joβamaɾɯ to......",
+    "kana": "トコロ'ガ、コノ'/カゼガ'/ヨワマ'ルト",
     "subs": [
      {
       "text": "ところが",
-      "start": 6.15,
-      "end": 6.825
+      "start": 6.3,
+      "end": 6.859
      },
      {
       "text": "この風が弱まると……",
-      "start": 6.795,
-      "end": 8.511
+      "start": 6.829,
+      "end": 8.092
      }
     ]
    },
    {
     "id": "L4",
     "start": 9.05,
-    "dur": 3.817,
-    "speed": 1.196,
+    "dur": 3.509,
+    "speed": 1.15,
     "text": "中部から東部の太平洋で、海面水温が上昇します。",
-    "phonemes": "ʨɨːbɯ kaɾa toːbɯ no taiheːjoː de kaimeɴ sɨioɴ ɡa ʥoːɕoː ɕi masɨ",
+    "kana": "チュ'ウブカラ/ト'オブノ/タイヘ'エヨオデ、カイメンス'イオンガ/ジョオショオ'/シマ'_ス",
     "subs": [
      {
       "text": "中部から東部の",
       "start": 9.05,
-      "end": 10.308
+      "end": 9.962
      },
      {
       "text": "太平洋で",
-      "start": 10.278,
-      "end": 11.033
+      "start": 9.932,
+      "end": 10.73
      },
      {
       "text": "海面水温が上昇します",
-      "start": 11.003,
-      "end": 12.867
+      "start": 10.7,
+      "end": 12.559
      }
     ]
    },
    {
     "id": "L5",
     "start": 13.1,
-    "dur": 1.663,
-    "speed": 1.12,
+    "dur": 1.877,
+    "speed": 1.15,
     "text": "これが、エルニーニョ現象です。",
-    "phonemes": "koɾe ɡa eɾɯɲiːɲo ɡeɴɕoː desɨ",
+    "kana": "コレガ'、エルニイニョゲ'ンショオデ_ス",
     "subs": [
      {
       "text": "これが",
       "start": 13.1,
-      "end": 13.533
+      "end": 13.588
      },
      {
       "text": "エルニーニョ現象です",
-      "start": 13.503,
-      "end": 14.763
+      "start": 13.558,
+      "end": 14.977
      }
     ]
    },
    {
     "id": "L6",
     "start": 16.1,
-    "dur": 3.34,
-    "speed": 1.12,
+    "dur": 2.859,
+    "speed": 1.15,
     "text": "その影響は、世界中の天候にまで及びます。",
-    "phonemes": "sono eːkʲoː βa sekai ʨɨː no teŋkoː ɲi made ojobʲimasɨ",
+    "kana": "ソノ'/エエキョオワ'、セカイジュウノ'/テンコオニマデ'/オヨビマ'_ス",
     "subs": [
      {
       "text": "その影響は",
       "start": 16.1,
-      "end": 17.249
+      "end": 17.023
      },
      {
       "text": "世界中の天候にまで",
-      "start": 17.219,
-      "end": 18.774
+      "start": 16.993,
+      "end": 18.397
      },
      {
       "text": "及びます",
-      "start": 18.744,
-      "end": 19.44
+      "start": 18.367,
+      "end": 18.959
      }
     ]
    }

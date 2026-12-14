@@ -12,7 +12,7 @@
 | ファイル | 内容 |
 |---|---|
 | `out/elnino_1080x1920_60fps.mp4` | 完成動画（H.264 High 2 パス 平均 24Mbps / 60fps / AAC 48kHz 320kbps / -14 LUFS） |
-| `out/elnino_narration.md` | ナレーション原稿（開始時刻・尺・話速つき） |
+| `out/elnino_narration.md` | ナレーション原稿（開始時刻・尺・話速つき）。声は VOICEVOX:青山龍星（ノーマル） |
 | `out/elnino_subtitles.srt` / `.json` | 字幕データ（音素の発話時刻に同期） |
 | `audio/elnino/` | ナレーション・BGM・効果音・ミックス（`mix_norm.wav` = -14 LUFS 版）の各ステム（WAV 48kHz/24bit）、`voice/` に行ごとの音声、`sfx/` に個別の効果音 |
 | `out/elnino_timeline.json` | 描画に使ったタイムライン（効果音キュー・字幕タイミング） |
