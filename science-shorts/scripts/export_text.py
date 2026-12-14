@@ -15,7 +15,9 @@ for ln in N['lines']:
         srt.append(f"{i}\n{ts(s['start'])} --> {ts(s['end'])}\n{s['text']}\n"); i += 1
 open(os.path.join(out, f'{theme}_subtitles.srt'), 'w').write('\n'.join(srt))
 json.dump(N, open(os.path.join(out, f'{theme}_subtitles.json'), 'w'), ensure_ascii=False, indent=1)
-md = [f"# ナレーション原稿: {S['title']}", '', f"X", '',
+VOICE = (f"尺 {S['duration']} 秒 / 声: {N['speaker']}（{N.get('style', '')}）— VOICEVOX CORE で合成" if N.get('engine') == 'voicevox'
+         else f"尺 {S['duration']} 秒 / 声: Kokoro-82M `{S['voice']}` (日本語・男性)")
+md = [f"# ナレーション原稿: {S['title']}", '', VOICE, '',
       '| 開始 | 長さ | 話速 | ナレーション |', '|---:|---:|---:|---|']
 for ln in N['lines']:
     md.append(f"| {ln['start']:.2f}s | {ln['dur']:.2f}s | ×{ln['speed']} | {ln['text']} |")
