@@ -14,3 +14,13 @@ for d in $(seq -w 1 30); do
   curl -fsL -o oisst/oisst-avhrr-v02r01.201511$d.nc \
     https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/201511/oisst-avhrr-v02r01.201511$d.nc
 done
+# USGS 地震カタログ (パブリックドメイン) — 1 回の検索上限 2 万件のため期間を分割
+mkdir -p usgs
+Q="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&orderby=time-asc"
+curl -fsL -o usgs/world_m6_2004_2013.csv "$Q&starttime=2004-01-01&endtime=2014-01-01&minmagnitude=6"
+J="$Q&minmagnitude=4.5&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=156"
+curl -fsL -o usgs/a.csv "$J&starttime=1995-01-01&endtime=2010-01-01"
+curl -fsL -o usgs/b.csv "$J&starttime=2010-01-01&endtime=2025-01-01"
+(cat usgs/a.csv; tail -n +2 usgs/b.csv) > usgs/japan_m45_1995_2024.csv && rm usgs/a.csv usgs/b.csv
+# プレート境界 PB2002 (Bird 2003, ODC-By 1.0)
+[ -d tectonicplates ] || git clone --depth 1 https://github.com/fraxen/tectonicplates

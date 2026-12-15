@@ -5,7 +5,9 @@
 **フレーム単位で決定論的に** 合成し、1080×1920 / 60fps の MP4 を書き出す制作一式です。
 同じフレーム番号なら何度レンダリングしても同じ絵・同じ音になります。
 
-第 1 作: **「エルニーニョ現象はなぜ起きるのか」（20 秒）** → `out/elnino_1080x1920_60fps.mp4`
+第 1 作: **「エルニーニョ現象はなぜ起きるのか」（20 秒）** → `out/elnino_1080x1920_60fps.mp4`（テーマ `elnino`）
+
+第 2 作: **「なぜ日本は地震が多いのか」（20 秒）** → `out/quake_1080x1920_60fps.mp4`（テーマ `quake`。USGS 震源カタログ・PB2002 プレート境界・3D ベルトコンベア）
 
 ## 納品物
 
@@ -36,11 +38,14 @@ science-shorts/
 │       ├─ map.js            衛星地図タイル / 海面水温レイヤー / 地表デカール (GLSL)
 │       ├─ fan.js            手続き的 3D 扇風機 (PBR: 樹脂・塗装金属・クローム、羽根の残像)
 │       ├─ objects.js        3D 雨雲
+│       ├─ quakes.js         震源の点群 (規模・深さで色分け、出現アニメーション)
+│       ├─ conveyor.js       3D ベルトコンベア / しなって跳ね返る板
 │       └─ fx.js             風の流線・電流・火花・煙・手書き楕円・地図ラベル・雨・陽炎・湧昇
 └─ scripts/
     ├─ fetch_assets.sh       実データのダウンロード
     ├─ build_map.py          Blue Marble → メルカトル図法 + Natural Earth 海岸線で海を色補正
     ├─ build_sst.py          OISST 日別 → 月平均の平年差テクスチャ + カラーマップ
+    ├─ build_quakes.py       USGS 震源カタログ + PB2002 プレート境界 → quakes.json (日本周辺の割合も集計)
     ├─ tts_voicevox.py       VOICEVOX (既定: 青山龍星 ノーマル) でナレーション合成、モーラ長から字幕タイミング算出
     ├─ tts.py                Kokoro-82M 版 (script.json の engine を kokoro にすると使用)
     ├─ render.mjs            ヘッドレス Chromium で 1 フレームずつ描画 (並列・モーションブラー)

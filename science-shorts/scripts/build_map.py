@@ -144,7 +144,26 @@ def build(src, x0, x1, lat0, lat1, ppd, name, polys_land, polys_lake):
     return dict(file=name + '.jpg', x0=x0, x1=x1, y0=y0, y1=y1, lat0=lat0, lat1=lat1, w=w, h=h)
 
 
+def add_region(name, lon0, lon1, lat0, lat1, ppd):
+    """既存の map_meta.json に高解像度タイルを 1 枚追加する (テーマごとの拡大地域用)。
+    例: python build_map.py --region japan 118 160 18 52 80"""
+    src = np.asarray(Image.open(os.path.join(RAW, 'bmng_topo_bathy_200407_21600.jpg')).convert('RGB'))
+    land = load_polys('ne_10m_land.zip', 'ne_10m_land')
+    lakes = load_polys('ne_10m_lakes.zip', 'ne_10m_lakes')
+    x0 = lon0 - 360 if lon0 >= 30 else lon0
+    x1 = lon1 - 360 if lon1 >= 30 else lon1
+    m = build(src, x0, x1, lat0, lat1, ppd, f'map_detail_{name}', land, lakes)
+    mp = os.path.join(OUT, 'map_meta.json')
+    meta = json.load(open(mp))
+    meta['detail'] = [d for d in meta['detail'] if d['file'] != m['file']] + [m]
+    json.dump(meta, open(mp, 'w'), indent=1)
+    print('added', m['file'])
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == '--region':
+        a = sys.argv[2:]
+        return add_region(a[0], *map(float, a[1:6]))
     src_path = os.path.join(RAW, 'bmng_topo_bathy_200407_21600.jpg')
     print('loading', src_path, flush=True)
     src = np.asarray(Image.open(src_path).convert('RGB'))

@@ -217,11 +217,52 @@ def fan_and_wind():
     return np.stack([fan * 0.9 + wl * 0.6, fan * 0.9 + wr * 0.6], 1)
 
 
+def sfx_tick_bed(d=2.7, seed=17):
+    """震源が次々に光る: 密度が上がっていく電子的なクリック。"""
+    t = t_(d); r = np.random.default_rng(seed); x = np.zeros_like(t)
+    k = 0.0
+    while k < d - 0.03:
+        k += r.exponential(0.05 * (1 - 0.75 * k / d))
+        i0 = int(k * SR); L = int(0.018 * SR)
+        if i0 + L >= len(t): break
+        f = r.uniform(1800, 4200); tt = np.arange(L) / SR
+        x[i0:i0 + L] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 260) * r.uniform(0.3, 1.0)
+    return reverb(stereo(x, 0, 0.8), 0.7, 0.25, 18)
+
+
+def sfx_creak(d=2.3, seed=19):
+    """ひずみが溜まる: 低いきしみ + 高まる緊張音。"""
+    t = t_(d); u = t / d; r = np.random.default_rng(seed)
+    f = 70 + 40 * u + 6 * np.sin(2 * np.pi * 3 * t)
+    groan = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * (0.4 + 0.6 * (r.random(len(t) // 600 + 1) > 0.4).repeat(600)[:len(t)])
+    groan = bp(groan, 80, 900) * u ** 1.5
+    hiss = tvfilter_lp(noise(d, seed), 200 + 2500 * u ** 2, q=0.5) * u ** 2 * 0.6
+    return reverb(stereo(groan + hiss, 0, 0.5), 1.0, 0.2, 20)
+
+
+def sfx_quake(d=3.2, seed=23):
+    """地鳴り: 割れる音 + 低いうなり (徐々に減衰)。"""
+    t = t_(d)
+    crack = hp(noise(d, seed), 800) * np.exp(-t * 18) * 0.9
+    rumble = lp(noise(d, seed + 1), 120, 4) * 9 * np.exp(-t * 1.1) * (1 - np.exp(-t * 40))
+    rumble *= 0.7 + 0.3 * np.sin(2 * np.pi * 7 * t + np.sin(2 * np.pi * 1.3 * t))
+    boom = np.sin(2 * np.pi * np.cumsum(34 + 40 * np.exp(-t * 6)) / SR) * np.exp(-t * 1.6)
+    return reverb(stereo(np.tanh(1.5 * (rumble + boom)) + crack, 0, 0.6), 2.0, 0.3, 24)
+
+
+def sfx_line_draw(d=0.9, seed=29):
+    t = t_(d); u = t / d
+    x = tvfilter_lp(noise(d, seed), 800 + 5000 * u, q=0.3) * np.sin(np.pi * u) ** 0.7
+    x += np.sin(2 * np.pi * np.cumsum(500 + 900 * u) / SR) * 0.15 * np.sin(np.pi * u)
+    return stereo(x, -0.3 + 0.6 * 0, 0.5)
+
+
 BUILDERS = {
     'whoosh': lambda: sfx_whoosh(0.5, 400, 4200, 1), 'whoosh_big': lambda: sfx_whoosh(0.8, 250, 3200, 2, True),
     'pop': lambda: sfx_pop(False), 'pop_out': lambda: sfx_pop(True), 'blip': sfx_blip, 'sub_hit': sfx_sub_hit,
     'impact': sfx_impact, 'impact_small': sfx_impact_small, 'zap': sfx_zap, 'sparks': sfx_sparks,
     'air_rumble': sfx_air_rumble, 'riser': sfx_riser, 'scribble': sfx_scribble, 'shimmer': sfx_shimmer, 'rain': sfx_rain,
+    'tick_bed': sfx_tick_bed, 'creak': sfx_creak, 'quake': sfx_quake, 'line_draw': sfx_line_draw,
     'wind': None, 'motor_start': None, 'motor_stop': None,   # 連続音として fan_and_wind() で生成
 }
 
@@ -294,7 +335,8 @@ def bgm():
     seg = mus[i_b:i_b + L].copy()
     rate = np.linspace(1, 0.05, L); pos = np.cumsum(rate)
     stopped = np.interp(pos, np.arange(L), seg) * np.linspace(1, 0, L) ** 0.5
-    mus[i_b:i_b + L] = stopped
+    if M.get('tapeStop', True):
+        mus[i_b:i_b + L] = stopped
     # 低音ドローン (緊張感)
     drone = np.sin(2 * np.pi * 55 * t) * 0.18 * env_points([[0, 0], [brk + 0.2, 0], [brk + 0.6, 1], [hit, 1], [hit + 0.3, 0.3]], t)
     mus = (mus + drone) * energy

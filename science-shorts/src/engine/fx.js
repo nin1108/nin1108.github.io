@@ -24,6 +24,10 @@ export function makeStreams(spec) {
       const y = lerp(y0, spec.y0 + (y0 - spec.y0) * (1 - conv), u) + Math.sin(u * len * freq * 6.283 / 6 + ph) * amp * env;
       pts.push([x, y]);
     }
+    if (spec.angle) { // 始点まわりに回転 (地図の北向き = +y, 反時計回り)
+      const ca = Math.cos(spec.angle), sa = Math.sin(spec.angle);
+      for (const p of pts) { const dx = p[0] - x0, dy = p[1] - y0; p[0] = x0 + dx * ca - dy * sa; p[1] = y0 + dx * sa + dy * ca; }
+    }
     lines.push({
       pts, speed: (spec.speed || 0.55) * (0.8 + r() * 0.4), off: r(), seg: 0.18 + r() * 0.22,
       width: 1 + r() * 3, alpha: 0.3 + r() * 0.6, delay: r() * (spec.stagger || 0.5),
@@ -287,5 +291,47 @@ export function drawUpwelling(ctx, glow, proj, t, U) {
       ctx.strokeStyle = `rgba(160,225,255,${al})`; ctx.lineWidth = 2; ctx.stroke();
       glow.strokeStyle = `rgba(56,189,248,${al})`; glow.lineWidth = 6; glow.stroke();
     }
+  }
+}
+
+// ---------- プレート境界 (線が描かれていく + 発光) ----------
+// B: {t0, draw, t1, width, color:[r,g,b], glow, filter(name)}  lines: [{pts:[[x,y]...], type}]
+export function drawBoundaries(ctx, glow, proj, t, B, lines) {
+  const prog = ease.outCubic(invLerp(B.t0, B.t0 + B.draw, t));
+  const fade = B.t1 ? 1 - smooth(B.t1, B.t1 + 0.4, t) : 1;
+  if (prog <= 0 || fade <= 0) return;
+  const col = B.color || [255, 90, 50];
+  ctx.lineCap = glow.lineCap = 'round'; ctx.lineJoin = glow.lineJoin = 'round';
+  for (const L of lines) {
+    const n = L.pts.length, upto = prog * (n - 1);
+    ctx.beginPath(); glow.beginPath();
+    let started = false;
+    for (let i = 0; i <= Math.ceil(upto) && i < n; i++) {
+      let [x, y] = L.pts[i];
+      if (i > upto) { const f = upto - (i - 1); x = lerp(L.pts[i - 1][0], x, f); y = lerp(L.pts[i - 1][1], y, f); }
+      const p = proj(x, 0.6, -y);
+      if (!started) { ctx.moveTo(p.x, p.y); glow.moveTo(p.x, p.y); started = true; } else { ctx.lineTo(p.x, p.y); glow.lineTo(p.x, p.y); }
+    }
+    const pulse = B.pulse ? 0.85 + 0.15 * Math.sin(t * 6 + n) : 1;
+    ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${(B.alpha ?? 0.95) * fade})`; ctx.lineWidth = B.width || 3; ctx.stroke();
+    if (B.glow !== 0) { glow.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.9 * fade * pulse})`; glow.lineWidth = (B.width || 3) * 3.5; glow.stroke(); }
+  }
+}
+
+// ---------- 地震波 (震央から広がる輪) ----------
+export function drawShock(ctx, glow, proj, t, S) {
+  for (let k = 0; k < S.rings; k++) {
+    const u = (t - S.t0 - k * S.gap) / S.dur;
+    if (u < 0 || u > 1) continue;
+    const r = ease.outCubic(u) * S.radius;
+    ctx.beginPath(); glow.beginPath();
+    for (let j = 0; j <= 64; j++) {
+      const a = (j / 64) * Math.PI * 2;
+      const p = proj(S.x + Math.cos(a) * r, 0.7, S.z + Math.sin(a) * r);
+      if (j === 0) { ctx.moveTo(p.x, p.y); glow.moveTo(p.x, p.y); } else { ctx.lineTo(p.x, p.y); glow.lineTo(p.x, p.y); }
+    }
+    const a = (1 - u) * (1 - u);
+    ctx.strokeStyle = `rgba(255,240,220,${0.9 * a})`; ctx.lineWidth = 3 + 5 * (1 - u); ctx.stroke();
+    glow.strokeStyle = `rgba(255,110,40,${a})`; glow.lineWidth = 14 * (1 - u) + 4; glow.stroke();
   }
 }

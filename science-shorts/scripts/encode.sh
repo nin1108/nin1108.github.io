@@ -7,6 +7,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 B="$ROOT/build/$THEME"
 OUT="$ROOT/out/${THEME}_1080x1920_60fps.mp4"
 mkdir -p "$ROOT/out"
+TITLE=$(python3 -c "import json;print(json.load(open('$ROOT/themes/$THEME/script.json'))['title'])")
 
 # 1) ラウドネス測定 → 線形ゲインで正規化
 J=$(ffmpeg -hide_banner -nostats -i "$B/audio/mix.wav" -af loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
@@ -26,6 +27,6 @@ cd "$B"
 ffmpeg -y -hide_banner -loglevel error -framerate 60 -i frames/f_%05d.png -vf "$VF" $X264 -pass 1 -passlogfile "$B/x264" -an -f mp4 /dev/null
 ffmpeg -y -hide_banner -loglevel error -framerate 60 -i frames/f_%05d.png -i audio/mix_norm.wav -vf "$VF" $X264 -pass 2 -passlogfile "$B/x264" \
   -c:a aac -b:a 320k -ar 48000 -ac 2 -shortest -movflags +faststart \
-  -metadata title="エルニーニョ現象はなぜ起きるのか" "$OUT"
+  -metadata title="$TITLE" "$OUT"
 rm -f "$B"/x264*.log*
 echo "$OUT"

@@ -7,6 +7,8 @@ import { createMap, createSST, createDecal } from './engine/map.js';
 import { createFan } from './engine/fan.js';
 import { createCloud } from './engine/objects.js';
 import * as FX from './engine/fx.js';
+import { createQuakeLayer } from './engine/quakes.js';
+import { createConveyor, createSlab } from './engine/conveyor.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
@@ -45,7 +47,7 @@ const ui = {
   wipe: document.getElementById('wipe'), vcredit: document.getElementById('vcredit'), topshade: document.getElementById('topshade'), flash: document.getElementById('flash'), vignette: document.getElementById('vignette'),
 };
 
-let TL, NARR, map, sst, fan, decals = [], clouds = [], streams = [];
+let TL, NARR, map, sst, fan, decals = [], clouds = [], streams = [], QD = null, qLayers = [], conv = null, slab = null;
 
 // ---- カメラ: (経度, 緯度, 画面幅に映る経度幅, 俯角) → Three.js カメラ ----
 const tanH = Math.tan(THREE.MathUtils.degToRad(28 / 2)) * (W / H);
@@ -94,6 +96,18 @@ function buildSpin() {
   spinTable = new Float32Array(n); let a = 0;
   for (let i = 0; i < n; i++) { spinTable[i] = a; a += env(TL.fan.rps, i * dt) * Math.PI * 2 * dt; }
 }
+// ベルトの移動距離 (速度エンベロープの積分) と、陸のプレートの曲がり (引きずり → 跳ね返り → 減衰振動)
+let travelTable = null;
+function travelAt(t) {
+  if (!travelTable) { const dt = 1 / 600, n = Math.ceil(TL.duration / dt) + 2; travelTable = new Float32Array(n); let a = 0;
+    for (let i = 0; i < n; i++) { travelTable[i] = a; a += env(TL.conveyor.speed, i * dt) * dt; } }
+  const f = t * 600, i = Math.floor(f); return lerp(travelTable[i] || 0, travelTable[i + 1] || 0, f - i);
+}
+function bendAt(t, S) {
+  if (t < S.snapAt) return S.maxBend * ease.inOutSine(invLerp(S.dragFrom, S.snapAt, t));
+  const u = t - S.snapAt;  // 跳ね返り: 減衰振動
+  return S.maxBend * Math.cos(u * 2 * Math.PI * S.freq) * Math.exp(-u * S.damp);
+}
 const spinAt = t => { const f = t * 600, i = Math.floor(f); return lerp(spinTable[i] || 0, spinTable[i + 1] || 0, f - i); };
 
 async function init() {
@@ -101,13 +115,14 @@ async function init() {
   NARR = await (await fetch(`${BASE}build/${THEME}/narration.json`)).json();
   TL = mod.buildTimeline(NARR);
   map = await createMap(scene, renderer, BASE);
-  sst = await createSST(scene, BASE);
+  if (TL.sst) sst = await createSST(scene, BASE);
   // デカール
-  for (const D of TL.decals) {
+  for (const D of TL.decals || []) {
     const o = createDecal(scene, D);
     o.spec = D; decals.push(o);
   }
-  // 扇風機
+  // 扇風機 (テーマで使う場合のみ)
+  if (TL.fan) {
   fan = createFan();
   scene.add(fan.root);
   const fpos = TL.fan.at;
@@ -116,18 +131,45 @@ async function init() {
   fan.shadow = createDecal(scene, { kind: 'shadow', w: TL.fan.size * 0.9, d: TL.fan.size * 0.7, order: 7 });
   fan.shadow.mesh.position.set(lonX(fpos[0]) + TL.fan.size * 0.08, 0.1, -mercY(fpos[1]) + TL.fan.size * 0.05);
   buildSpin();
+  }
+  // 震源データ・プレート境界
+  if (TL.quakes) {
+    QD = await (await fetch(`${BASE}assets/build/quakes.json`)).json();
+    for (const Q of TL.quakes) {
+      const data = QD[Q.source];
+      const o = createQuakeLayer(scene, data, { schedule: (i, r) => Q.schedule(i, r, data), mode: Q.mode, magMin: Q.magMin, magK: Q.magK });
+      o.spec = Q; qLayers.push(o);
+    }
+  }
+  // ベルトコンベア + 陸のプレート
+  if (TL.conveyor) {
+    const C = TL.conveyor;
+    conv = createConveyor({ width: C.width });
+    conv.root.position.set(lonX(C.at[0]), C.h, -mercY(C.at[1]));
+    conv.root.rotation.set(0, THREE.MathUtils.degToRad(C.yaw), 0, 'YXZ');
+    conv.body.rotation.z = THREE.MathUtils.degToRad(-C.dip);
+    conv.root.scale.setScalar(C.size); scene.add(conv.root);
+  }
+  if (TL.slab) {
+    const S = TL.slab;
+    slab = createSlab({ width: S.width, thick: S.thick });
+    slab.root.position.set(lonX(S.at[0]), S.h, -mercY(S.at[1]));
+    slab.root.rotation.set(0, THREE.MathUtils.degToRad(S.yaw), 0);
+    slab.root.scale.setScalar(S.size); scene.add(slab.root);
+  }
   // 雲
-  for (const C of TL.clouds) {
+  for (const C of TL.clouds || []) {
     const g = createCloud(C.seed, C.dark || 0);
     g.position.set(lonX(C.lon), C.h, -mercY(C.lat));
     scene.add(g); clouds.push({ g, C });
   }
-  streams = TL.streams.map(s => FX.makeStreams(s));
+  streams = (TL.streams || []).map(s => FX.makeStreams(s));
+  if (TL.legend?.html) ui.legend.innerHTML = TL.legend.html;
   if (TL.caption?.html) ui.caption.innerHTML = TL.caption.html;
   if (NARR.speaker) ui.vcredit.textContent = NARR.speaker; // 音声クレジット (例: VOICEVOX:青山龍星)
   // 字幕データ
   document.fonts && await document.fonts.ready;
-  await Promise.all(['700', '900'].map(w => document.fonts.load(`${w} 64px "Noto Sans JP"`, 'エルニーニョ現象海面水温')));
+  await Promise.all(['700', '900'].map(w => document.fonts.load(`${w} 64px "Noto Sans JP"`, 'エルニーニョ現象海面水温地震プレート')));
   // 事前に一度描画してシェーダをコンパイル
   renderer.compile(scene, camera);
   window.READY = true;
@@ -160,6 +202,8 @@ function setUI(t) {
     ui.kw.style.transform = `translate(calc(-50% + ${x}px), -50%) scale(${scale})`;
     ui.kwText.style.filter = `blur(${blur + out * 10}px)`;
     ui.kwText.textContent = K.text;
+    ui.kw.className = K.color || '';
+    if (K.size) ui.kwText.style.fontSize = K.size + 'px'; else ui.kwText.style.fontSize = '';
     const pulse = 1 + 0.12 * Math.exp(-u * 3) + 0.04 * Math.sin(u * 5);
     ui.kwGlow.style.opacity = clamp(u / 0.2) * (1 - out) * 0.9 * pulse;
     ui.kw.style.top = (K.y || 46) + '%';
@@ -189,12 +233,34 @@ window.renderFrame = function (f, sub = 0) {
   // 地図グレード (キーワード時に暗くする等)
   map.uniforms.uBright.value = env(TL.mapBright, t);
   // 海面水温レイヤー
+  if (sst) {
   sst.u.opacity.value = env(TL.sst.opacity, t);
   sst.u.front.value = env(TL.sst.front, t);
   sst.u.gain.value = env(TL.sst.gain, t);
   sst.u.frontGlow.value = env(TL.sst.frontGlow, t);
   sst.u.time.value = t;
   sst.mesh.visible = sst.u.opacity.value > 0.001;
+  }
+  // 震源レイヤー
+  for (const q of qLayers) {
+    const Q = q.spec;
+    q.u.uTime.value = t; q.u.uFade.value = env(Q.opacity, t);
+    q.u.uPx.value = Q.px ? clamp(ppu / Q.px[0], Q.px[1], Q.px[2]) : 1;
+    q.pts.visible = q.u.uFade.value > 0.001;
+  }
+  // ベルトコンベア: 出現ポップ + ベルトの移動距離 (速度エンベロープを数値積分)
+  if (conv) {
+    const C = TL.conveyor;
+    const k = popScale(t, C.popIn, 0.34) * (1 - (C.popOut ? ease.inBack(clamp((t - C.popOut) / 0.3)) : 0));
+    conv.body.scale.setScalar(Math.max(1e-4, k)); conv.root.visible = k > 0.001;
+    conv.setTravel(travelAt(t));
+  }
+  if (slab) {
+    const S = TL.slab;
+    const k = popScale(t, S.popIn, 0.34) * (1 - (S.popOut ? ease.inBack(clamp((t - S.popOut) / 0.3)) : 0));
+    slab.body.scale.setScalar(Math.max(1e-4, k)); slab.root.visible = k > 0.001;
+    slab.setBend(bendAt(t, S));
+  }
 
   // デカール
   for (const d of decals) {
@@ -209,6 +275,7 @@ window.renderFrame = function (f, sub = 0) {
 
   // 扇風機: 出現/退場スケール, ビルボード的な傾き, 回転
   const F = TL.fan;
+  if (F) {
   let s = popScale(t, F.popIn, 0.34);
   if (t > F.popOut) s *= 1 - ease.inBack(clamp((t - F.popOut) / 0.3));
   fan.body.scale.setScalar(Math.max(1e-4, s));
@@ -228,6 +295,7 @@ window.renderFrame = function (f, sub = 0) {
   const broken = t > F.breakAt;
   const blink = Math.floor(t * 6) % 2 === 0;
   fan.led.material.emissive.set(broken ? (blink ? '#ff2020' : '#300000') : '#38BDF8');
+  }
 
   // 雲 (ポップイン + ゆっくり漂う)
   for (const { g, C } of clouds) {
@@ -250,8 +318,11 @@ window.renderFrame = function (f, sub = 0) {
   for (const U of TL.upwelling || []) FX.drawUpwelling(ctx, gctx, (x, y, z) => proj(x, y, z), t, U);
   for (const R of TL.rain || []) FX.drawRain(ctx, proj, t, R);
   for (const Hh of TL.heat || []) FX.drawHeat(ctx, gctx, proj, t, Hh);
+  // プレート境界・地震波
+  if (QD) for (const B of TL.boundaries || []) FX.drawBoundaries(ctx, gctx, proj, t, B, QD.boundaries.filter(B.filter));
+  for (const Sh of TL.shocks || []) FX.drawShock(ctx, gctx, proj, t, Sh);
   // 電流・火花・煙 (扇風機のモーター位置から)
-  const sp = projObj(fan.sparkAnchor);
+  const sp = fan ? projObj(fan.sparkAnchor) : proj(0, 0, 0);
   const fxScale = clamp(ppu / 24, 0.5, 1.5);
   for (const Sm of TL.smoke || []) FX.drawSmoke(ctx, sp, t, Sm, fxScale);
   let flash = 0;
@@ -263,9 +334,10 @@ window.renderFrame = function (f, sub = 0) {
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(7px)'; ctx.drawImage(glowCanvas, 0, 0); ctx.filter = 'blur(18px)'; ctx.globalAlpha = 0.8; ctx.drawImage(glowCanvas, 0, 0); ctx.restore();
   for (const E of TL.ellipses || []) FX.drawEllipse(ctx, proj, t, E);
   for (const L of TL.labels || []) {
-    const p = L.follow === 'fan' ? projObj(fan.frontAnchor) : proj(lonX(L.lon), 0.5, -mercY(L.lat));
+    const p = L.follow === 'fan' ? projObj(fan.frontAnchor) : proj(lonX(L.lon), L.h ?? 0.5, -mercY(L.lat));
     FX.drawLabel(ctx, p, t, L);
   }
+  if (TL.flash) flash = Math.max(flash, env(TL.flash, t));
   ui.flash.style.opacity = flash * 0.35;
   setUI(t);
   return true;
@@ -281,6 +353,7 @@ window.motionSamples = function (f) {
   if (v > 26) return 6; if (v > 12) return 4; if (v > 6) return 2; return 1;
 };
 window.getTimeline = () => ({ duration: TL.duration, fps: TL.fps, sfx: TL.sfx, narration: NARR, credits: TL.credits,
-  fanRps: TL.fan.rps, wind: TL.streams[0]?.strength || [], music: TL.music || {} });
+  fanRps: TL.fan?.rps || TL.hum || [[0, 0], [TL.duration, 0]], wind: TL.windSound || TL.streams?.[0]?.strength || [[0, 0], [TL.duration, 0]],
+  music: TL.music || {}, stats: QD?.stats });
 
 init().catch(e => { console.error(e); window.INIT_ERROR = String(e.stack || e); });

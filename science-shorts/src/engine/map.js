@@ -43,7 +43,8 @@ export async function createMap(scene, renderer, base) {
     group.add(mesh);
   };
   await add(meta.base, 0, 0);
-  for (const d of meta.detail) await add(d, 0.004, 1);
+  let k = 0;
+  for (const d of meta.detail) await add(d, 0.004 + 0.002 * k++, 1);
   scene.add(group);
   // 地図の外側 (宇宙のような暗い背景)
   scene.background = new THREE.Color('#02090e');
