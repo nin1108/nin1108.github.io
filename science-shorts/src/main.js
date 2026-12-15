@@ -11,8 +11,16 @@ import { createQuakeLayer } from './engine/quakes.js';
 import { createConveyor, createSlab } from './engine/conveyor.js';
 import { createMoon, createCylinder, createTop } from './engine/props.js';
 
-const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
+// 画面サイズ (縦 1080x1920 / 横 1920x1080 など) は URL で指定
+const W = +(params.get('w') || 1080), H = +(params.get('h') || 1920);
+const LANDSCAPE = W > H;
+{
+  const st = document.getElementById('stage');
+  st.style.width = W + 'px'; st.style.height = H + 'px';
+  if (LANDSCAPE) st.classList.add('landscape');
+  for (const id of ['gl', 'fx']) { const c = document.getElementById(id); c.width = W; c.height = H; c.style.width = W + 'px'; c.style.height = H + 'px'; }
+}
 const THEME = params.get('theme') || 'elnino';
 const BASE = '../';
 
@@ -45,7 +53,7 @@ shadowCatcher.receiveShadow = true; shadowCatcher.position.y = 0.12; shadowCatch
 const ui = {
   subs: document.getElementById('subs'), kw: document.getElementById('keyword'), kwText: document.getElementById('kwText'),
   kwGlow: document.getElementById('kwGlow'), legend: document.getElementById('legend'), caption: document.getElementById('caption'),
-  wipe: document.getElementById('wipe'), vcredit: document.getElementById('vcredit'), topshade: document.getElementById('topshade'), flash: document.getElementById('flash'), vignette: document.getElementById('vignette'),
+  wipe: document.getElementById('wipe'), chapter: document.getElementById('chapter'), vcredit: document.getElementById('vcredit'), topshade: document.getElementById('topshade'), flash: document.getElementById('flash'), vignette: document.getElementById('vignette'),
 };
 
 let TL, NARR, map, sst, fan, props = [], API = null, decals = [], clouds = [], streams = [], QD = null, qLayers = [], conv = null, slab = null;
@@ -161,10 +169,10 @@ async function init() {
     slab.root.scale.setScalar(S.size); scene.add(slab.root);
   }
   // 汎用の小道具 (テーマ側の init/update 関数で制御)
-  API = { THREE, proj, projObj, lonX, mercY, env, ease, popScale, clamp, lerp, smooth, invLerp, noise1, track, W, H, FX, scene, BASE };
+  API = { THREE, proj, projObj, LANDSCAPE, renderer, camera, sun, map, lonX, mercY, env, ease, popScale, clamp, lerp, smooth, invLerp, noise1, track, W, H, FX, scene, BASE };
   const makers = { moon: () => createMoon(BASE), cylinder: () => createCylinder(), top: () => createTop() };
   for (const P of TL.props || []) {
-    const o = await makers[P.make]();
+    const o = typeof P.make === 'function' ? await P.make(API) : await makers[P.make]();
     scene.add(o.root); P.init?.(o, API);
     props.push({ o, P });
   }
@@ -229,8 +237,25 @@ function setUI(t) {
   }
   ui.topshade.style.opacity = TL.topShade ? env(TL.topShade, t) : 0;
   if (NARR.speaker && TL.voiceCredit) ui.vcredit.style.opacity = smooth(TL.voiceCredit.t0, TL.voiceCredit.t0 + 0.3, t) * (1 - smooth(TL.voiceCredit.t1, TL.voiceCredit.t1 + 0.3, t));
+  // 章タイトル (長尺用)
+  if (TL.chapters) {
+    let shownC = false;
+    for (const C of TL.chapters) {
+      if (t < C.t0 || t > C.t1 + 0.6) continue;
+      shownC = true;
+      const a = smooth(C.t0, C.t0 + 0.45, t) * (1 - smooth(C.t1, C.t1 + 0.5, t));
+      const u = clamp((t - C.t0) / 0.8);
+      ui.chapter.style.opacity = a;
+      ui.chapter.querySelector('.num').textContent = C.num;
+      ui.chapter.querySelector('.ttl').textContent = C.title;
+      ui.chapter.querySelector('.ttl').style.transform = `scale(${lerp(1.12, 1, ease.outExpo(u)) * (1 + 0.01 * (t - C.t0))})`;
+      ui.chapter.querySelector('.ttl').style.filter = `blur(${lerp(10, 0, ease.outCubic(u))}px)`;
+      ui.chapter.querySelector('.bar').style.width = lerp(0, 900, ease.outCubic(clamp((t - C.t0 - 0.2) / 0.8))) + 'px';
+    }
+    if (!shownC) ui.chapter.style.opacity = 0;
+  }
   // 黒ワイプ
-  const wu = clamp((t - TL.wipe.t0) / TL.wipe.dur);
+  const wu = TL.wipe ? clamp((t - TL.wipe.t0) / TL.wipe.dur) : 0;
   ui.wipe.style.transform = `translateX(${lerp(115, -15, ease.inOutCubic(wu))}%) skewX(-12deg)`;
   ui.wipe.style.opacity = wu > 0 ? 1 : 0;
 }
@@ -353,7 +378,7 @@ window.renderFrame = function (f, sub = 0) {
   }
   for (const E of TL.ellipses || []) FX.drawEllipse(ctx, proj, t, E);
   for (const L of TL.labels || []) {
-    const p = L.follow === 'fan' ? projObj(fan.frontAnchor) : proj(lonX(L.lon), L.h ?? 0.5, -mercY(L.lat));
+    const p = L.follow === 'fan' ? projObj(fan.frontAnchor) : L.xz ? proj(L.xz[0], L.h ?? 0.5, L.xz[1]) : proj(lonX(L.lon), L.h ?? 0.5, -mercY(L.lat));
     FX.drawLabel(ctx, p, t, L);
   }
   if (TL.flash) flash = Math.max(flash, env(TL.flash, t));
@@ -366,13 +391,13 @@ window.renderFrame = function (f, sub = 0) {
 window.motionSamples = function (f) {
   const t = f / TL.fps, dt = 1 / TL.fps;
   const a = camState(t), b = camState(t + dt);
-  const zoom = Math.abs(Math.log(b.w / a.w)) * 1080;      // ズーム時の画面端の移動量 (px 相当)
-  const pan = Math.hypot(lonX(b.lon) - lonX(a.lon), mercY(b.lat) - mercY(a.lat)) / a.w * 1080;
+  const zoom = Math.abs(Math.log(b.w / a.w)) * W;      // ズーム時の画面端の移動量 (px 相当)
+  const pan = Math.hypot(lonX(b.lon) - lonX(a.lon), mercY(b.lat) - mercY(a.lat)) / a.w * W;
   const v = Math.max(zoom * 0.5, pan);
   if (v > 26) return 6; if (v > 12) return 4; if (v > 6) return 2; return 1;
 };
 window.getTimeline = () => ({ duration: TL.duration, fps: TL.fps, sfx: TL.sfx, narration: NARR, credits: TL.credits,
   fanRps: TL.fan?.rps || TL.hum || [[0, 0], [TL.duration, 0]], wind: TL.windSound || TL.streams?.[0]?.strength || [[0, 0], [TL.duration, 0]],
-  music: TL.music || {}, stats: QD?.stats });
+  music: TL.music || {}, stats: QD?.stats, chapters: TL.chapters || [] });
 
 init().catch(e => { console.error(e); window.INIT_ERROR = String(e.stack || e); });

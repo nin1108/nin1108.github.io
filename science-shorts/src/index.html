@@ -30,6 +30,19 @@
   #keyword.red #kwText { text-shadow: 0 0 6px #ffd9cf, 0 0 22px #FF2020, 0 0 46px #FF2020, 0 0 90px rgba(255,32,32,.9), 0 8px 0 rgba(70,10,10,.55), 0 14px 24px rgba(0,0,0,.45); }
   #legend .depth { width: 600px; height: 16px; margin: 12px auto 6px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.5);
     background: linear-gradient(90deg, #FF4D21 0%, #FF9A2E 10%, #FFD447 25%, #38BDF8 50%, #6B52F2 100%); }
+  /* ---- 横画面 (1920x1080) ---- */
+  #stage.landscape #subs { top: 87%; font-size: 52px; }
+  #stage.landscape #kwText { font-size: 120px; }
+  #stage.landscape #kwGlow { width: 1500px; height: 240px; }
+  #stage.landscape #legend { top: 5%; left: auto; right: 48px; transform: none; text-align: right; }
+  #stage.landscape #caption { top: 5%; left: 48px; transform: none; text-align: left; font-size: 34px; }
+  #stage.landscape #caption small { font-size: 23px; }
+  #stage.landscape #vcredit { bottom: 2.5%; }
+  /* 章タイトル (長尺用) */
+  #chapter { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; }
+  #chapter .num { font-weight: 900; font-size: 44px; color: #38BDF8; letter-spacing: 8px; text-shadow: 0 0 18px rgba(56,189,248,.8), 0 2px 6px rgba(0,0,0,.8); }
+  #chapter .ttl { font-weight: 900; font-size: 96px; color: #fff; margin-top: 10px; text-shadow: 0 0 22px #2563FF, 0 0 50px rgba(37,99,255,.8), 0 6px 0 rgba(10,20,70,.55), 0 10px 24px rgba(0,0,0,.5); white-space: nowrap; }
+  #chapter .bar { width: 0; height: 4px; margin-top: 22px; background: linear-gradient(90deg, rgba(56,189,248,0), #38BDF8, rgba(56,189,248,0)); }
   /* 凡例・注記 */
   #legend { position: absolute; left: 50%; top: 7.8%; transform: translateX(-50%); opacity: 0; text-align: center; color: #dff4ff;
     font-weight: 700; font-size: 36px; text-shadow: 0 2px 6px rgba(0,0,0,.8); white-space: nowrap; }
@@ -65,6 +78,7 @@
   <div id="caption"></div>
   <div id="keyword"><div id="kwGlow"></div><div id="kwText"></div></div>
   <div id="subs"></div>
+  <div id="chapter"><div class="num"></div><div class="ttl"></div><div class="bar"></div></div>
   <div id="vcredit"></div>
   <div id="wipe"></div>
 </div>

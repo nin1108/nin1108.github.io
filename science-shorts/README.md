@@ -11,6 +11,8 @@
 
 第 3 作: **「もしも月がなくなったら？」（20 秒）** → `out/moon_1080x1920_60fps.mp4`（テーマ `moon`。NASA の月テクスチャ・気象庁の潮位推算値の調和解析・3D メスシリンダーとコマ）
 
+第 4 作（横動画）: **「日本列島の誕生」（約4分45秒, 1920×1080, 30fps）** → 全体版 `out/japan_birth_1920x1080_30fps.mp4`（リポジトリには容量の都合で章ごとの分割版 `out/japan_birth_chapters/` を収録）
+
 ## 納品物
 
 | ファイル | 内容 |
@@ -111,3 +113,14 @@ uv venv -p python3.12 /opt/ttsvenv && VIRTUAL_ENV=/opt/ttsvenv uv pip install to
   地図端の黒帯・データレイヤーの深度競合・扇風機の白飛び・世界地図での見切れなどを修正して再レンダリング。
 - ナレーションは音声認識（faster-whisper small）で聞き取れることを確認。
 - ラウドネスは ffmpeg ebur128 で計測し、ナレーションに対して BGM は約 -15dB 以下になるよう調整。
+
+## 横動画・長尺の作り方（第4作で追加）
+
+- `script.json` に `"width": 1920, "height": 1080, "fps": 30, "duration": "auto"` を指定すると横画面・長尺モードになる。
+  - 各行の `start` を省略すると、前の行の終わり＋`gap` 秒で自動配置される。章の最初の行には `"chapter": n` と長めの `gap` を付ける。
+  - `tts` に読み方を調整した文（ひらがな・読点）を書くと、字幕は `text` のまま音声だけ変えられる。
+- `timeline.js` の `chapters`（章タイトル）、`props`（独自の 3D: `make` に関数を渡せる）、`overlays`（2D 描画）で章ごとの演出を組む。
+- 描画は `node scripts/render.mjs --theme <名前> --out build/<名前>/segs --segments 300 --workers 3`。
+  - 300 フレームごとに直接 MP4 化するので、画像の連番でディスクを使わない。途中で止めても、完成済みのセグメントは飛ばして再開できる。
+- 書き出しは `./scripts/encode_long.sh <名前>`。全体版（2 パス・平均 12Mbps）と、章ごとの分割版（`out/<名前>_chapters/`）を作る。
+- 「日本列島の誕生」のデータは `scripts/build_japan.py` で作成する（付加体の分布・標高と水深・日本の切り抜き・GPS 速度）。

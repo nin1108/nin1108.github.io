@@ -2,3 +2,4 @@ node_modules/
 build/
 assets/raw/
 __pycache__/
+out/japan_birth_1920x1080_30fps.mp4

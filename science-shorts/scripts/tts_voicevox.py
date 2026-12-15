@@ -60,8 +60,23 @@ def moras(q):
     return out
 
 
-def synth_line(text, speed):
+def unvoice_off(q):
+    """無声化 (大文字の I/U) を有声に戻して聞き取りやすくする。"""
+    prev = 5.5
+    for ap in q.accent_phrases:
+        for m in _g(ap, 'moras'):
+            v = _g(m, 'vowel')
+            if v in ('I', 'U'):
+                for k, val in (('vowel', v.lower()), ('vowel_length', 0.055), ('pitch', prev)):
+                    if isinstance(m, dict): m[k] = val
+                    else: setattr(m, k, val)
+            p = _g(m, 'pitch')
+            if p: prev = p
+
+
+def synth_line(text, speed, voiced=False):
     q = synth.create_audio_query(text, style_id)
+    if voiced: unvoice_off(q)
     q.speed_scale = speed
     # 読点の間を詰める (テンポを保ったまま区切りを残す)
     ps = vcfg.get('pauseScale', 0.5)
@@ -82,10 +97,13 @@ def synth_line(text, speed):
 
 
 res = []
+prev_end = 0.0
 for ln in spec['lines']:
+    if 'start' not in ln:  # 長尺: 前の行の終わり + 間 (gap) で自動配置
+        ln['start'] = round(prev_end + ln.get('gap', 0.6), 3)
     speed = vcfg.get('speedScale', 1.15)
     for _ in range(8):
-        a, q = synth_line(ln.get('tts', ln['text']), speed)  # tts: 読み・間の調整用 (字幕は text)
+        a, q = synth_line(ln.get('tts', ln['text']), speed, ln.get('voiced', False))  # tts: 読み・間の調整用 (字幕は text)
         dur = len(a) / SR
         if dur <= ln['max'] or speed >= 1.5:
             break
@@ -102,8 +120,11 @@ for ln in spec['lines']:
     bounds = [0.0] + [float(starts[min(len(starts) - 1, int(round(c * len(starts))))]) for c in cum[:-1]] + [dur]
     subs = [{'text': s, 'start': round(ln['start'] + max(0, bounds[k] - 0.03), 3), 'end': round(ln['start'] + bounds[k + 1], 3)}
             for k, s in enumerate(ln['subs'])]
-    res.append({'id': ln['id'], 'start': ln['start'], 'dur': round(dur, 3), 'speed': round(speed, 3), 'text': ln['text'],
+    prev_end = ln['start'] + dur
+    res.append({'id': ln['id'], 'start': ln['start'], 'chapter': ln.get('chapter'), 'dur': round(dur, 3), 'speed': round(speed, 3), 'text': ln['text'],
                 'kana': q.kana, 'subs': subs})
     print(ln['id'], f'{dur:.2f}s speed={speed:.2f}', q.kana, flush=True)
-json.dump({'theme': theme, 'sr': SR, 'engine': 'voicevox', 'speaker': f'VOICEVOX:{want_name}', 'style': want_style,
+total = round(prev_end + spec.get('tail', 2.0), 2) if spec.get('duration') == 'auto' else spec['duration']
+print('total duration', total)
+json.dump({'theme': theme, 'sr': SR, 'engine': 'voicevox', 'duration': total, 'speaker': f'VOICEVOX:{want_name}', 'style': want_style,
            'lines': res}, open(os.path.join(outdir, '..', 'narration.json'), 'w'), ensure_ascii=False, indent=1)

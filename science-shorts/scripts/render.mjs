@@ -21,6 +21,8 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => {
   if (v.startsWith('--')) a.push([v.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]); return a;
 }, []));
 const theme = args.theme || 'elnino';
+const SPEC = JSON.parse(fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'themes', theme, 'script.json')));
+const VW = SPEC.width || 1080, VH = SPEC.height || 1920;
 const outDir = path.resolve(ROOT, args.out || `build/${theme}/frames`);
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -33,11 +35,11 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
-const url = `http://127.0.0.1:${server.address().port}/src/index.html?theme=${theme}`;
+const url = `http://127.0.0.1:${server.address().port}/src/index.html?theme=${theme}&w=${VW}&h=${VH}`;
 
 async function openPage() {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-vsync', '--font-render-hinting=none'] });
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 });
   page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', e => console.error('[pageerror]', e.message));
   await page.goto(url);
@@ -47,16 +49,15 @@ async function openPage() {
   return { browser, page };
 }
 
-const clip = { x: 0, y: 0, width: 1080, height: 1920 };
+const clip = { x: 0, y: 0, width: VW, height: VH };
 async function shot(page, f, sub) {
   await page.evaluate(([f, s]) => window.renderFrame(f, s), [f, sub]);
   return page.screenshot({ clip, type: 'png', animations: 'disabled', caret: 'hide' });
 }
 
-async function renderOne(page, f, blur) {
+async function frameBuffer(page, f, blur) {
   const n = blur ? await page.evaluate(f => window.motionSamples(f), f) : 1;
-  const file = path.join(outDir, `f_${String(f).padStart(5, '0')}.png`);
-  if (n <= 1) { fs.writeFileSync(file, await shot(page, f, 0)); return n; }
+  if (n <= 1) return shot(page, f, 0);
   // シャッター角 180°: フレーム間隔の前後 1/4 ずつ
   let acc = null, w = 0, h = 0;
   for (let i = 0; i < n; i++) {
@@ -67,8 +68,24 @@ async function renderOne(page, f, blur) {
   }
   const out = new PNG({ width: w, height: h });
   for (let k = 0; k < acc.length; k++) out.data[k] = Math.round(acc[k] / n);
-  fs.writeFileSync(file, PNG.sync.write(out, { deflateLevel: 3 }));
-  return n;
+  return PNG.sync.write(out, { deflateLevel: 1 });
+}
+async function renderOne(page, f, blur) {
+  fs.writeFileSync(path.join(outDir, `f_${String(f).padStart(5, '0')}.png`), await frameBuffer(page, f, blur));
+}
+// セグメント単位で直接動画化 (長尺でディスクを使わない): ffmpeg へ PNG をパイプ
+import { spawn } from 'node:child_process';
+async function renderSegment(page, frames, file, fps, blur) {
+  const tmp = file + '.part.mp4';
+  const ff = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '10', '-pix_fmt', 'yuv420p', '-r', String(fps), tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const done = new Promise((res, rej) => ff.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));
+  for (const f of frames) {
+    const buf = await frameBuffer(page, f, blur);
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+  }
+  ff.stdin.end(); await done;
+  fs.renameSync(tmp, file);
 }
 
 const probe = await openPage();
@@ -83,6 +100,25 @@ else {
 }
 const blur = !args.noblur;
 const nW = Math.max(1, +(args.workers || 1));
+if (args.segments) { // --segments <フレーム数>: 長尺モード
+  const SEG = +args.segments, segs = [];
+  for (let s0 = 0; s0 < frames.length; s0 += SEG) segs.push(frames.slice(s0, s0 + SEG));
+  const pagesS = [probe];
+  for (let i = 1; i < nW; i++) pagesS.push(await openPage());
+  let nextS = 0, doneS = 0; const t0s = Date.now();
+  await Promise.all(pagesS.map(async ({ page }) => {
+    while (nextS < segs.length) {
+      const k = nextS++, file = path.join(outDir, `seg_${String(segs[k][0]).padStart(6, '0')}.mp4`);
+      if (fs.existsSync(file) && !args.force) { doneS++; continue; }   // 途中から再開できる
+      await renderSegment(page, segs[k], file, info.fps, blur);
+      doneS++;
+      const el = (Date.now() - t0s) / 1000;
+      console.log(`segment ${doneS}/${segs.length}  ${(el / 60).toFixed(1)}min elapsed`);
+    }
+  }));
+  for (const p of pagesS) await p.browser.close();
+  server.close(); console.log('rendered segments to', outDir); process.exit(0);
+}
 const pages = [probe];
 for (let i = 1; i < nW; i++) pages.push(await openPage());
 let next = 0, done = 0; const t0 = Date.now();

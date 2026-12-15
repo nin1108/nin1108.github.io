@@ -288,6 +288,13 @@ def bgm():
     prog = [[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]]
     def chord_at(tt): return prog[int(tt // 2.0) % 4]
     brk, reb, hit, calm, end = M.get('breakAt', 7), M.get('rebuild', 9), M.get('hit', 13.25), M.get('calm', 16), M.get('end', DUR)
+    LONG = M.get('long', False)
+    if LONG:  # 長尺: 4 秒ごとのコード、章ごとに転調、章タイトルで盛り上がる穏やかな構成
+        chs = sorted(M.get('chapters', []))
+        trans = [0, -2, 3, 5, -4, 2, 0, 3]
+        def chord_at(tt):
+            k = sum(1 for c in chs if tt >= c)
+            return [x + trans[k % len(trans)] for x in prog[int(tt // 4.0) % 4]]
     # 全体のエネルギー曲線
     energy = env_points([[0, 0.55], [3.0, 0.7], [brk, 0.75], [brk + 0.4, 0.15], [reb, 0.2], [hit - 0.05, 0.75], [hit, 1.0], [calm, 0.8], [end - 0.4, 0.75], [end, 0.0]], t)
     # パッド
@@ -339,16 +346,26 @@ def bgm():
         if i0 + len(kshape) >= N: break
         kick[i0:i0 + len(kshape)] += kshape
     kick_gate = env_points([[0, 0.0], [hit - 0.01, 0.0], [hit, 0.8], [calm, 0.5], [end, 0.5]], t)
+    if LONG:
+        pts = [[0, 0.0], [1.5, 0.55]]
+        for c in chs: pts += [[c - 0.6, 0.5], [c + 0.3, 0.95], [c + 4.5, 0.62], [c + 7.0, 0.5]]
+        pts += [[end - 3.0, 0.65], [end, 0.0]]
+        pts = sorted(pts, key=lambda p: p[0])
+        energy = env_points(pts, t)
+        bass_gate = np.full_like(t, 0.55); arp_gate = env_points([[0, 0], [3.0, 0.0], [5.0, 0.6], [end - 1, 0.6], [end, 0]], t)
+        hat_gate = np.full_like(t, 0.25)
+        kp = [[0, 0]]
+        for c in chs: kp += [[c - 0.01, 0], [c, 0.55], [c + 5.0, 0.0]]
+        kick_gate = env_points(kp, t)
     # 故障時のテープストップ (ピッチを落として止める)
     mus = pad * 0.9 + bass * bass_gate + arp * arp_gate + hat * hat_gate * 0.5 + kick * kick_gate
     i_b = int(brk * SR); L = int(0.45 * SR)
-    seg = mus[i_b:i_b + L].copy()
-    rate = np.linspace(1, 0.05, L); pos = np.cumsum(rate)
-    stopped = np.interp(pos, np.arange(L), seg) * np.linspace(1, 0, L) ** 0.5
-    if M.get('tapeStop', True):
-        mus[i_b:i_b + L] = stopped
+    if M.get('tapeStop', True) and i_b + L <= N:
+        seg = mus[i_b:i_b + L].copy()
+        rate = np.linspace(1, 0.05, L); pos = np.cumsum(rate)
+        mus[i_b:i_b + L] = np.interp(pos, np.arange(L), seg) * np.linspace(1, 0, L) ** 0.5
     # 低音ドローン (緊張感)
-    drone = np.sin(2 * np.pi * 55 * t) * 0.18 * env_points([[0, 0], [brk + 0.2, 0], [brk + 0.6, 1], [hit, 1], [hit + 0.3, 0.3]], t)
+    drone = np.sin(2 * np.pi * 55 * t) * 0.18 * env_points([[0, 0], [brk + 0.2, 0], [brk + 0.6, 1], [hit, 1], [hit + 0.3, 0.3]], t) * (0 if LONG else 1)
     mus = (mus + drone) * energy
     out = stereo(mus, 0, 0.6)
     return reverb(out, 1.4, 0.18, 21)
@@ -395,7 +412,7 @@ def main():
     duck = 1 - 0.55 * np.clip(vo_env / (vo_env.max() * 0.25), 0, 1)
     music *= duck[:, None]
     nar_st = np.stack([nar, nar], 1)
-    mix = nar_st * db(-3) + music * db(-12.5) + sfx * db(-6)
+    mix = nar_st * db(-3) + music * db(TL.get('music', {}).get('gainDb', -12.5)) + sfx * db(-6)
     # マスター: ソフトリミッター
     mix = np.tanh(mix * 1.1) / 1.1
     mix = mix * (0.95 / np.abs(mix).max())
