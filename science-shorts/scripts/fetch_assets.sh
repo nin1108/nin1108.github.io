@@ -24,3 +24,9 @@ curl -fsL -o usgs/b.csv "$J&starttime=2010-01-01&endtime=2025-01-01"
 (cat usgs/a.csv; tail -n +2 usgs/b.csv) > usgs/japan_m45_1995_2024.csv && rm usgs/a.csv usgs/b.csv
 # プレート境界 PB2002 (Bird 2003, ODC-By 1.0)
 [ -d tectonicplates ] || git clone --depth 1 https://github.com/fraxen/tectonicplates
+# 月 (NASA SVS CGI Moon Kit) と BMNG 分割タイル D1 (日本付近の 240px/度)、気象庁の潮位推算値 (大浦)
+mkdir -p moon jma
+curl -fsL -o moon/lroc_color_poles_4k.tif https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif
+curl -fsL -o moon/ldem_3_8bit.jpg https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_3_8bit.jpg
+curl -fL -o bmng_D1_200407.jpg https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x21600.D1.jpg
+curl -fsL -o jma/OU_2025.txt https://www.data.jma.go.jp/kaiyou/data/db/tide/suisan/txt/2025/OU.txt

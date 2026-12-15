@@ -9,6 +9,7 @@ import { createCloud } from './engine/objects.js';
 import * as FX from './engine/fx.js';
 import { createQuakeLayer } from './engine/quakes.js';
 import { createConveyor, createSlab } from './engine/conveyor.js';
+import { createMoon, createCylinder, createTop } from './engine/props.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
@@ -47,7 +48,7 @@ const ui = {
   wipe: document.getElementById('wipe'), vcredit: document.getElementById('vcredit'), topshade: document.getElementById('topshade'), flash: document.getElementById('flash'), vignette: document.getElementById('vignette'),
 };
 
-let TL, NARR, map, sst, fan, decals = [], clouds = [], streams = [], QD = null, qLayers = [], conv = null, slab = null;
+let TL, NARR, map, sst, fan, props = [], API = null, decals = [], clouds = [], streams = [], QD = null, qLayers = [], conv = null, slab = null;
 
 // ---- カメラ: (経度, 緯度, 画面幅に映る経度幅, 俯角) → Three.js カメラ ----
 const tanH = Math.tan(THREE.MathUtils.degToRad(28 / 2)) * (W / H);
@@ -114,6 +115,8 @@ async function init() {
   const mod = await import(`${BASE}themes/${THEME}/timeline.js`);
   NARR = await (await fetch(`${BASE}build/${THEME}/narration.json`)).json();
   TL = mod.buildTimeline(NARR);
+  document.fonts && await document.fonts.ready;
+  await Promise.all(['700', '900'].map(w => document.fonts.load(`${w} 64px "Noto Sans JP"`, 'エルニーニョ現象海面水温地震プレート月潮0123456789m')));
   map = await createMap(scene, renderer, BASE);
   if (TL.sst) sst = await createSST(scene, BASE);
   // デカール
@@ -156,6 +159,14 @@ async function init() {
     slab.root.position.set(lonX(S.at[0]), S.h, -mercY(S.at[1]));
     slab.root.rotation.set(0, THREE.MathUtils.degToRad(S.yaw), 0);
     slab.root.scale.setScalar(S.size); scene.add(slab.root);
+  }
+  // 汎用の小道具 (テーマ側の init/update 関数で制御)
+  API = { THREE, proj, projObj, lonX, mercY, env, ease, popScale, clamp, lerp, smooth, invLerp, noise1, track, W, H, FX, scene, BASE };
+  const makers = { moon: () => createMoon(BASE), cylinder: () => createCylinder(), top: () => createTop() };
+  for (const P of TL.props || []) {
+    const o = await makers[P.make]();
+    scene.add(o.root); P.init?.(o, API);
+    props.push({ o, P });
   }
   // 雲
   for (const C of TL.clouds || []) {
@@ -306,6 +317,9 @@ window.renderFrame = function (f, sub = 0) {
     g.position.y = C.h + Math.sin(t * 1.3 + C.seed) * 0.15;
   }
 
+  API.cam = c;
+  for (const { o, P } of props) P.update?.(o, t, API);
+
   renderer.render(scene, camera);
 
   // ---- 2D オーバーレイ ----
@@ -332,6 +346,11 @@ window.renderFrame = function (f, sub = 0) {
   ctx.globalCompositeOperation = 'source-over';
   // 発光レイヤーを合成 (ソフトブルーム)
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(7px)'; ctx.drawImage(glowCanvas, 0, 0); ctx.filter = 'blur(18px)'; ctx.globalAlpha = 0.8; ctx.drawImage(glowCanvas, 0, 0); ctx.restore();
+  if (TL.overlays) { // テーマ固有の 2D 描画 (発光は専用に合成)
+    gctx.clearRect(0, 0, W, H);
+    for (const O of TL.overlays) O(ctx, gctx, t, API, props);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(7px)'; ctx.drawImage(glowCanvas, 0, 0); ctx.filter = 'blur(16px)'; ctx.globalAlpha = 0.7; ctx.drawImage(glowCanvas, 0, 0); ctx.restore();
+  }
   for (const E of TL.ellipses || []) FX.drawEllipse(ctx, proj, t, E);
   for (const L of TL.labels || []) {
     const p = L.follow === 'fan' ? projObj(fan.frontAnchor) : proj(lonX(L.lon), L.h ?? 0.5, -mercY(L.lat));

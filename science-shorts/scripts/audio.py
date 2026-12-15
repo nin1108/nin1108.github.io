@@ -257,12 +257,22 @@ def sfx_line_draw(d=0.9, seed=29):
     return stereo(x, -0.3 + 0.6 * 0, 0.5)
 
 
+def sfx_water(d=3.4, seed=31):
+    """潮の満ち引き: ゆっくり寄せては返す水音。"""
+    t = t_(d)
+    swell = 0.55 + 0.45 * np.sin(2 * np.pi * 1.0 * t - 1.2)
+    x = tvfilter_lp(noise(d, seed), 350 + 1400 * swell, q=0.4) * swell
+    x += 0.25 * bp(noise(d, seed + 1), 2000, 6000) * swell ** 3
+    x *= np.clip(t / 0.3, 0, 1) * np.clip((d - t) / 0.6, 0, 1)
+    return reverb(stereo(x, 0, 0.9), 1.2, 0.3, 32)
+
+
 BUILDERS = {
     'whoosh': lambda: sfx_whoosh(0.5, 400, 4200, 1), 'whoosh_big': lambda: sfx_whoosh(0.8, 250, 3200, 2, True),
     'pop': lambda: sfx_pop(False), 'pop_out': lambda: sfx_pop(True), 'blip': sfx_blip, 'sub_hit': sfx_sub_hit,
     'impact': sfx_impact, 'impact_small': sfx_impact_small, 'zap': sfx_zap, 'sparks': sfx_sparks,
     'air_rumble': sfx_air_rumble, 'riser': sfx_riser, 'scribble': sfx_scribble, 'shimmer': sfx_shimmer, 'rain': sfx_rain,
-    'tick_bed': sfx_tick_bed, 'creak': sfx_creak, 'quake': sfx_quake, 'line_draw': sfx_line_draw,
+    'water': sfx_water, 'tick_bed': sfx_tick_bed, 'creak': sfx_creak, 'quake': sfx_quake, 'line_draw': sfx_line_draw,
     'wind': None, 'motor_start': None, 'motor_stop': None,   # 連続音として fan_and_wind() で生成
 }
 

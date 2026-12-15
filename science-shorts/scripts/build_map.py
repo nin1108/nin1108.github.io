@@ -100,7 +100,8 @@ def grade(rgb, water):
     return out
 
 
-def build(src, x0, x1, lat0, lat1, ppd, name, polys_land, polys_lake):
+def build(src, x0, x1, lat0, lat1, ppd, name, polys_land, polys_lake, src_ext=None):
+    """src_ext = (西端経度, 北端緯度, px/deg) — 省略時は全球 (-180, 90)。"""
     """src: 正距円筒 (H,W,3) uint8 (lon -180..180, lat 90..-90)."""
     SH, SW = src.shape[:2]
     y0, y1 = float(merc_y(lat0)), float(merc_y(lat1))
@@ -110,13 +111,14 @@ def build(src, x0, x1, lat0, lat1, ppd, name, polys_land, polys_lake):
     # 出力画素 -> 経度 / 緯度
     xs = x0 + (np.arange(w) + 0.5) / ppd
     lon = (xs + 180.0) % 360.0 - 180.0
-    sx = (lon + 180.0) / 360.0 * SW - 0.5
+    slon0, slat1, sppd = src_ext or (-180.0, 90.0, SW / 360.0)
+    sx = ((lon - slon0) % 360.0) * sppd - 0.5
     ys = y1 - (np.arange(h) + 0.5) / ppd
     lat = inv_merc_y(ys)
-    sy = (90.0 - lat) / 180.0 * SH - 0.5
+    sy = (slat1 - lat) * sppd - 0.5
     # バイリニア補間 (行ごとに処理してメモリを抑える)
     ix0 = np.floor(sx).astype(np.int64); fx = (sx - ix0).astype(np.float32)[None, :, None]
-    ix1 = (ix0 + 1) % SW; ix0 = ix0 % SW
+    ix1 = np.clip(ix0 + 1, 0, SW - 1); ix0 = np.clip(ix0, 0, SW - 1)
     out = np.empty((h, w, 3), np.float32)
     CH = 512
     for r0 in range(0, h, CH):
@@ -144,6 +146,22 @@ def build(src, x0, x1, lat0, lat1, ppd, name, polys_land, polys_lake):
     return dict(file=name + '.jpg', x0=x0, x1=x1, y0=y0, y1=y1, lat0=lat0, lat1=lat1, w=w, h=h)
 
 
+def add_region_hr(name, tile, tlon0, tlat1, lon0, lon1, lat0, lat1, ppd):
+    """BMNG の 21600x21600 分割タイル (240 px/deg) から高解像度タイルを作る。
+    例: python build_map.py --region-hr ariake bmng_D1_200407.jpg 90 90 129.2 131.4 32.3 33.9 240"""
+    src = np.asarray(Image.open(os.path.join(RAW, tile)).convert('RGB'))
+    land = load_polys('ne_10m_land.zip', 'ne_10m_land')
+    lakes = load_polys('ne_10m_lakes.zip', 'ne_10m_lakes')
+    x0 = lon0 - 360 if lon0 >= 30 else lon0
+    x1 = lon1 - 360 if lon1 >= 30 else lon1
+    m = build(src, x0, x1, lat0, lat1, ppd, f'map_detail_{name}', land, lakes, src_ext=(tlon0, tlat1, 240.0))
+    mp = os.path.join(OUT, 'map_meta.json')
+    meta = json.load(open(mp))
+    meta['detail'] = [d for d in meta['detail'] if d['file'] != m['file']] + [m]
+    json.dump(meta, open(mp, 'w'), indent=1)
+    print('added', m['file'])
+
+
 def add_region(name, lon0, lon1, lat0, lat1, ppd):
     """既存の map_meta.json に高解像度タイルを 1 枚追加する (テーマごとの拡大地域用)。
     例: python build_map.py --region japan 118 160 18 52 80"""
@@ -161,6 +179,9 @@ def add_region(name, lon0, lon1, lat0, lat1, ppd):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == '--region-hr':
+        a = sys.argv[2:]
+        return add_region_hr(a[0], a[1], *map(float, a[2:9]))
     if len(sys.argv) > 1 and sys.argv[1] == '--region':
         a = sys.argv[2:]
         return add_region(a[0], *map(float, a[1:6]))

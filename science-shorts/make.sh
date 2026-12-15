@@ -10,6 +10,9 @@ TTS_PY=${TTS_PY:-/opt/ttsvenv/bin/python} # Python 3.12 + kokoro + misaki[ja] (K
 [ -f assets/build/map_meta.json ] || $PY scripts/build_map.py
 [ -f assets/build/sst_meta.json ] || $PY scripts/build_sst.py
 [ -f assets/build/quakes.json ] || $PY scripts/build_quakes.py
+[ -f assets/build/tide_OU.json ] || $PY scripts/build_tide.py OU 2025
+[ -f assets/build/moon_color.jpg ] || $PY scripts/build_moon.py
+grep -q map_detail_ariake assets/build/map_meta.json || $PY scripts/build_map.py --region-hr ariake bmng_D1_200407.jpg 90 90 129.3 131.3 32.3 33.8 240
 grep -q map_detail_japan assets/build/map_meta.json || $PY scripts/build_map.py --region japan 118 160 18 52 80
 ENGINE=$($PY -c "import json,sys;print(json.load(open('themes/$THEME/script.json')).get('engine','kokoro'))")
 if [ "$ENGINE" = voicevox ]; then $PY scripts/tts_voicevox.py "$THEME"; else $TTS_PY scripts/tts.py "$THEME"; fi

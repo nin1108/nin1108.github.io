@@ -9,6 +9,8 @@
 
 第 2 作: **「なぜ日本は地震が多いのか」（20 秒）** → `out/quake_1080x1920_60fps.mp4`（テーマ `quake`。USGS 震源カタログ・PB2002 プレート境界・3D ベルトコンベア）
 
+第 3 作: **「もしも月がなくなったら？」（20 秒）** → `out/moon_1080x1920_60fps.mp4`（テーマ `moon`。NASA の月テクスチャ・気象庁の潮位推算値の調和解析・3D メスシリンダーとコマ）
+
 ## 納品物
 
 | ファイル | 内容 |
@@ -40,12 +42,14 @@ science-shorts/
 │       ├─ objects.js        3D 雨雲
 │       ├─ quakes.js         震源の点群 (規模・深さで色分け、出現アニメーション)
 │       ├─ conveyor.js       3D ベルトコンベア / しなって跳ね返る板
+│       ├─ props.js          月 / メスシリンダー (潮位計) / コマ (地軸)。timeline.js の props[].update で自由に制御
 │       └─ fx.js             風の流線・電流・火花・煙・手書き楕円・地図ラベル・雨・陽炎・湧昇
 └─ scripts/
     ├─ fetch_assets.sh       実データのダウンロード
     ├─ build_map.py          Blue Marble → メルカトル図法 + Natural Earth 海岸線で海を色補正
     ├─ build_sst.py          OISST 日別 → 月平均の平年差テクスチャ + カラーマップ
     ├─ build_quakes.py       USGS 震源カタログ + PB2002 プレート境界 → quakes.json (日本周辺の割合も集計)
+    ├─ build_tide.py         気象庁の潮位推算値を調和解析し「太陽の潮のみ」を推定 → tide_<地点>.json
     ├─ tts_voicevox.py       VOICEVOX (既定: 青山龍星 ノーマル) でナレーション合成、モーラ長から字幕タイミング算出
     ├─ tts.py                Kokoro-82M 版 (script.json の engine を kokoro にすると使用)
     ├─ render.mjs            ヘッドレス Chromium で 1 フレームずつ描画 (並列・モーションブラー)
@@ -86,6 +90,7 @@ uv venv -p python3.12 /opt/ttsvenv && VIRTUAL_ENV=/opt/ttsvenv uv pip install to
    - `streams`（流線）/ `decals`（地表の発光パッチ: warm・cold・dry）/ `sst`（データレイヤーのリビール）/
      `electric`・`sparks`・`smoke` / `ellipses`（手書き楕円）/ `labels`（水色の地名ラベル）/ `keywords`（中央の極太キーワード）/
      `clouds`・`rain`・`heat`（天候アイコン）/ `legend`・`caption` / `wipe`。
+   - `props` … 3D 小道具 `{make, init(o, api), update(o, t, api)}`、`overlays` … 2D 描画関数 `(ctx, glow, t, api, props)`。テーマ固有の動きはここに関数で書ける。
    - `sfx` … `[秒, 効果音名, dB]`。効果音名は `scripts/audio.py` の `BUILDERS` を参照。`music` で BGM の構成点を指定。
 4. データレイヤーを差し替える場合は `scripts/build_sst.py` を参考に、地図と同じ座標系（x = 経度を -330〜30 に展開、y = メルカトル Y[度]）のテクスチャを作る。
 5. `./make.sh <new>`。
