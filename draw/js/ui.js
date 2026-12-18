@@ -358,6 +358,8 @@ const MENUS = [
     { label: 'PDF として保存 (印刷)', sc: 'Mod+P', run: () => io.exportAs({ format: 'pdf' }) },
     { sep: true },
     { label: 'ドキュメント設定…', sc: 'Alt+Mod+P', run: docSetupDialog },
+    { sep: true },
+    { label: 'ピクトアニメで動かす (選択範囲)', run: () => io.sendToAnime() },
   ] },
   { label: '編集', items: [
     { label: () => `取り消し${historyLabel(-1) ? ` (${historyLabel(-1)})` : ''}`, help: '取り消し', sc: 'Mod+Z', run: undo, enabled: canUndo },
