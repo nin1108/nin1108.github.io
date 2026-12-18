@@ -399,6 +399,22 @@ function printPDF({ area, background }) {
 }
 function escapeHTML(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+// ---------- ピクトアニメへ渡す ----------
+/** 選択範囲 (なければアートボード) を透過 PNG にして、ピクトアニメで開く */
+export async function sendToAnime() {
+  const area = state.selection.length ? 'selection' : 'artboard';
+  const r = exportRect(area);
+  const scale = Math.min(4, 1000 / Math.max(r.width, r.height, 1));
+  try {
+    const c = renderToCanvas({ area, scale, background: false });
+    await kvSet('handoff', c.toDataURL('image/png'));
+    const w = window.open('anime/?from=studio', '_blank');
+    if (!w) location.href = 'anime/?from=studio';
+  } catch (e) {
+    toast('ピクトアニメに送れませんでした: ' + e.message, 4000);
+  }
+}
+
 // ---------- ドラッグ＆ドロップ・貼り付け ----------
 export function initDropAndPaste(stage) {
   stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.classList.add('drop'); });
