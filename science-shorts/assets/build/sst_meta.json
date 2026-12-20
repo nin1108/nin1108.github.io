@@ -1,0 +1,13 @@
+{
+ "file": "sst_anom.png",
+ "cmap": "sst_cmap.png",
+ "x0": -270.0,
+ "x1": -20.0,
+ "y0": -75.4561292902169,
+ "y1": 79.58303381945588,
+ "vmin": -4.0,
+ "vmax": 6.0,
+ "period": "2015-11-01/2015-11-30",
+ "days": 30,
+ "source": "NOAA/NCEI OISST v2.1 (AVHRR-only), daily 0.25\u00b0, variable \"anom\" (climatology: 1971-2000 OI.v2 SST)"
+}
