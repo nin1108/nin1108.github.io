@@ -146,7 +146,8 @@ def build_cutouts():
         return x < 137.87 + t * (138.38 - 137.87)
     x0, x1, y0, y1 = jt['x0'], jt['x1'], jt['y0'], jt['y1']
     H, W = src.shape[:2]
-    full = np.asarray(raster_mask(jp, x0, x1, y0, y1, W, H)).astype(np.float32) / 255
+    # 2 倍で描いて縮小 = 輪郭のアンチエイリアス
+    full = np.asarray(raster_mask(jp, x0, x1, y0, y1, W * 2, H * 2).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
     # 本州は 1 つのポリゴンなので画素単位で東西に分ける
     lon = x0 + (np.arange(W) + 0.5) / ppd + 360  # 東経
     lat = inv_merc_y(y1 - (np.arange(H) + 0.5) / ppd)
@@ -163,6 +164,10 @@ def build_cutouts():
         edge = np.clip(ndimage.gaussian_filter(al, 2) - ndimage.gaussian_filter(al, 0.5), 0, 1)[..., None]
         rgba = np.concatenate([np.clip(rgb * (1 + 0.0 * edge), 0, 255), al[..., None] * 255], -1).astype(np.uint8)
         Image.fromarray(rgba, 'RGBA').save(os.path.join(OUT, f'japan_cut_{name}.png'))
+        # 動かすときに浮いて見えるよう、ぼかした影 (黒 + アルファ)
+        sh = np.clip(ndimage.gaussian_filter(al, 6) * 1.2, 0, 1)
+        sh_rgba = np.zeros(al.shape + (4,), np.uint8); sh_rgba[..., 3] = (sh * 200).astype(np.uint8)
+        Image.fromarray(sh_rgba, 'RGBA').save(os.path.join(OUT, f'japan_cut_{name}_shadow.png'))
         blocks[name] = dict(file=f'japan_cut_{name}.png', x0=lx(bx0), x1=lx(bx1), y0=float(merc_y(by0)), y1=float(merc_y(by1)))
     # 日本の陸地を周囲の海の色で埋めた地図 (正規化畳み込みによる穴埋め)
     sea = src.copy(); m = (full < 0.02).astype(np.float32)
@@ -206,6 +211,9 @@ def build_gps():
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'cut':   # 切り抜きだけ作り直す
+        m = json.load(open(os.path.join(OUT, 'japan_meta.json'))); m['cut'] = build_cutouts()
+        json.dump(m, open(os.path.join(OUT, 'japan_meta.json'), 'w'), ensure_ascii=False, indent=1); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'gps':
         g = build_gps(); json.dump(g, open(os.path.join(OUT, 'japan_gps.json'), 'w'), ensure_ascii=False, separators=(',', ':')); sys.exit()
     meta = dict(accretion=build_accretion(), dem=build_dem(), cut=build_cutouts())

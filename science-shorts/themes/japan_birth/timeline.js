@@ -15,8 +15,9 @@ const P = (lon, lat) => [lonX(lon), -mercY(lat)];              // 地表のワ�
 // ---- 観音開き (模式図): 現在の位置 k=0 → 大陸側に戻した位置 k=1 ----
 // 西日本: 北九州付近を軸に反時計回りへ 40° 戻す / 東日本: 北海道北部を軸に時計回りへ 30° 戻す
 const DOOR = {
-  sw: { pivot: P(129.7, 33.9), rot: 40, shift: [-0.35, -0.2] },
-  ne: { pivot: P(141.8, 44.6), rot: -32, shift: [-3.4, -1.6] },
+  // 回転量・移動量は、西日本・東日本が互いにも大陸とも重ならず、大陸の海岸に寄り添う値を数値探索で決めた
+  sw: { pivot: P(129.7, 33.9), rot: 40, shift: [-0.4, 1.2] },
+  ne: { pivot: P(141.8, 44.6), rot: -35, shift: [-1.5, -2.0] },
 };
 function doorXZ(x, z, b, k) { // ワールド座標の点を、ブロック b の変換 (戻し量 k) で移す
   const d = DOOR[b], a = d.rot * k * D2R, c = Math.cos(a), s = Math.sin(a);
@@ -69,7 +70,7 @@ export function buildTimeline(narr) {
   // ---------------- カメラ ----------------
   const K = (t, lon, lat, w, pitch, ease = 'premium') => ({ t, v: { lon, lat, w, pitch }, ease });
   const keys = [
-    K(0, 136.5, 37.5, 115, 8), K(0.15, 136.5, 37.4, 112, 8, 'linear'), K(2.4, 137.2, 37.6, 34, 18, 'premium'),       // 宇宙から日本へ
+    K(0, 136.5, 37.5, 110, 8), K(0.4, 136.5, 37.4, 104, 9, 'inOutSine'), K(2.9, 137.2, 37.6, 34, 18, 'inOutCubic'),     // 宇宙から日本へ (なめらかに加速・減速)
     K(S('o2') - 0.3, 137.0, 37.8, 32, 18, 'inOutSine'), K(S('o2') + 2.2, 134.5, 39.5, 38, 18), K(S('o3') + 5.2, 137.2, 37.6, 34, 20, 'inOutCubic'),
     K(E('o4') + 1.0, 137.2, 37.5, 32, 22, 'inOutSine'),
     // 第1章: 大陸の縁 → 付加体
@@ -117,7 +118,7 @@ export function buildTimeline(narr) {
       // 日本海の「まだ開いていない」暗がり
       const cv = document.createElement('canvas'); cv.width = cv.height = 256;
       const g2 = cv.getContext('2d'), gr = g2.createRadialGradient(128, 128, 20, 128, 128, 128);
-      gr.addColorStop(0, 'rgba(46,58,38,1)'); gr.addColorStop(0.6, 'rgba(40,52,34,0.9)'); gr.addColorStop(1, 'rgba(40,52,34,0)');
+      gr.addColorStop(0, 'rgba(4,20,30,1)'); gr.addColorStop(0.55, 'rgba(4,20,30,0.85)'); gr.addColorStop(1, 'rgba(4,20,30,0)');
       g2.fillStyle = gr; g2.fillRect(0, 0, 256, 256);
       const shTex = new THREE.CanvasTexture(cv); shTex.colorSpace = THREE.SRGBColorSpace;
       const shade = new THREE.Mesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2),
@@ -127,22 +128,33 @@ export function buildTimeline(narr) {
       for (const b of ['sw', 'ne']) {
         const m = META.cut.blocks[b];
         const pivot = new THREE.Group(); pivot.position.set(DOOR[b].pivot[0], 0.02, DOOR[b].pivot[1]);
-        const mesh = plane(m, await tex(m.file), 0, 4);
+        const mesh = plane(m, await tex(m.file), 0, 5);
         mesh.position.x -= DOOR[b].pivot[0]; mesh.position.z -= DOOR[b].pivot[1];
-        pivot.add(mesh); root.add(pivot); blocks[b] = pivot;
+        const sh = plane(m, await tex(m.file.replace('.png', '_shadow.png')), -0.005, 4);
+        sh.position.x -= DOOR[b].pivot[0]; sh.position.z -= DOOR[b].pivot[1];
+        sh.material.opacity = 0;
+        pivot.add(sh); pivot.add(mesh); root.add(pivot); blocks[b] = pivot; pivot.userData = { mesh, sh };
       }
       return { root, nj, shade, blocks };
     },
     update: (o, t, A) => {
       const on = A.env(doorsOn, t);
-      o.root.visible = on > 0.001;
       const ks = { sw: A.env(kSW, t), ne: A.env(kNE, t) };
+      // 両方とも元の位置にあるときは切り抜きを使わず元の地図を見せる (継ぎ目を出さない)
+      o.root.visible = on > 0.001 && Math.max(ks.sw, ks.ne) > 0.0005;
       for (const b of ['sw', 'ne']) {
         const k = ks[b];
         o.blocks[b].rotation.y = DOOR[b].rot * k * D2R;
         o.blocks[b].position.set(DOOR[b].pivot[0] + DOOR[b].shift[0] * k, 0.02, DOOR[b].pivot[1] + DOOR[b].shift[1] * k);
+        // 動いている間は影を落として「持ち上がった板」に見せる (影は南東へずらす)
+        const moving = Math.min(1, 6 * k * (1 - k) + 0.35 * k);
+        const ud = o.blocks[b].userData;
+        ud.sh.material.opacity = 0.75 * moving;
+        const a = -DOOR[b].rot * k * D2R, ox = 0.35 * moving, oz = 0.45 * moving;   // ワールドの南東方向をローカルへ
+        ud.sh.position.x = (META.cut.blocks[b].x0 + META.cut.blocks[b].x1) / 2 - DOOR[b].pivot[0] + ox * Math.cos(a) + oz * Math.sin(a);
+        ud.sh.position.z = -(META.cut.blocks[b].y0 + META.cut.blocks[b].y1) / 2 - DOOR[b].pivot[1] - ox * Math.sin(a) + oz * Math.cos(a);
       }
-      o.shade.material.opacity = 0.8 * Math.pow(Math.max(ks.sw, ks.ne), 1.5);
+      o.shade.material.opacity = 0.45 * Math.pow(Math.max(ks.sw, ks.ne), 1.5);
     },
   });
 
