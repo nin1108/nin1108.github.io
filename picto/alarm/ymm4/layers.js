@@ -1,6 +1,6 @@
 // scene.js のアニメを YMM4 のアイテム (図形) の一覧に分解する。座標は scene.js のワールド座標。
 import { parts as p, T, FPS, DURATION } from '../scene.js';
-import { vectorize, chain, capsule, ribbon } from './shapes.js';
+import { vectorize, chain, capsule, ribbon } from '../../lib/shapes.js';
 const { C, FLOOR, BED, KX, KY, KR, WX, WY, WW, WH, EASE, mix, prog, rad, clamp, spring, rnd, solve, flight, blanketPoints, bedDip, clockState, standBounce, ringing, cloud, drop, rr } = p;
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 export const END = Math.round(DURATION * FPS);

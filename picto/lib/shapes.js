@@ -13,7 +13,7 @@ class Recorder {
   lineTo(x, y) { this.cur.pts.push(this.P(x, y)); this.at = [x, y]; }
   curve(f, n) { for (let i = 1; i <= n; i++) this.lineTo(...f(i / n)); }
   quadraticCurveTo(a, b, x, y) { const [p, q] = this.at; this.curve((t) => { const u = 1 - t; return [u * u * p + 2 * u * t * a + t * t * x, u * u * q + 2 * u * t * b + t * t * y]; }, 6); }
-  bezierCurveTo(a, b, c, d, x, y) { const [p, q] = this.at; this.curve((t) => { const u = 1 - t; return [u ** 3 * p + 3 * u * u * t * a + 3 * u * t * t * c + t ** 3 * x, u ** 3 * q + 3 * u * u * t * b + 3 * u * t * t * d + t ** 3 * y]; }, 8); }
+  bezierCurveTo(a, b, c, d, x, y) { const [p, q] = this.at; this.curve((t) => { const u = 1 - t; return [u ** 3 * p + 3 * u * u * t * a + 3 * u * t * t * c + t ** 3 * x, u ** 3 * q + 3 * u * u * t * b + 3 * u * t * t * d + t ** 3 * y]; }, hypot(x - p, y - q) > 230 ? 28 : 8); }
   arc(x, y, r, a, b) { while (b < a) b += 2 * PI; b = Math.min(b, a + 2 * PI); const n = max(3, ceil((b - a) / (2 * Math.acos(max(0, 1 - 0.3 / max(r, 0.2)))))); for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n; this.lineTo(x + cos(t) * r, y + sin(t) * r); } }
   closePath() { this.cur.closed = true; }
   rect(x, y, w, h) { this.moveTo(x, y); this.lineTo(x + w, y); this.lineTo(x + w, y + h); this.lineTo(x, y + h); this.closePath(); }
@@ -47,6 +47,7 @@ function tidy(P) {
   };
   go(0, far); go(far, n); return [...keep].filter((i) => i < n).sort((a, b) => a - b).map((i) => P[i]);
 }
+export const loopsOf = (u) => (u.children || [u]).map((c) => c.segments.map((s) => [s.point.x, s.point.y])).map(tidy).filter((l) => l.length > 2);
 /** 描画関数 → [{ color, stroke, w, pts }] (奥 → 手前) */
 export function vectorize(draw, center) {
   const g = new Recorder(); draw(g);
@@ -54,7 +55,7 @@ export function vectorize(draw, center) {
   if (g.ops.length === 2 && g.ops[0].fill && !g.ops[1].fill && key(g.ops[0]) === key(g.ops[1])) return [{ color: g.ops[0].color, stroke: g.ops[1].color, w: g.ops[1].w, pts: at(tidy(g.ops[0].subs[0].pts)) }];
   const runs = [];
   for (const o of g.ops) { const l = runs[runs.length - 1]; if (l && l.color === o.color) l.a.push(area(o)); else runs.push({ color: o.color, a: [area(o)] }); }
-  return runs.map((r) => { const u = join(r.a), loops = (u.children || [u]).map((c) => c.segments.map((s) => [s.point.x, s.point.y])).map(tidy).filter((l) => l.length > 2); return { color: r.color, stroke: 'none', w: 1, pts: at(chain(loops)) }; });
+  return runs.map((r) => { const loops = loopsOf(join(r.a)); return { color: r.color, stroke: 'none', w: 1, pts: at(chain(loops)) }; });
 }
 /** 丸い端の線分を多角形に */
 export function capsule([x0, y0], [x1, y1], w) {

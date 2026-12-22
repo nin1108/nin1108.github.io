@@ -1,7 +1,6 @@
-// layers.js の動きを 1 コマずつ調べ、必要な所だけ中間点にして YMM4 (.ymmp) のデータにする。
-import { FPS } from '../scene.js';
-import { tracks, overlays, images, camera, cameraCuts, END } from './layers.js';
-const VER = 'YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null', DIR = 'C:\\picto_alarm\\';
+// 部品 (tracks) の動きを 1 コマずつ調べ、必要な所だけ中間点にして YMM4 (.ymmp) のデータにする。
+const VER = 'YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null';
+let FPS, END, DIR, images, camera; // project() で設定
 const r2 = (v) => { const r = Math.round(v * 100) / 100; return Object.is(r, -0) ? 0 : r; };
 const anim = (vals) => (vals.every((v) => Math.abs(v - vals[0]) < 0.005)
   ? { Values: [{ Value: r2(vals[0]) }], Span: 0.0, AnimationType: 'なし' }
@@ -22,7 +21,7 @@ function reduce(S, tol) {
 }
 
 /** 1 アイテムの各コマの値 */
-function values(it, t) {
+export function values(it, t) {
   const v = it.at ? it.at(t) : {}, o = { o: v.o ?? 100, r: v.r ?? 0, z: v.z ?? 100 };
   let x = v.x, y = v.y;
   if (it.kind === 'image') {
@@ -71,9 +70,9 @@ function visual(it, layer, name) {
   }
   return { $type: 'YukkuriMovieMaker.Project.Items.ShapeItem, YukkuriMovieMaker', ShapeType2: `YukkuriMovieMaker.Shape.${plugin}ShapePlugin, ${VER}`, ShapeParameter: param, ...pos, ...com };
 }
-function group(it, layer, range) {
+function group(it, layer, range, groupName) {
   const S = sampled(it, camera).map((c) => ({ X: c.x, Y: c.y, z: c.z * 100 })), k = reduce(S, { X: 0.8, Y: 0.8, z: 0.15 }), A = (c) => anim(k.map((i) => S[i][c])), f = (n) => anim([n]);
-  return { $type: 'YukkuriMovieMaker.Project.Items.GroupItem, YukkuriMovieMaker', GroupRange: range, IsGroupOnly: false, IsCompressFrame: false, X: A('X'), Y: A('Y'), Z: f(0), Opacity: f(100), Zoom: A('z'), Rotation: f(0), ...common(k, it, layer, 'カメラ') };
+  return { $type: 'YukkuriMovieMaker.Project.Items.GroupItem, YukkuriMovieMaker', GroupRange: range, IsGroupOnly: false, IsCompressFrame: false, X: A('X'), Y: A('Y'), Z: f(0), Opacity: f(100), Zoom: A('z'), Rotation: f(0), ...common(k, it, layer, groupName) };
 }
 /** 時間が重ならない部品は同じレイヤーに詰める (奥→手前の順は守る) */
 function place(list, base) {
@@ -87,18 +86,22 @@ function place(list, base) {
   }
   return [done, done.reduce((m, d) => Math.max(m, d.lay), base) + 1];
 }
-export function project(sounds) {
-  const items = [], base = 1; const [world, next] = place(tracks, base);
-  for (const c of cameraCuts) items.push(group(c, 0, next - base));
+/** def = { name, dir, FPS, END, under (カメラの影響を受けない背景), tracks, overlays, images, camera, cameraCuts, groupName } */
+export function project(def, sounds) {
+  ({ FPS, END, dir: DIR, images = {}, camera } = def);
+  const items = [], [under, cam] = place(def.under || [], 0); // 背景があれば 1 段使う
+  const top = def.under ? cam : 0, base = top + 1, [world, next] = place(def.tracks, base);
+  for (const tr of under) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name));
+  for (const c of def.cameraCuts) items.push(group(c, top, next - base, def.groupName || 'カメラ'));
   for (const tr of world) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name));
-  const [over, a0] = place(overlays, next); for (const tr of over) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name));
+  const [over, a0] = place(def.overlays || [], next); for (const tr of over) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name));
   const f = (n) => anim([n]);
   sounds.forEach(([file, name, start, len], i) => items.push({
     $type: 'YukkuriMovieMaker.Project.Items.AudioItem, YukkuriMovieMaker', IsWaveformEnabled: true, FilePath: `${DIR}sound\\${file}.wav`, AudioTrackIndex: 0, Volume: f(100), Pan: f(0), PlaybackRate: 100.0, ContentOffset: '00:00:00', FadeIn: 0.0, FadeOut: 0.0, IsLooped: false,
     EchoIsEnabled: false, EchoInterval: 0.1, EchoAttenuation: 40.0, AudioEffects: [], Group: 0, Frame: start, Layer: a0 + i, KeyFrames: { Frames: [], Count: 0 }, Length: Math.min(len, END - start), Remark: `音 / ${name}`, IsLocked: false, IsHidden: false,
   }));
   return {
-    FilePath: `${DIR}alarm.ymmp`,
+    FilePath: `${DIR}${def.name}.ymmp`,
     Timeline: {
       VideoInfo: { FPS, Hz: 48000, Width: 1920, Height: 1080 },
       VerticalLine: { IsEnabled: false, StartFrame: 0, LineType: 'BPM', Line: { $type: 'YukkuriMovieMaker.Project.VerticalBPMLine, YukkuriMovieMaker.Plugin', BPM: 100.0 }, Group: 4 },
