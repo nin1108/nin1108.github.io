@@ -311,7 +311,7 @@ function curve(ctx, pts, start) {
   for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
   ctx.lineTo(...pts[pts.length - 1]);
 }
-function drawBlanket(ctx, t) {
+function blanketPoints(t) {
   let P;
   if (t <= T.jolt) P = [...Array(N).keys()].flatMap((i) => blanketRest(i, t));
   else {
@@ -321,6 +321,10 @@ function drawBlanket(ctx, t) {
   }
   const top = [], bot = [];
   for (let i = 0; i < N; i++) { top.push(P[i * 2]); bot.push(P[i * 2 + 1]); }
+  return [top, bot];
+}
+function drawBlanket(ctx, t) {
+  const [top, bot] = blanketPoints(t);
   const band = (a, b, col, lw) => {
     ctx.beginPath(); curve(ctx, top.slice(a, b), true); curve(ctx, bot.slice(a, b).reverse(), false); ctx.closePath();
     ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.fill(); ctx.stroke();
@@ -628,3 +632,9 @@ export function draw(ctx, t) {
   const v = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.5, W / 2, H * 0.5, W * 0.64); v.addColorStop(0, 'rgba(10,40,20,0)'); v.addColorStop(1, `rgba(10,40,20,${0.2 + 0.12 * dim})`);
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
+
+// YMM4 への書き出し (ymm4/) で使う部品
+export const parts = {
+  C, FLOOR, BED, KX, KY, KR, WX, WY, WW, WH, EASE, mix, prog, rad, clamp, spring, rnd,
+  cam, shake, solve, flight, blanketPoints, bedDip, clockState, standBounce, ringing, cloud, drop, rr,
+};
