@@ -1,5 +1,6 @@
-// scene.js のアニメを YMM4 のアイテム (図形・画像) の一覧に分解する。座標は scene.js のワールド座標。
+// scene.js のアニメを YMM4 のアイテム (図形) の一覧に分解する。座標は scene.js のワールド座標。
 import { parts as p, T, FPS, DURATION } from '../scene.js';
+import { vectorize, chain, capsule, ribbon } from './shapes.js';
 const { C, FLOOR, BED, KX, KY, KR, WX, WY, WW, WH, EASE, mix, prog, rad, clamp, spring, rnd, solve, flight, blanketPoints, bedDip, clockState, standBounce, ringing, cloud, drop, rr } = p;
 const { sin, cos, PI, abs, min, max, hypot, floor } = Math;
 export const END = Math.round(DURATION * FPS);
@@ -9,7 +10,7 @@ const BG = '#f4f5f4';
 export const images = {}; // 名前 → { box:[x,y,w,h], s:倍率, draw }
 export const tracks = []; // 奥 → 手前。{ name, items:[…] }
 const img = (name, box, draw, s = 2) => { images[name] = { box, s, draw }; };
-const track = (name, ...items) => tracks.push({ name, items: items.flat(), free: /^(Z|ベルの音|飛び起きる線|汗|いらいら|ほこり|きらめき|衝撃の線|音の波紋|小鳥|雲)\d/.test(name) });
+const track = (name, ...items) => tracks.push({ name, items: items.flat(), free: /^(Z|音の波紋|小鳥|雲|汗|ほこり|きらめき)\d|^(ベルの音|飛び起きる線|いらいら|衝撃の線)/.test(name) });
 const span = (a, b, o) => ({ start: Math.max(0, Math.round(a)), end: Math.min(END, Math.round(b)), ...o });
 /** 場面ごとに分けて同じ部品を並べる */
 const scenes = (cuts, f) => cuts.map(([n, a, b]) => span(a, b, { label: n, ...f(n, a, b) }));
@@ -37,12 +38,17 @@ for (let i = 0; i < 3; i++) track('小鳥' + (i + 1), span(240, END, line(C.main
 
 // ---------- 部屋 ----------
 const X0 = -330, X1 = 2560, Y0 = -60;
-img('wall', [X0, Y0, X1 - X0, 960], (c) => {
-  c.fillStyle = C.wall; c.fillRect(X0, Y0, X1 - X0, 960);
-  c.fillStyle = '#f1f1f1'; for (let x = -1160; x < 3200; x += 160) c.fillRect(x, Y0, 80, 960);
-  c.globalCompositeOperation = 'destination-out'; rr(c, WX - WW / 2, WY - WH / 2, WW, WH, 18); c.fill();
-}, 1.5);
-track('壁 (窓の部分は穴)', span(0, END, image('wall')));
+const wl = WX - WW / 2, wr = WX + WW / 2, wt = WY - WH / 2, wb = WY + WH / 2, still = (color, pts) => span(0, END, line(color, () => ({ pts, w: 1 }), { fill: true, stroke: 'none' }));
+track('壁 (窓の部分は穴)', still(C.wall, chain([[[X0, Y0], [X1, Y0], [X1, 900], [X0, 900]], [[wl, wt], [wl, wb], [wr, wb], [wr, wt]]])));
+{ // 壁の縞。腰壁に隠れる下端 (窓の上は画面外の上端) でつないで 1 つの図形にする
+  const low = [[X0, 890]], up = [[wl, Y0 - 10]];
+  const tooth = (L, a, b, y, base) => L.push([a, base], [a, y], [b, y], [b, base]);
+  for (let x = -360; x < X1; x += 160) {
+    const cut = [max(x, X0), ...[wl, wr].filter((v) => v > x && v < x + 80), x + 80];
+    for (let i = 0; i + 1 < cut.length; i++) { const [a, b] = [cut[i], cut[i + 1]], inWin = a >= wl && b <= wr; tooth(low, a, b, inWin ? wb : Y0, 880); if (inWin) tooth(up, a, b, wt, Y0); }
+  }
+  track('壁の縞', still('#f1f1f1', [...low, [X1, 890]])); track('壁の縞 (窓の上)', still('#f1f1f1', [...up, [wr, Y0 - 10]]));
+}
 for (let k = 0; k < 5; k++) track('音の波紋' + (k + 1), [k, k + 5].filter((i) => i < 9).map((i) => {
   const t0 = T.ring + i * 0.18, g = (t) => (t - t0) / 0.75;
   return span(t0 * FPS, (t0 + 0.75) * FPS, { kind: 'circle', color: '#cfe6d5', stroke: 26, at: (t) => ({ x: KX, y: 620, d: 2 * (103 + EASE.out(clamp(g(t))) * 980), o: 75 * (1 - clamp(g(t))) }) });
@@ -79,12 +85,9 @@ for (const s of [-1, 1]) {
   });
   track(s < 0 ? 'カーテン左' : 'カーテン右', span(0, 217, { label: '閉', ...image(name) }), span(217, END, { label: '開く', ...image(name, (t) => ({ dx: s * (236 - curtainW(t)) / 2, zx: 100 * curtainW(t) / 236 })) }));
 }
-img('door', [1890, 280, 310, 610], (c) => {
-  c.fillStyle = C.g2; rr(c, 1900, 290, 290, FLOOR - 290, [12, 12, 0, 0]); c.fill();
-  c.fillStyle = C.wall; rr(c, 1932, 326, 226, 220, 8); c.fill(); rr(c, 1932, 578, 226, 262, 8); c.fill(); c.fillStyle = C.g3; c.beginPath(); c.arc(1920, 600, 11, 0, 2 * PI); c.fill();
-});
-img('bookcase', [-330, 320, 350, 570], (c) => {
-  c.fillStyle = C.g2; rr(c, -330, 330, 340, FLOOR - 330, [10, 10, 0, 0]); c.fill(); c.fillStyle = C.wall; for (const y of [360, 520, 680]) c.fillRect(-304, y, 288, 134);
+img('furniture', [X0, 280, X1 - X0, 610], (c) => {
+  c.fillStyle = C.g2; rr(c, 1900, 290, 290, FLOOR - 290, [12, 12, 0, 0]); c.fill(); rr(c, -330, 330, 340, FLOOR - 330, [10, 10, 0, 0]); c.fill();
+  c.fillStyle = C.wall; rr(c, 1932, 326, 226, 220, 8); c.fill(); rr(c, 1932, 578, 226, 262, 8); c.fill(); for (const y of [360, 520, 680]) c.fillRect(-304, y, 288, 134);
   c.fillStyle = C.g2; for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const h = 74 + rnd(r * 9 + i) * 44; if (rnd(i * 3 + r) > 0.16) c.fillRect(-298 + i * 31, 494 + r * 160 - h, 26, h); }
 });
 img('plant', [0, 540, 280, 350], (c) => {
@@ -92,8 +95,8 @@ img('plant', [0, 540, 280, 350], (c) => {
   for (const [a, l] of [[-58, 150], [-30, 200], [-4, 224], [24, 196], [54, 148]]) { c.save(); c.translate(0, -96); c.rotate(rad(a)); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-46, -l * 0.45, -26, -l * 0.8, 0, -l); c.bezierCurveTo(26, -l * 0.8, 46, -l * 0.45, 0, 0); c.fill(); c.restore(); }
   c.beginPath(); c.moveTo(-56, -108); c.lineTo(56, -108); c.lineTo(40, 0); c.lineTo(-40, 0); c.closePath(); c.fillStyle = '#b5b5b5'; c.fill();
 });
-track('ドア', span(0, END, image('door'))); track('本棚', span(0, END, image('bookcase')));
-track('腰壁', span(0, END, { kind: 'rect', color: C.g3, at: () => ({ x: (X0 + X1) / 2, y: 845, w: X1 - X0, h: 90 }) }));
+img('waist', [X0, 580, X1 - X0, 310], (c) => { c.fillStyle = C.g3; c.beginPath(); c.arc(1920, 600, 11, 0, 2 * PI); c.fill(); c.fillRect(X0, 800, X1 - X0, 90); });
+track('ドアと本棚', span(0, END, image('furniture'))); track('腰壁とドアノブ', span(0, END, image('waist')));
 track('観葉植物', span(0, END, image('plant')));
 
 // ---------- 残像 ----------
@@ -132,8 +135,7 @@ track('枕', scenes(bedCuts, () => image('pillow', (t) => {
 
 // ---------- 棚 (ナイトテーブル)・目覚まし時計 ----------
 img('nightstand', [1546, 690, 212, 380], (c) => {
-  c.fillStyle = C.dark; for (const x of [1580, 1706]) c.fillRect(x, 850, 18, 30);
-  c.fillStyle = C.main; rr(c, 1570, 712, 164, 142, 8); c.fill(); c.fillStyle = C.dark; rr(c, 1556, 700, 192, 20, 10); c.fill();
+  c.fillStyle = C.main; rr(c, 1570, 712, 164, 142, 8); c.fill(); c.fillStyle = C.dark; for (const x of [1580, 1706]) c.fillRect(x, 850, 18, 30); rr(c, 1556, 700, 192, 20, 10); c.fill();
   c.strokeStyle = C.white; c.lineWidth = 5; for (const y of [738, 795]) { rr(c, 1586, y, 132, 46, 7); c.stroke(); } c.fillStyle = C.white; for (const y of [761, 818]) { c.beginPath(); c.arc(1652, y, 7, 0, 2 * PI); c.fill(); }
 });
 track('ナイトテーブル', scenes(calm, () => image('nightstand', (t) => ({ zy: 100 * (180 - standBounce(t)) / 180 }))));
@@ -172,7 +174,7 @@ const manCuts = [['眠り', 0, JOLT], ['飛び起きる', JOLT, LAND1], ['着地
 const notEar = manCuts.filter((c) => c[0] !== '耳をふさぐ'), ear = manCuts.filter((c) => c[0] === '耳をふさぐ');
 const body = (k, w, cuts = manCuts) => scenes(cuts, () => line(C.main, (t) => ({ pts: man(t)[k], w })));
 for (const k of ['lL', 'lR']) track(k === 'lL' ? '人物 左脚' : '人物 右脚', body(k, 45));
-for (const k of ['lL', 'lR']) track(k === 'lL' ? '人物 左つま先' : '人物 右つま先', span(246, 299, line(C.main, (t) => { const [x, y] = man(t)[k][2]; return { pts: [[x, min(y, FLOOR - 16)], [x, FLOOR - 15]], w: 30 }; })));
+for (const k of ['lL', 'lR']) track(k === 'lL' ? '人物 左つま先' : '人物 右つま先', span(246, 299, line(C.main, (t) => { const [x, y] = man(t)[k][2]; const u = min(y, FLOOR - 16); return { pts: [[x - 5.5, u], [x + 5.5, u], [x + 4, FLOOR - 16], [x - 4, FLOOR - 16]], w: 32 }; }, { fill: true })));
 track('人物 胴', scenes(manCuts, () => line(C.main, (t) => ({ pts: man(t).torso, w: 42 }), { fill: true })));
 track('人物 左腕', body('aL', 38.5, notEar));
 track('人物 右腕のすき間', span(LEAP + 3, 213, line(BG, (t) => { const a = man(t).aR; return { pts: [[mix(a[0][0], a[1][0], 0.8), mix(a[0][1], a[1][1], 0.8)], a[1], a[2]], w: 48 }; })));
@@ -187,7 +189,8 @@ for (const k of ['aL', 'aR']) {
 // ---------- 毛布 ----------
 const blCuts = [['眠り', 0, JOLT], ['舞い上がる', JOLT, 110], ['ベッドに落ちる', 110, LEAP], ['落ち着く', LEAP, END]];
 track('毛布', scenes(blCuts, () => line(C.mid, (t) => { const [a, b] = blanketPoints(t); return { pts: a.concat([...b].reverse()), w: 18 }; }, { fill: true })));
-for (const i of [4, 8, 12, 16]) track('毛布の縫い目' + i / 4, scenes(blCuts, () => line(C.line, (t) => { const [a, b] = blanketPoints(t), f = (k) => [mix(a[i][0], b[i][0], k), mix(a[i][1], b[i][1], k)]; return { pts: [f(0.12), f(0.88)], w: 5 }; })));
+const many = (color, f) => line(color, (t) => ({ w: 1, ...f(t), pts: chain(f(t).pts) }), { fill: true, stroke: 'none' }); // 離れた線をまとめて 1 つの図形に
+track('毛布の縫い目', scenes(blCuts, () => many(C.line, (t) => { const [a, b] = blanketPoints(t); return { pts: [4, 8, 12, 16].map((i) => { const f = (k) => [mix(a[i][0], b[i][0], k), mix(a[i][1], b[i][1], k)]; return capsule(f(0.12), f(0.88), 5); }) }; })));
 track('毛布の折り返し', scenes(blCuts, () => line(C.pale, (t) => { const [a, b] = blanketPoints(t); return { pts: a.slice(-4).concat(b.slice(-4).reverse()), w: 18 }; }, { fill: true })));
 
 // ---------- 手前の効果 ----------
@@ -195,32 +198,48 @@ for (let g = 0; g < 3; g++) track('Z' + (g + 1), [-2, -1, 0, 1, 2].filter((i) =>
   const t0 = i * 0.42 + 0.1, k = (t) => clamp((t - t0) / 1.25), pop = (t) => prog(t, T.ring, T.ring + 0.13);
   return span(max(0, Math.ceil(t0 * FPS)), min(68, (t0 + 1.25) * FPS), line(C.main, (t) => { const u = k(t); return { x: 1470 + u * 82 + sin(u * 6 + i) * 16, y: 600 - u * 235, r: -10 + sin(u * 5) * 10, z: 100 * EASE.out(min(1, u * 1.6)) * (0.55 + u * 0.9) * (1 + pop(t) * 0.9), o: 100 * min(1, (1 - u) * 4) * (1 - pop(t)), pts: [[-19, -21], [19, -21], [-19, 21], [19, 21]], w: 11 }; }));
 }));
-for (let i = 0; i < 7; i++) track('ベルの音' + (i + 1), span(RING, SLAM, line(C.black, (t) => {
+track('ベルの音', span(RING, SLAM, many(C.black, (t) => ({ pts: Array.from({ length: 7 }, (_, i) => {
   const k = t - T.ring, st = floor(k * 14.5 + 1e-6), a = rad(-78 + i * 26 + (rnd(st + i) - 0.5) * 8), v = (k * 4.2 + rnd(i) * 0.4) % 1, r = 112 + v * 58, l = 46 * sin(PI * clamp(v * 0.9 + 0.1));
-  return { pts: [[0, -r], [8, -r - l * 0.36], [-8, -r - l * 0.62], [0, -r - l]].map(([x, y]) => [KX + x * cos(a) - y * sin(a), 610 + x * sin(a) + y * cos(a)]), w: 9 * (1 - v * 0.5) };
-})));
-for (let i = 0; i < 9; i++) track('飛び起きる線' + (i + 1), span(JOLT, 84, line(C.main, (t) => {
+  return ribbon([[0, -r], [8, -r - l * 0.36], [-8, -r - l * 0.62], [0, -r - l]].map(([x, y]) => [KX + x * cos(a) - y * sin(a), 610 + x * sin(a) + y * cos(a)]), 9 * (1 - v * 0.5));
+}) }))));
+track('飛び起きる線', span(JOLT, 84, many(C.main, (t) => ({ pts: Array.from({ length: 9 }, (_, i) => {
   const j = prog(t, T.jolt, T.jolt + 0.3), a = rad(-72 + i * 18), r0 = 130 + EASE.out3(j) * 230, l = 90 * (1 - j) * (0.6 + rnd(i) * 0.7);
-  return { pts: [r0, r0 + l].map((r) => [1250 + sin(a) * r * 1.35, 640 - cos(a) * r]), w: 12 * (1 - j) };
-})));
+  return capsule(...[r0, r0 + l].map((r) => [1250 + sin(a) * r * 1.35, 640 - cos(a) * r]), 12 * (1 - j));
+}) }))));
 img('sweat', [-20, -35, 40, 70], (c) => { c.fillStyle = C.main; drop(c, 0, 0, 0, 1); });
 [0, 1, 3, 4].forEach((i, n) => track('汗' + (n + 1), span((1.26 + (i % 3) * 0.03) * FPS, (1.74 + (i % 3) * 0.03) * FPS, image('sweat', (t) => {
   const k = prog(t, 1.26 + (i % 3) * 0.03, 1.74 + (i % 3) * 0.03), a = rad((i < 3 ? -1 : 1) * (20 + (i % 3) * 26)), r = 62 + EASE.out3(k) * (48 + 20 * (i % 2)), h = man(t).head;
   return { x: h[0] + sin(a) * r, y: h[1] - cos(a) * r + k * k * 40, r: a * 180 / PI, z: 100 * max(0, sin(PI * min(1, k * 1.25 + 0.12)) * 0.95) };
 }))));
-for (let i = -1; i <= 1; i++) track('いらいら' + (i + 2), span(117, 140, line(C.main, (t) => {
-  const v = prog(t, 1.94, 2.0) * (1 - prog(t, 2.26, 2.33)), a = rad(i * 27 + (floor(t * 12 + 1e-6) % 2) * 7 - 3), h = man(t).head;
-  return { pts: [66, 66 + 32 * v].map((r) => [h[0] + sin(a) * r, h[1] - cos(a) * r]), w: 9, o: v > 0.02 ? 100 : 0 };
+track('いらいら', span(117, 140, many(C.main, (t) => {
+  const v = prog(t, 1.94, 2.0) * (1 - prog(t, 2.26, 2.33)), h = man(t).head;
+  return { o: v > 0.02 ? 100 : 0, pts: [-1, 0, 1].map((i) => { const a = rad(i * 27 + (floor(t * 12 + 1e-6) % 2) * 7 - 3); return capsule(...[66, 66 + 32 * v].map((r) => [h[0] + sin(a) * r, h[1] - cos(a) * r]), 9); }) };
 })));
 for (let i = 0; i < 10; i++) track('ほこり' + (i + 1), [['着地', T.land1, 1403, BED, 130], ['踏み切り', T.leap - 0.02, 1403, BED, 90], ['着地2', T.land2, 560, FLOOR, 190]].map(([n, t0, cx, y0, amp]) => span(Math.ceil(t0 * FPS), (t0 + 0.42) * FPS, {
   label: n, kind: 'circle', color: C.mid, at: (t) => { const k = prog(t, t0, t0 + 0.42), e = EASE.out3(k), s = i % 2 ? 1 : -1; return { x: cx + s * (56 + e * amp * (0.45 + rnd(i) * 0.8)), y: y0 - 12 - e * 52 * rnd(i + 5), d: 2 * (15 + 13 * rnd(i + 9)) * (1 - EASE.in(k)) }; },
 })));
 img('sparkle', [-36, -36, 72, 72], (c) => { c.fillStyle = C.main; c.beginPath(); for (let k = 0; k < 4; k++) { const a = k * PI / 2; c.lineTo(cos(a) * 34, sin(a) * 34); c.quadraticCurveTo(0, 0, cos(a + PI / 2) * 34, sin(a + PI / 2) * 34); } c.fill(); }, 3);
 [[318, 560], [806, 516], [842, 300], [286, 330], [758, 700]].forEach(([x, y], i) => track('きらめき' + (i + 1), span((4.2 + i * 0.09) * FPS, (4.7 + i * 0.09) * FPS, image('sparkle', (t) => { const k = prog(t, 4.2 + i * 0.09, 4.7 + i * 0.09); return { x, y, r: k * 0.6 * 180 / PI, z: 100 * sin(PI * k) }; }))));
-for (let i = 0; i < 12; i++) track('衝撃の線' + (i + 1), span(152, 164, line(C.black, (t) => {
+track('衝撃の線', span(152, 164, many(C.black, (t) => ({ pts: Array.from({ length: 12 }, (_, i) => {
   const k = prog(t, T.slam + 0.03, T.slam + 0.24), a = rad(-105 + i * 19), r = 150 + EASE.out3(k) * 150, l = 70 * (1 - k) * (0.6 + 0.8 * rnd(i));
-  return { pts: [r, r + l].map((v) => [KX + sin(a) * v, 632 - cos(a) * v]), w: 12 * (1 - k) };
-})));
+  return capsule(...[r, r + l].map((v) => [KX + sin(a) * v, 632 - cos(a) * v]), 12 * (1 - k));
+}) }))));
+
+// ---------- 部品の絵を図形に置き換える (画像ファイルに頼らない) ----------
+const label = { [C.main]: '緑', [C.dark]: '濃い緑', [C.black]: '黒', [C.white]: '白', [C.g2]: '灰', [C.g3]: '濃い灰', [C.wall]: '抜き' };
+tracks.splice(0, tracks.length, ...tracks.flatMap((tr) => {
+  if (tr.items[0].kind !== 'image') return [tr];
+  const { box: b, draw } = images[tr.items[0].file], ctr = [b[0] + b[2] / 2, b[1] + b[3] / 2], shapes = vectorize(draw, ctr);
+  return shapes.map((sh, i) => ({ ...tr, name: tr.name + (shapes.length > 1 ? ` ${i + 1}${label[sh.color] ? ' ' + label[sh.color] : ''}` : ''), items: tr.items.map((it) => ({
+    ...it, kind: 'line', file: undefined, color: sh.color, fill: true, stroke: sh.stroke,
+    at: (t) => {
+      const v = it.at(t), x = v.x ?? ctr[0] + (v.dx || 0), y = v.y ?? ctr[1] + (v.dy || 0);
+      if (v.zx == null && v.zy == null) return { x, y, r: v.r, z: v.z, o: v.o, pts: sh.pts, w: sh.w };
+      const p = (v.zx ?? 100) / 100, q2 = (v.zy ?? 100) / 100; // 縦横で違う伸び縮みは点の座標に入れる
+      return { x, y, r: v.r, pts: sh.pts.map(([m, n]) => [m * p, n * q2]), w: sh.w * Math.sqrt(p * q2) };
+    },
+  })) }));
+}));
 
 // ---------- カメラと画面全体 ----------
 export const camera = (t) => { const z = p.cam('z', t), [sx, sy] = p.shake(t); return { z, x: z * (960 - p.cam('x', t)) + sx, y: z * (540 - p.cam('y', t)) + sy }; };

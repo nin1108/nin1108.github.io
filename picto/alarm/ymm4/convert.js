@@ -21,9 +21,9 @@ function reduce(S, tol) {
   go(0, n); return [...keep].sort((a, b) => a - b);
 }
 
-/** 1 アイテムの各コマの値 (baked: カメラの動きも計算に入れる) */
-function values(it, t, baked, world) {
-  const v = it.at ? it.at(t) : {}, o = { o: v.o ?? 100, r: v.r ?? 0, z: v.z ?? 100 }, cam = baked && world ? camera(t) : { z: 1, x: 0, y: 0 };
+/** 1 アイテムの各コマの値 */
+function values(it, t) {
+  const v = it.at ? it.at(t) : {}, o = { o: v.o ?? 100, r: v.r ?? 0, z: v.z ?? 100 };
   let x = v.x, y = v.y;
   if (it.kind === 'image') {
     const { box: b, s } = images[it.file];
@@ -34,7 +34,7 @@ function values(it, t, baked, world) {
     if (x == null) { x = 960; y = 540; v.pts.forEach((p, i) => { o['x' + i] = p[0] - 960; o['y' + i] = p[1] - 540; }); } else v.pts.forEach((p, i) => { o['x' + i] = p[0]; o['y' + i] = p[1]; });
     o.w = v.w;
   } else if (it.kind === 'circle') o.d = Math.max(0, v.d); else { o.w = v.w; o.h = v.h; }
-  o.X = cam.z * (x - 960) + cam.x; o.Y = cam.z * (y - 540) + cam.y; o.z *= cam.z;
+  o.X = x - 960; o.Y = y - 540;
   return o;
 }
 const TOL = (k) => (k === 'o' ? 2 : k === 'r' ? 0.5 : k[0] === 'z' ? 0.8 : k === 'd' || k === 'w' || k === 'h' ? 1 : 1.2);
@@ -48,8 +48,8 @@ function common(k, it, layer, name) {
 }
 const sampled = (it, f) => Array.from({ length: it.end - it.start + 1 }, (_, i) => f(it.start + i === it.end ? it.end / FPS - 1e-5 : (it.start + i) / FPS + 1e-9));
 
-function visual(it, layer, name, baked, world) {
-  const S = sampled(it, (t) => values(it, t, baked, world)), tol = Object.fromEntries(Object.keys(S[0]).map((k) => [k, TOL(k)]));
+function visual(it, layer, name) {
+  const S = sampled(it, (t) => values(it, t)), tol = Object.fromEntries(Object.keys(S[0]).map((k) => [k, TOL(k)]));
   const k = reduce(S, tol), A = (c) => anim(k.map((i) => S[i][c])), fixed = (n) => anim([n]);
   const pos = { X: A('X'), Y: A('Y'), Z: fixed(0), Opacity: A('o'), Zoom: A('z'), Rotation: A('r') }, com = common(k, it, layer, name);
   if (it.kind === 'image') {
@@ -65,7 +65,7 @@ function visual(it, layer, name, baked, world) {
     plugin = 'Line'; const n = Object.keys(S[0]).filter((c) => /^x\d/.test(c)).length;
     param = {
       $type: 'YukkuriMovieMaker.Shape.LineShapeParameter, YukkuriMovieMaker', LineType: 'Straight', DashStyle: 'Solid', Thickness: A('w'), LengthRate: fixed(100), DashOffset: fixed(0), IsClosed: !!it.fill,
-      Points: Array.from({ length: n }, (_, i) => ({ X: A('x' + i), Y: A('y' + i) })), Brush: brush(argb(it.stroke || it.color)), FillBrush: brush(it.fill ? argb(it.color) : '#00000000'),
+      Points: Array.from({ length: n }, (_, i) => ({ X: A('x' + i), Y: A('y' + i) })), Brush: brush(it.stroke === 'none' ? '#00000000' : argb(it.stroke || it.color)), FillBrush: brush(it.fill ? argb(it.color) : '#00000000'),
       DashCap: 'Round', StartCap: 'Round', EndCap: 'Round', LineJoin: 'Round', MiterLimit: fixed(100), TipShapeType: `YukkuriMovieMaker.Shape.LineShapePlugin, ${VER}`, TipShapeParameter: null,
     };
   }
@@ -87,18 +87,18 @@ function place(list, base) {
   }
   return [done, done.reduce((m, d) => Math.max(m, d.lay), base) + 1];
 }
-export function project(sounds, baked) {
-  const items = [], base = baked ? 0 : 1; const [world, next] = place(tracks, base);
-  if (!baked) for (const c of cameraCuts) items.push(group(c, 0, next - base));
-  for (const tr of world) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name, baked, true));
-  const [over, a0] = place(overlays, next); for (const tr of over) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name, baked, false));
+export function project(sounds) {
+  const items = [], base = 1; const [world, next] = place(tracks, base);
+  for (const c of cameraCuts) items.push(group(c, 0, next - base));
+  for (const tr of world) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name));
+  const [over, a0] = place(overlays, next); for (const tr of over) for (const it of tr.items) items.push(visual(it, tr.lay, tr.name));
   const f = (n) => anim([n]);
   sounds.forEach(([file, name, start, len], i) => items.push({
     $type: 'YukkuriMovieMaker.Project.Items.AudioItem, YukkuriMovieMaker', IsWaveformEnabled: true, FilePath: `${DIR}sound\\${file}.wav`, AudioTrackIndex: 0, Volume: f(100), Pan: f(0), PlaybackRate: 100.0, ContentOffset: '00:00:00', FadeIn: 0.0, FadeOut: 0.0, IsLooped: false,
     EchoIsEnabled: false, EchoInterval: 0.1, EchoAttenuation: 40.0, AudioEffects: [], Group: 0, Frame: start, Layer: a0 + i, KeyFrames: { Frames: [], Count: 0 }, Length: Math.min(len, END - start), Remark: `音 / ${name}`, IsLocked: false, IsHidden: false,
   }));
   return {
-    FilePath: `${DIR}${baked ? 'alarm_yobi' : 'alarm'}.ymmp`,
+    FilePath: `${DIR}alarm.ymmp`,
     Timeline: {
       VideoInfo: { FPS, Hz: 48000, Width: 1920, Height: 1080 },
       VerticalLine: { IsEnabled: false, StartFrame: 0, LineType: 'BPM', Line: { $type: 'YukkuriMovieMaker.Project.VerticalBPMLine, YukkuriMovieMaker.Plugin', BPM: 100.0 }, Group: 4 },
