@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), { spawn, execFileSync } = require('child_process');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const OUT = path.resolve(process.argv[2] || 'picto_furikae'), ROOT = path.join(__dirname, '..'), SAMPLES = 6, WORKERS = 4;
-const NAMES = { bgm: 'BGM', slide: 'スライド', calendar: 'カレンダー', bank: '銀行', coin: '硬貨', complete: '納税完了', notice: 'お知らせ', mug: 'カップ', cheer: 'ガッツポーズ' };
+const NAMES = { bgm: 'BGM', slide: 'スライド', calendar: 'カレンダー', bank: '銀行', coin: '硬貨', complete: '納税完了', cheer: 'ガッツポーズ' };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'furikae-'));
   const sounds = execFileSync('python3', [path.join(__dirname, 'sound.py'), path.join(OUT, 'sound')]).toString().trim().split('\n').map((l) => l.split(' ')).map(([f, a, n]) => [f, NAMES[f], +a, +n]);

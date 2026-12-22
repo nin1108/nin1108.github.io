@@ -11,7 +11,7 @@ furikae.ymmp を YMM4 で開きます。絵はすべて YMM4 の図形なので�
 
 ■ ファイル
 furikae.ymmp   プロジェクト本体
-sound\         BGM (bgm.wav)、効果音 8 種類、全部入りの zenbu.wav
+sound\         BGM (bgm.wav)、効果音 6 種類、全部入りの zenbu.wav
 mihon.mp4      完成見本
 
 ■ 編集のヒント
