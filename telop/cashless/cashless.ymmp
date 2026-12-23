@@ -1,0 +1,5026 @@
+﻿{
+ "FilePath": "cashless.ymmp",
+ "Timeline": {
+  "VideoInfo": {
+   "FPS": 60,
+   "Hz": 48000,
+   "Width": 1920,
+   "Height": 1080
+  },
+  "VerticalLine": {
+   "IsEnabled": false,
+   "StartFrame": 0,
+   "LineType": "BPM",
+   "Line": {
+    "$type": "YukkuriMovieMaker.Project.VerticalBPMLine, YukkuriMovieMaker.Plugin",
+    "BPM": 100.0
+   },
+   "Group": 4
+  },
+  "Items": [
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.ShapeItem, YukkuriMovieMaker",
+    "ShapeType2": "YukkuriMovieMaker.Shape.QuadrilateralShapePlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+    "ShapeParameter": {
+     "$type": "YukkuriMovieMaker.Project.Items.RectangleShapeParameter, YukkuriMovieMaker",
+     "Round": {
+      "Values": [
+       {
+        "Value": 0.0
+       }
+      ],
+      "Span": 0.0,
+      "AnimationType": "なし"
+     },
+     "SizeMode": "WidthHeight",
+     "Size": {
+      "Values": [
+       {
+        "Value": 100.0
+       }
+      ],
+      "Span": 0.0,
+      "AnimationType": "なし"
+     },
+     "AspectRate": {
+      "Values": [
+       {
+        "Value": 0.0
+       }
+      ],
+      "Span": 0.0,
+      "AnimationType": "なし"
+     },
+     "Width": {
+      "Values": [
+       {
+        "Value": 1920.0
+       }
+      ],
+      "Span": 0.0,
+      "AnimationType": "なし"
+     },
+     "Height": {
+      "Values": [
+       {
+        "Value": 1080.0
+       }
+      ],
+      "Span": 0.0,
+      "AnimationType": "なし"
+     },
+     "StrokeThickness": {
+      "Values": [
+       {
+        "Value": 4000.0
+       }
+      ],
+      "Span": 0.0,
+      "AnimationType": "なし"
+     },
+     "Brush": {
+      "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+      "Parameter": {
+       "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+       "Color": "#FF87CD25"
+      }
+     }
+    },
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [],
+    "Group": 0,
+    "Frame": 0,
+    "Layer": 0,
+    "KeyFrames": {
+     "Frames": [],
+     "Count": 0
+    },
+    "Length": 900,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "背景",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.GroupItem, YukkuriMovieMaker",
+    "GroupRange": 3,
+    "IsGroupOnly": false,
+    "IsCompressFrame": false,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": -13.5
+      },
+      {
+       "Value": -20.25
+      },
+      {
+       "Value": -30.38
+      },
+      {
+       "Value": -45.56
+      },
+      {
+       "Value": -68.34
+      },
+      {
+       "Value": -102.52
+      },
+      {
+       "Value": -153.77
+      },
+      {
+       "Value": -230.66
+      },
+      {
+       "Value": -345.99
+      },
+      {
+       "Value": -518.99
+      },
+      {
+       "Value": -778.48
+      },
+      {
+       "Value": -1167.72
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 102.38
+      },
+      {
+       "Value": 102.4
+      },
+      {
+       "Value": 102.41
+      },
+      {
+       "Value": 102.42
+      },
+      {
+       "Value": 102.43
+      },
+      {
+       "Value": 102.44
+      },
+      {
+       "Value": 102.45
+      },
+      {
+       "Value": 102.46
+      },
+      {
+       "Value": 102.46
+      },
+      {
+       "Value": 102.47
+      },
+      {
+       "Value": 102.48
+      },
+      {
+       "Value": 102.49
+      },
+      {
+       "Value": 102.5
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [],
+    "Group": 0,
+    "Frame": 0,
+    "Layer": 1,
+    "KeyFrames": {
+     "Frames": [
+      270,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283
+     ],
+     "Count": 12
+    },
+    "Length": 284,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面1 ダイレクト納付 / まとめて上へフリック",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "方法はたくさん!",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 205.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004205",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 630.0
+      },
+      {
+       "Value": 450.0
+      },
+      {
+       "Value": 324.0
+      },
+      {
+       "Value": 234.0
+      },
+      {
+       "Value": 166.5
+      },
+      {
+       "Value": 117.0
+      },
+      {
+       "Value": 81.0
+      },
+      {
+       "Value": 54.0
+      },
+      {
+       "Value": 36.0
+      },
+      {
+       "Value": 22.5
+      },
+      {
+       "Value": 13.5
+      },
+      {
+       "Value": 2.7
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": -12.0
+      },
+      {
+       "Value": -34.0
+      },
+      {
+       "Value": -62.0
+      },
+      {
+       "Value": -160.0
+      },
+      {
+       "Value": -186.0
+      },
+      {
+       "Value": -204.0
+      },
+      {
+       "Value": -214.0
+      },
+      {
+       "Value": -218.0
+      },
+      {
+       "Value": -214.0
+      },
+      {
+       "Value": -203.0
+      },
+      {
+       "Value": -200.0
+      },
+      {
+       "Value": -200.0
+      },
+      {
+       "Value": -209.9
+      },
+      {
+       "Value": -228.05
+      },
+      {
+       "Value": -251.15
+      },
+      {
+       "Value": -332.0
+      },
+      {
+       "Value": -353.45
+      },
+      {
+       "Value": -368.3
+      },
+      {
+       "Value": -376.55
+      },
+      {
+       "Value": -379.85
+      },
+      {
+       "Value": -379.02
+      },
+      {
+       "Value": -367.48
+      },
+      {
+       "Value": -365.0
+      },
+      {
+       "Value": -365.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 58.0
+      },
+      {
+       "Value": 70.0
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 84.4
+      },
+      {
+       "Value": 88.9
+      },
+      {
+       "Value": 92.2
+      },
+      {
+       "Value": 94.6
+      },
+      {
+       "Value": 96.4
+      },
+      {
+       "Value": 97.6
+      },
+      {
+       "Value": 98.5
+      },
+      {
+       "Value": 99.1
+      },
+      {
+       "Value": 99.82
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 98.92
+      },
+      {
+       "Value": 96.94
+      },
+      {
+       "Value": 94.42
+      },
+      {
+       "Value": 85.6
+      },
+      {
+       "Value": 83.26
+      },
+      {
+       "Value": 81.64
+      },
+      {
+       "Value": 80.74
+      },
+      {
+       "Value": 80.38
+      },
+      {
+       "Value": 80.74
+      },
+      {
+       "Value": 81.73
+      },
+      {
+       "Value": 82.0
+      },
+      {
+       "Value": 82.0
+      },
+      {
+       "Value": 80.8
+      },
+      {
+       "Value": 78.6
+      },
+      {
+       "Value": 75.8
+      },
+      {
+       "Value": 66.0
+      },
+      {
+       "Value": 63.4
+      },
+      {
+       "Value": 61.6
+      },
+      {
+       "Value": 60.6
+      },
+      {
+       "Value": 60.2
+      },
+      {
+       "Value": 60.3
+      },
+      {
+       "Value": 61.7
+      },
+      {
+       "Value": 62.0
+      },
+      {
+       "Value": 62.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 2.5
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004205"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 0,
+    "Layer": 2,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      60,
+      61,
+      62,
+      63,
+      66,
+      67,
+      68,
+      69,
+      70,
+      72,
+      75,
+      77,
+      124,
+      125,
+      126,
+      127,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      139,
+      141
+     ],
+     "Count": 37
+    },
+    "Length": 284,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面1 方法はたくさん！",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "ダイレクト納付",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 235.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004035",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 853.2
+      },
+      {
+       "Value": 767.4
+      },
+      {
+       "Value": 658.2
+      },
+      {
+       "Value": 533.4
+      },
+      {
+       "Value": 400.8
+      },
+      {
+       "Value": 276.0
+      },
+      {
+       "Value": 174.6
+      },
+      {
+       "Value": 104.4
+      },
+      {
+       "Value": 65.4
+      },
+      {
+       "Value": 49.8
+      },
+      {
+       "Value": 53.7
+      },
+      {
+       "Value": 65.4
+      },
+      {
+       "Value": 96.6
+      },
+      {
+       "Value": 108.3
+      },
+      {
+       "Value": 116.1
+      },
+      {
+       "Value": 120.0
+      },
+      {
+       "Value": 120.0
+      },
+      {
+       "Value": 106.8
+      },
+      {
+       "Value": 82.6
+      },
+      {
+       "Value": 51.8
+      },
+      {
+       "Value": -56.0
+      },
+      {
+       "Value": -84.6
+      },
+      {
+       "Value": -104.4
+      },
+      {
+       "Value": -115.4
+      },
+      {
+       "Value": -119.8
+      },
+      {
+       "Value": -115.4
+      },
+      {
+       "Value": -103.3
+      },
+      {
+       "Value": -100.0
+      },
+      {
+       "Value": -100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 43.6
+      },
+      {
+       "Value": 50.2
+      },
+      {
+       "Value": 58.6
+      },
+      {
+       "Value": 68.2
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 88.0
+      },
+      {
+       "Value": 95.8
+      },
+      {
+       "Value": 101.2
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 105.4
+      },
+      {
+       "Value": 105.1
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 101.8
+      },
+      {
+       "Value": 100.9
+      },
+      {
+       "Value": 100.3
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 2.8
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004035"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     },
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 15.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FFF0FFE8"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 60,
+    "Layer": 3,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      64,
+      65,
+      66,
+      67,
+      70,
+      71,
+      72,
+      73,
+      74,
+      76,
+      79,
+      81
+     ],
+     "Count": 28
+    },
+    "Length": 224,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面1 見出し",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "e-Taxの操作で\r\n届出した口座から引き落とし!",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 112.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004205",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 860.7
+      },
+      {
+       "Value": 788.65
+      },
+      {
+       "Value": 696.95
+      },
+      {
+       "Value": 592.15
+      },
+      {
+       "Value": 480.8
+      },
+      {
+       "Value": 376.0
+      },
+      {
+       "Value": 290.85
+      },
+      {
+       "Value": 231.9
+      },
+      {
+       "Value": 199.15
+      },
+      {
+       "Value": 186.05
+      },
+      {
+       "Value": 189.33
+      },
+      {
+       "Value": 199.15
+      },
+      {
+       "Value": 225.35
+      },
+      {
+       "Value": 235.18
+      },
+      {
+       "Value": 241.73
+      },
+      {
+       "Value": 245.0
+      },
+      {
+       "Value": 245.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 43.6
+      },
+      {
+       "Value": 50.2
+      },
+      {
+       "Value": 58.6
+      },
+      {
+       "Value": 68.2
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 88.0
+      },
+      {
+       "Value": 95.8
+      },
+      {
+       "Value": 101.2
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 105.4
+      },
+      {
+       "Value": 105.1
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 101.8
+      },
+      {
+       "Value": 100.9
+      },
+      {
+       "Value": 100.3
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 1.3
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004205"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 124,
+    "Layer": 4,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17
+     ],
+     "Count": 16
+    },
+    "Length": 160,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面1 説明",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.GroupItem, YukkuriMovieMaker",
+    "GroupRange": 2,
+    "IsGroupOnly": false,
+    "IsCompressFrame": false,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": -13.5
+      },
+      {
+       "Value": -20.25
+      },
+      {
+       "Value": -30.38
+      },
+      {
+       "Value": -45.56
+      },
+      {
+       "Value": -68.34
+      },
+      {
+       "Value": -102.52
+      },
+      {
+       "Value": -153.77
+      },
+      {
+       "Value": -230.66
+      },
+      {
+       "Value": -345.99
+      },
+      {
+       "Value": -518.99
+      },
+      {
+       "Value": -778.48
+      },
+      {
+       "Value": -1167.72
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 102.34
+      },
+      {
+       "Value": 102.37
+      },
+      {
+       "Value": 102.38
+      },
+      {
+       "Value": 102.4
+      },
+      {
+       "Value": 102.41
+      },
+      {
+       "Value": 102.42
+      },
+      {
+       "Value": 102.43
+      },
+      {
+       "Value": 102.44
+      },
+      {
+       "Value": 102.45
+      },
+      {
+       "Value": 102.47
+      },
+      {
+       "Value": 102.48
+      },
+      {
+       "Value": 102.49
+      },
+      {
+       "Value": 102.5
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [],
+    "Group": 0,
+    "Frame": 278,
+    "Layer": 5,
+    "KeyFrames": {
+     "Frames": [
+      202,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+     ],
+     "Count": 12
+    },
+    "Length": 216,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面2 振替納税 / まとめて上へフリック",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "振替納税",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 350.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004035",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 630.0
+      },
+      {
+       "Value": 450.0
+      },
+      {
+       "Value": 324.0
+      },
+      {
+       "Value": 234.0
+      },
+      {
+       "Value": 166.5
+      },
+      {
+       "Value": 117.0
+      },
+      {
+       "Value": 81.0
+      },
+      {
+       "Value": 54.0
+      },
+      {
+       "Value": 36.0
+      },
+      {
+       "Value": 22.5
+      },
+      {
+       "Value": 7.2
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": -12.6
+      },
+      {
+       "Value": -35.7
+      },
+      {
+       "Value": -65.1
+      },
+      {
+       "Value": -168.0
+      },
+      {
+       "Value": -195.3
+      },
+      {
+       "Value": -214.2
+      },
+      {
+       "Value": -224.7
+      },
+      {
+       "Value": -228.9
+      },
+      {
+       "Value": -224.7
+      },
+      {
+       "Value": -213.15
+      },
+      {
+       "Value": -210.0
+      },
+      {
+       "Value": -210.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 58.0
+      },
+      {
+       "Value": 70.0
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 84.4
+      },
+      {
+       "Value": 88.9
+      },
+      {
+       "Value": 92.2
+      },
+      {
+       "Value": 94.6
+      },
+      {
+       "Value": 96.4
+      },
+      {
+       "Value": 97.6
+      },
+      {
+       "Value": 98.5
+      },
+      {
+       "Value": 99.52
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 98.92
+      },
+      {
+       "Value": 96.94
+      },
+      {
+       "Value": 94.42
+      },
+      {
+       "Value": 85.6
+      },
+      {
+       "Value": 83.26
+      },
+      {
+       "Value": 81.64
+      },
+      {
+       "Value": 80.74
+      },
+      {
+       "Value": 80.38
+      },
+      {
+       "Value": 80.74
+      },
+      {
+       "Value": 81.73
+      },
+      {
+       "Value": 82.0
+      },
+      {
+       "Value": 82.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 4.2
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004035"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     },
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 15.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FFF0FFE8"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 278,
+    "Layer": 6,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      58,
+      59,
+      60,
+      61,
+      64,
+      65,
+      66,
+      67,
+      68,
+      70,
+      73,
+      75
+     ],
+     "Count": 24
+    },
+    "Length": 216,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面2 見出し",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "届出した口座から\r\n自動で引き落とし!",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 138.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004205",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 858.3
+      },
+      {
+       "Value": 781.85
+      },
+      {
+       "Value": 684.55
+      },
+      {
+       "Value": 573.35
+      },
+      {
+       "Value": 455.2
+      },
+      {
+       "Value": 344.0
+      },
+      {
+       "Value": 253.65
+      },
+      {
+       "Value": 191.1
+      },
+      {
+       "Value": 156.35
+      },
+      {
+       "Value": 142.45
+      },
+      {
+       "Value": 145.93
+      },
+      {
+       "Value": 156.35
+      },
+      {
+       "Value": 184.15
+      },
+      {
+       "Value": 194.58
+      },
+      {
+       "Value": 201.53
+      },
+      {
+       "Value": 205.0
+      },
+      {
+       "Value": 205.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 43.6
+      },
+      {
+       "Value": 50.2
+      },
+      {
+       "Value": 58.6
+      },
+      {
+       "Value": 68.2
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 88.0
+      },
+      {
+       "Value": 95.8
+      },
+      {
+       "Value": 101.2
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 105.4
+      },
+      {
+       "Value": 105.1
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 101.8
+      },
+      {
+       "Value": 100.9
+      },
+      {
+       "Value": 100.3
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 1.7
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004205"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 336,
+    "Layer": 7,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17
+     ],
+     "Count": 16
+    },
+    "Length": 158,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面2 説明",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.GroupItem, YukkuriMovieMaker",
+    "GroupRange": 3,
+    "IsGroupOnly": false,
+    "IsCompressFrame": false,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": -13.5
+      },
+      {
+       "Value": -20.25
+      },
+      {
+       "Value": -30.38
+      },
+      {
+       "Value": -45.56
+      },
+      {
+       "Value": -68.34
+      },
+      {
+       "Value": -102.52
+      },
+      {
+       "Value": -153.77
+      },
+      {
+       "Value": -230.66
+      },
+      {
+       "Value": -345.99
+      },
+      {
+       "Value": -518.99
+      },
+      {
+       "Value": -778.48
+      },
+      {
+       "Value": -1167.72
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 102.34
+      },
+      {
+       "Value": 102.37
+      },
+      {
+       "Value": 102.38
+      },
+      {
+       "Value": 102.4
+      },
+      {
+       "Value": 102.41
+      },
+      {
+       "Value": 102.42
+      },
+      {
+       "Value": 102.43
+      },
+      {
+       "Value": 102.44
+      },
+      {
+       "Value": 102.45
+      },
+      {
+       "Value": 102.47
+      },
+      {
+       "Value": 102.48
+      },
+      {
+       "Value": 102.49
+      },
+      {
+       "Value": 102.5
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [],
+    "Group": 0,
+    "Frame": 488,
+    "Layer": 8,
+    "KeyFrames": {
+     "Frames": [
+      202,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+     ],
+     "Count": 12
+    },
+    "Length": 216,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面3 そのほかの方法 / まとめて上へフリック",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "電子納税",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 168.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004035",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 630.0
+      },
+      {
+       "Value": 450.0
+      },
+      {
+       "Value": 324.0
+      },
+      {
+       "Value": 234.0
+      },
+      {
+       "Value": 166.5
+      },
+      {
+       "Value": 117.0
+      },
+      {
+       "Value": 81.0
+      },
+      {
+       "Value": 54.0
+      },
+      {
+       "Value": 36.0
+      },
+      {
+       "Value": 22.5
+      },
+      {
+       "Value": 7.2
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": -9.6
+      },
+      {
+       "Value": -27.2
+      },
+      {
+       "Value": -49.6
+      },
+      {
+       "Value": -128.0
+      },
+      {
+       "Value": -148.8
+      },
+      {
+       "Value": -163.2
+      },
+      {
+       "Value": -171.2
+      },
+      {
+       "Value": -174.4
+      },
+      {
+       "Value": -171.2
+      },
+      {
+       "Value": -162.4
+      },
+      {
+       "Value": -160.0
+      },
+      {
+       "Value": -160.0
+      },
+      {
+       "Value": -168.7
+      },
+      {
+       "Value": -184.65
+      },
+      {
+       "Value": -204.95
+      },
+      {
+       "Value": -276.0
+      },
+      {
+       "Value": -294.85
+      },
+      {
+       "Value": -307.9
+      },
+      {
+       "Value": -315.15
+      },
+      {
+       "Value": -318.05
+      },
+      {
+       "Value": -307.17
+      },
+      {
+       "Value": -305.0
+      },
+      {
+       "Value": -305.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 67.0
+      },
+      {
+       "Value": 85.0
+      },
+      {
+       "Value": 97.6
+      },
+      {
+       "Value": 106.6
+      },
+      {
+       "Value": 113.35
+      },
+      {
+       "Value": 118.3
+      },
+      {
+       "Value": 121.9
+      },
+      {
+       "Value": 124.6
+      },
+      {
+       "Value": 126.4
+      },
+      {
+       "Value": 127.75
+      },
+      {
+       "Value": 129.28
+      },
+      {
+       "Value": 130.0
+      },
+      {
+       "Value": 130.0
+      },
+      {
+       "Value": 129.1
+      },
+      {
+       "Value": 127.45
+      },
+      {
+       "Value": 125.35
+      },
+      {
+       "Value": 118.0
+      },
+      {
+       "Value": 116.05
+      },
+      {
+       "Value": 114.7
+      },
+      {
+       "Value": 113.95
+      },
+      {
+       "Value": 113.65
+      },
+      {
+       "Value": 113.95
+      },
+      {
+       "Value": 114.78
+      },
+      {
+       "Value": 115.0
+      },
+      {
+       "Value": 115.0
+      },
+      {
+       "Value": 114.1
+      },
+      {
+       "Value": 112.45
+      },
+      {
+       "Value": 110.35
+      },
+      {
+       "Value": 103.0
+      },
+      {
+       "Value": 101.05
+      },
+      {
+       "Value": 99.7
+      },
+      {
+       "Value": 98.95
+      },
+      {
+       "Value": 98.65
+      },
+      {
+       "Value": 99.78
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 2.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004035"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     },
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 15.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FFF0FFE8"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 488,
+    "Layer": 9,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      36,
+      37,
+      38,
+      39,
+      42,
+      43,
+      44,
+      45,
+      46,
+      48,
+      51,
+      53,
+      72,
+      73,
+      74,
+      75,
+      78,
+      79,
+      80,
+      81,
+      82,
+      87,
+      89
+     ],
+     "Count": 35
+    },
+    "Length": 216,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面3 電子納税",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "クレジットカード納付",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 168.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004035",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 853.8
+      },
+      {
+       "Value": 769.1
+      },
+      {
+       "Value": 661.3
+      },
+      {
+       "Value": 538.1
+      },
+      {
+       "Value": 407.2
+      },
+      {
+       "Value": 284.0
+      },
+      {
+       "Value": 183.9
+      },
+      {
+       "Value": 114.6
+      },
+      {
+       "Value": 76.1
+      },
+      {
+       "Value": 60.7
+      },
+      {
+       "Value": 64.55
+      },
+      {
+       "Value": 76.1
+      },
+      {
+       "Value": 106.9
+      },
+      {
+       "Value": 118.45
+      },
+      {
+       "Value": 126.15
+      },
+      {
+       "Value": 130.0
+      },
+      {
+       "Value": 130.0
+      },
+      {
+       "Value": 122.2
+      },
+      {
+       "Value": 107.9
+      },
+      {
+       "Value": 89.7
+      },
+      {
+       "Value": 26.0
+      },
+      {
+       "Value": 9.1
+      },
+      {
+       "Value": -2.6
+      },
+      {
+       "Value": -9.1
+      },
+      {
+       "Value": -11.7
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 43.6
+      },
+      {
+       "Value": 50.2
+      },
+      {
+       "Value": 58.6
+      },
+      {
+       "Value": 68.2
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 88.0
+      },
+      {
+       "Value": 95.8
+      },
+      {
+       "Value": 101.2
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 105.4
+      },
+      {
+       "Value": 105.1
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 101.8
+      },
+      {
+       "Value": 100.9
+      },
+      {
+       "Value": 100.3
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 2.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004035"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     },
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 15.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FFF0FFE8"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 524,
+    "Layer": 10,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      36,
+      37,
+      38,
+      39,
+      42,
+      43,
+      44,
+      45,
+      46,
+      53
+     ],
+     "Count": 26
+    },
+    "Length": 180,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面3 クレジットカード納付",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "スマホ納付",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 168.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004035",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 864.3
+      },
+      {
+       "Value": 798.85
+      },
+      {
+       "Value": 715.55
+      },
+      {
+       "Value": 620.35
+      },
+      {
+       "Value": 519.2
+      },
+      {
+       "Value": 424.0
+      },
+      {
+       "Value": 346.65
+      },
+      {
+       "Value": 293.1
+      },
+      {
+       "Value": 263.35
+      },
+      {
+       "Value": 251.45
+      },
+      {
+       "Value": 254.43
+      },
+      {
+       "Value": 263.35
+      },
+      {
+       "Value": 287.15
+      },
+      {
+       "Value": 296.08
+      },
+      {
+       "Value": 305.0
+      },
+      {
+       "Value": 305.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 43.6
+      },
+      {
+       "Value": 50.2
+      },
+      {
+       "Value": 58.6
+      },
+      {
+       "Value": 68.2
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 88.0
+      },
+      {
+       "Value": 95.8
+      },
+      {
+       "Value": 101.2
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 105.4
+      },
+      {
+       "Value": 105.1
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 101.8
+      },
+      {
+       "Value": 100.9
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 2.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004035"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     },
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 15.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FFF0FFE8"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 560,
+    "Layer": 11,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      17
+     ],
+     "Count": 15
+    },
+    "Length": 144,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面3 スマホ納付",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.GroupItem, YukkuriMovieMaker",
+    "GroupRange": 2,
+    "IsGroupOnly": false,
+    "IsCompressFrame": false,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 102.5
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [],
+    "Group": 0,
+    "Frame": 706,
+    "Layer": 12,
+    "KeyFrames": {
+     "Frames": [],
+     "Count": 0
+    },
+    "Length": 194,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面4 締め",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "楽にできる!",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 270.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004205",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 630.0
+      },
+      {
+       "Value": 450.0
+      },
+      {
+       "Value": 324.0
+      },
+      {
+       "Value": 234.0
+      },
+      {
+       "Value": 166.5
+      },
+      {
+       "Value": 117.0
+      },
+      {
+       "Value": 81.0
+      },
+      {
+       "Value": 54.0
+      },
+      {
+       "Value": 36.0
+      },
+      {
+       "Value": 22.5
+      },
+      {
+       "Value": 7.2
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": 0.0
+      },
+      {
+       "Value": -10.5
+      },
+      {
+       "Value": -29.75
+      },
+      {
+       "Value": -54.25
+      },
+      {
+       "Value": -140.0
+      },
+      {
+       "Value": -162.75
+      },
+      {
+       "Value": -178.5
+      },
+      {
+       "Value": -187.25
+      },
+      {
+       "Value": -190.75
+      },
+      {
+       "Value": -189.88
+      },
+      {
+       "Value": -177.62
+      },
+      {
+       "Value": -175.0
+      },
+      {
+       "Value": -175.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 58.0
+      },
+      {
+       "Value": 70.0
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 84.4
+      },
+      {
+       "Value": 88.9
+      },
+      {
+       "Value": 92.2
+      },
+      {
+       "Value": 94.6
+      },
+      {
+       "Value": 96.4
+      },
+      {
+       "Value": 97.6
+      },
+      {
+       "Value": 98.5
+      },
+      {
+       "Value": 99.52
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 98.44
+      },
+      {
+       "Value": 95.58
+      },
+      {
+       "Value": 91.94
+      },
+      {
+       "Value": 79.2
+      },
+      {
+       "Value": 75.82
+      },
+      {
+       "Value": 73.48
+      },
+      {
+       "Value": 72.18
+      },
+      {
+       "Value": 71.66
+      },
+      {
+       "Value": 71.79
+      },
+      {
+       "Value": 73.61
+      },
+      {
+       "Value": 74.0
+      },
+      {
+       "Value": 74.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 3.2
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004205"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 706,
+    "Layer": 13,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      54,
+      55,
+      56,
+      57,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      69,
+      71
+     ],
+     "Count": 24
+    },
+    "Length": 194,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面4 楽にできる！",
+    "IsLocked": false,
+    "IsHidden": false
+   },
+   {
+    "$type": "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker",
+    "Text": "キャッシュレス納付",
+    "Decorations": [],
+    "Font": "Noto Sans JP",
+    "FontSize": {
+     "Values": [
+      {
+       "Value": 190.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LineHeight2": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "LetterSpacing2": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "WordWrap": "NoWrap",
+    "MaxWidth": {
+     "Values": [
+      {
+       "Value": 1920.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "BasePoint": "CenterCenter",
+    "FontColor": "#FF004035",
+    "Style": "Normal",
+    "StyleColor": "#FF000000",
+    "Bold": true,
+    "Italic": false,
+    "IsTrimEndSpace": false,
+    "IsDevidedPerCharacter": false,
+    "DisplayInterval": 0.0,
+    "HideInterval": 0.0,
+    "X": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Y": {
+     "Values": [
+      {
+       "Value": 900.0
+      },
+      {
+       "Value": 853.8
+      },
+      {
+       "Value": 769.1
+      },
+      {
+       "Value": 661.3
+      },
+      {
+       "Value": 538.1
+      },
+      {
+       "Value": 407.2
+      },
+      {
+       "Value": 284.0
+      },
+      {
+       "Value": 183.9
+      },
+      {
+       "Value": 114.6
+      },
+      {
+       "Value": 76.1
+      },
+      {
+       "Value": 60.7
+      },
+      {
+       "Value": 64.55
+      },
+      {
+       "Value": 76.1
+      },
+      {
+       "Value": 106.9
+      },
+      {
+       "Value": 118.45
+      },
+      {
+       "Value": 126.15
+      },
+      {
+       "Value": 130.0
+      },
+      {
+       "Value": 130.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Z": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Opacity": {
+     "Values": [
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "Zoom": {
+     "Values": [
+      {
+       "Value": 40.0
+      },
+      {
+       "Value": 43.6
+      },
+      {
+       "Value": 50.2
+      },
+      {
+       "Value": 58.6
+      },
+      {
+       "Value": 68.2
+      },
+      {
+       "Value": 78.4
+      },
+      {
+       "Value": 88.0
+      },
+      {
+       "Value": 95.8
+      },
+      {
+       "Value": 101.2
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 105.4
+      },
+      {
+       "Value": 105.1
+      },
+      {
+       "Value": 104.2
+      },
+      {
+       "Value": 101.8
+      },
+      {
+       "Value": 100.9
+      },
+      {
+       "Value": 100.3
+      },
+      {
+       "Value": 100.0
+      },
+      {
+       "Value": 100.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "直線移動"
+    },
+    "Rotation": {
+     "Values": [
+      {
+       "Value": 0.0
+      }
+     ],
+     "Span": 0.0,
+     "AnimationType": "なし"
+    },
+    "FadeIn": 0.0,
+    "FadeOut": 0.0,
+    "Blend": "Normal",
+    "IsInverted": false,
+    "IsClippingWithObjectAbove": false,
+    "IsAlwaysOnTop": false,
+    "IsZOrderEnabled": false,
+    "VideoEffects": [
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 2.3
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FF004035"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     },
+     {
+      "$type": "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
+      "StrokeThickness": {
+       "Values": [
+        {
+         "Value": 15.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Blur": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "X": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Y": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Opacity": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Zoom": {
+       "Values": [
+        {
+         "Value": 100.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "Rotation": {
+       "Values": [
+        {
+         "Value": 0.0
+        }
+       ],
+       "Span": 0.0,
+       "AnimationType": "なし"
+      },
+      "StrokeBrush": {
+       "Type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushPlugin, YukkuriMovieMaker, Version=4.34.1.0, Culture=neutral, PublicKeyToken=null",
+       "Parameter": {
+        "$type": "YukkuriMovieMaker.Plugin.Brush.SolidColorBrushParameter, YukkuriMovieMaker",
+        "Color": "#FFF0FFE8"
+       }
+      },
+      "IsOutlineOnly": false,
+      "IsAngular": false,
+      "IsEnabled": true,
+      "Remark": ""
+     }
+    ],
+    "Group": 0,
+    "Frame": 760,
+    "Layer": 14,
+    "KeyFrames": {
+     "Frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17
+     ],
+     "Count": 16
+    },
+    "Length": 140,
+    "PlaybackRate": 100.0,
+    "ContentOffset": "00:00:00",
+    "Remark": "場面4 キャッシュレス納付",
+    "IsLocked": false,
+    "IsHidden": false
+   }
+  ],
+  "LayerSettings": {
+   "Items": []
+  },
+  "CurrentFrame": 0,
+  "Length": 900,
+  "MaxLayer": 14
+ },
+ "Characters": [],
+ "CollapsedGroups": []
+}
