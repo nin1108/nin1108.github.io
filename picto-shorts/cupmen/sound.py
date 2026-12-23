@@ -2,9 +2,9 @@
 import sys, wave
 import numpy as np
 from scipy.signal import butter, sosfilt
-from render import T, DUR
+from render import T, DUR, INS, TOTAL, F
 SR = 48000; R = np.random.default_rng(7)
-mix = np.zeros((int(DUR*SR)+SR*3, 2))
+mix = np.zeros((int(TOTAL*SR)+SR*3, 2))
 tt = lambda d: np.arange(int(d*SR))/SR
 nz = lambda d: R.standard_normal(int(d*SR))
 def bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo, hi], 'band', fs=SR, output='sos'), x)
@@ -15,6 +15,7 @@ def swell(d, p=.5, q=2): t = tt(d)/d; return np.where(t < p, (t/p)**q, ((1-t)/(1
 def sweep(f0, f1, d, c=1): t = tt(d)/d; return np.sin(2*np.pi*np.cumsum(f0+(f1-f0)*t**c)/SR)
 def norm(x): return x/(np.abs(x).max()+1e-9)
 def add(at, x, g=1., pan=0.):
+    at += INS*(at >= T['new']-.05)                       # 差し込んだ場面のぶん後ろへ
     i = int(at*SR); n = min(len(x), len(mix)-i)
     mix[i:i+n, 0] += x[:n]*g*np.sqrt((1-pan)/2)*1.414; mix[i:i+n, 1] += x[:n]*g*np.sqrt((1+pan)/2)*1.414
 
@@ -91,11 +92,23 @@ for i, k in enumerate(('d1', 'd2', 'd3')):
 add(T['q2'], ding([988, 2960, 4930], .5, 9), .34, .4); add(T['q2']+.09, ding([1319, 3950], .5, 9), .3, .4)
 add(T['back']-.02, whoosh(.4, 250, 3200, .6), .4)
 
+# --- 差し込み: 棚から新しいカップ麺を出してくる (時刻は差し込みの頭から)
+R0, R = R, np.random.default_rng(11)      # 乱数を分けて、ほかの音を変えない
+def put(at, x, g, pan):
+    i = int(at*SR); n = min(len(x), len(mix)-i); mix[i:i+n, 0] += x[:n]*g*np.sqrt((1-pan)/2)*1.414; mix[i:i+n, 1] += x[:n]*g*np.sqrt((1+pan)/2)*1.414
+put(T['new']+F['idea']+.03, ding([1568, 3136], .4, 10), .28, .2)
+put(T['new']+F['toss']+.02, whoosh(.3, 400, 2600, .35), .3, -.3); put(T['new']+F['toss']+.44, ding([610, 1690, 3300], .35, 13), .3, -.8); put(T['new']+F['toss']+.54, tok(900, .1), .14, -.8)
+for u, f in ((F['walk']+.1, 150), (F['step']+.08, 165), (F['reach']+.04, 150)): put(T['new']+u, tok(f, .14), .42, .3)
+put(T['new']+F['open'], norm(sweep(260, 700, .09)*np.hanning(int(.09*SR))), .32, .5); put(T['new']+F['open'], whoosh(.16, 300, 1900), .26, .5); put(T['new']+F['open']+.1, shakin(), .2, .4)
+put(T['new']+F['grab']+.1, norm(sweep(380, 1050, .09)*np.hanning(int(.09*SR))), .4, .4); put(T['new']+F['pull'], whoosh(.14, 400, 2000), .2, .3)
+put(T['new']+F['close']+.08, tok(120, .24), .6, .5); put(T['new']+F['turn']+.1, tok(165, .14), .36, .2); put(T['new']+F['sit']+.12, tok(105, .22), .45, .1)
+
+R = R0
 # 軽い部屋鳴り + 仕上げ
 ir = nz(.35)*np.exp(-tt(.35)*16); ir /= np.sqrt((ir**2).sum())
 from scipy.signal import fftconvolve
 wet = np.stack([fftconvolve(hp(mix[:, c], 250), np.roll(ir, c*37))[:len(mix)] for c in (0, 1)], 1)
-y = np.tanh((mix+wet*.1)*1.15)[:int(DUR*SR)]
+y = np.tanh((mix+wet*.1)*1.15)[:int(TOTAL*SR)]
 y *= .89/np.abs(y).max()
 # ブラックの一瞬は無音に近づけ、つなぎ目のプツ音を防ぐ
 y[:96] *= np.linspace(0, 1, 96)[:, None]; y[-96:] *= np.linspace(1, 0, 96)[:, None]

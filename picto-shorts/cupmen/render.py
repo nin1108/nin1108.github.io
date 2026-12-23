@@ -9,7 +9,9 @@ import numpy as np
 import skia
 
 W, H, FPS = 1080, 1920, 60
-DUR = 22.6
+DUR = 22.6          # 差し込み前の長さ。下の T はこの時間で書いてある
+INS = 2.4           # 差し込む場面「棚から新しいカップ麺を出す」の長さ
+TOTAL = DUR+INS
 FLOOR, CEIL = 1400, 215
 G, D, M, L = 0xFF1B853D, 0xFF0F3A1E, 0xFF5F9E76, 0xFF6DB587
 WALL, G1, G2, G3 = 0xFFF4F4F4, 0xFFE4E4E4, 0xFFC9C9C9, 0xFFD7D7D7
@@ -410,6 +412,52 @@ def draw_room(c, t):
     c.save(); c.translate(W/2, H/2+sy); c.scale(z, z); c.translate(-x, -y)
     room(c, t); props_and_people(c, t); c.restore()
 
+# ---------------------------------------------------------------- 差し込み: 棚から新しいカップ麺を出してくる
+# u = 0〜INS 秒。空のカップを片づけ、棚を開け、新しいカップを持って元の場所へ戻る
+F = dict(idea=.0, toss=.2, walk=.42, step=.6, reach=.82, open=.96, grab=1.42, pull=1.58, turn=1.8, close=1.84, sit=2.04)
+f_idea = pose(MX, -1, torso=0, head=-8, h1=(650, 1165), a2=(60, 110), **sit)
+f_toss = pose(MX, -1, torso=4, head=0, a1=(112, 104), a2=(60, 100), **sit)
+f_walk = pose(822, 1, torso=10, a1=(-34, -6), a2=(40, 62), l1=(36, 10), l2=(-28, -46))
+f_step = pose(846, 1, torso=6, a1=(34, 60), a2=(-28, -6), l1=(14, 2), l2=(-14, -34))
+f_knob = pose(858, 1, torso=4, h1=(948, 892), a2=(-14, 10), l1=(12, 2), l2=(-14, -8))
+f_open = pose(846, 1, torso=-8, head=-4, h1=(925, 872), a2=(-40, -10), l1=(18, 4), l2=(-14, -8))
+f_grab = pose(866, 1, torso=14, h1=(974, 918), a2=(-30, -4), l1=(24, 4), l2=(-20, -14))
+f_pull = pose(842, 1, torso=-4, h1=(938, 1012), a2=(24, 96), l1=(14, 2), l2=(-14, -8))
+f_turn = pose(826, -1, torso=8, a1=(44, 104), a2=(30, 92), l1=(32, 8), l2=(-26, -44))
+FETCH = Track([(0, m_hold, 0, out), (F['idea']+.02, f_idea, *snap), (F['toss'], f_toss, .1, out), (F['walk'], f_walk, .15, out), (F['step'], f_step, .15, inout),
+    (F['reach'], f_knob, .11, out), (F['open'], f_open, *snap), (F['grab'], f_grab, .12, out), (F['pull'], f_pull, *snap), (F['turn'], f_turn, .15, out), (F['sit'], m_hold, .2, out)])
+def fetch(c, u):
+    t = T['new']-.02; look, shelf = cam(t), (838, 1010, 1.15)
+    k = inout(prog(u, F['walk']-.06, .26))*(1-inout(prog(u, F['turn']+.02, .3))); x, y, z = [lerp(a, b, k) for a, b in zip(look, shelf)]
+    sy = sum(A*math.exp(-(u-s)*11)*math.cos((u-s)*62) for s, A in ((F['open']+.08, 7), (F['close']+.1, 7)) if u >= s)
+    c.save(); c.translate(W/2, H/2+sy); c.scale(z, z); c.translate(-x, -y); room(c, t)
+    # 棚のとびら (上の段)。開くと中に買い置きが並ぶ
+    op = back(prog(u, F['open'], .14), 1.2)*(1-inout(prog(u, F['close'], .1)))
+    if op > .01:
+        w = 300*min(1, op); rect(c, 935, 792, 300, 190, G1); c.save(); c.clipRect(skia.Rect.MakeXYWH(935, 792, w, 190))
+        rect(c, 935, 792, 300, 190, D)
+        for i, cx in enumerate((990, 1085, 1180)):
+            if i or u < F['grab']+.1: cup(c, cx, 974, sc=.7)
+        c.restore(); e_ = 935+w; d = 74*clamp(op)
+        poly(c, [(e_, 792), (e_+d, 768), (e_+d, 1006), (e_, 982)], G2); poly(c, [(e_+12, 812), (e_+d-12, 794), (e_+d-12, 980), (e_+12, 962)], G1)
+    rect(c, 382, TTOP, 276, 26, M, r=6); rect(c, 420, TTOP+20, 26, 130, M); rect(c, 594, TTOP+20, 26, 130, M)
+    man = FETCH.at(u); man = dict(man, torso=man['torso']+math.sin(t*3.2)*.8)
+    def front(c, j):
+        h = j['a1h']
+        if u < F['toss']+.04: cup(c, h[0]-14, h[1]-24, rot=-178, lid=False)
+        if u >= F['grab']+.1:
+            k = prog(u, F['grab']+.1, .12); cup(c, h[0]+lerp(16, -8, k)*(1 if man['face'] > 0 else 1), h[1]+lerp(54, 18, k), rot=-6*k, sc=lerp(.7, 1.12, k))
+    j = figure(c, man, G, u, front=front)
+    v = (u-F['toss']-.04)/.36
+    if 0 <= v < 1: cup(c, lerp(610, -60, v), 1140-420*4*v*(1-v)*.6+v*180, rot=-178-430*v, lid=False)       # 空のカップを片づける
+    k = back(prog(u, F['open']+.1, .16))*(1-prog(u, F['grab'], .1))
+    if k > .02:
+        for i in range(7):
+            a = math.radians(-142+i*20); r0, r1 = 1.0, (1.17 if i % 2 else 1.25); q = lambda m: (1088+math.cos(a)*205*(m*k+.02), 872+math.sin(a)*150*(m*k+.02))
+            poly(c, [q(r0), q(r1)], L, stroke=12, close=False)
+    bang(c, 800, 925, '!', u, F['idea']+.03, hold=.42)
+    c.restore()
+
 # ---------------------------------------------------------------- 外
 def cloud(c, x, y, s):
     p = skia.Path()
@@ -480,6 +528,11 @@ def blurred(c, fn, t, sx, sy, a=1.0):
     if sx > .4 or sy > .4: p.setImageFilter(skia.ImageFilters.Blur(max(sx, .01), max(sy, .01), skia.TileMode.kClamp))
     c.saveLayer(None, p); fn(c, t); c.restore()
 def paint(c, t):
+    """差し込みぶんを考えて、元の時間割の絵か差し込みの絵を選ぶ"""
+    if t < T['new']: base(c, t)
+    elif t < T['new']+INS: fetch(c, t-T['new'])
+    else: base(c, t-INS)
+def base(c, t):
     if T['black'] <= t < T['out']: c.drawColor(0xFF000000); return
     if T['out'] <= t < T['room']+.02:
         s = 46*prog(t, T['zoom']+.05, .32)**1.6
@@ -494,7 +547,8 @@ def paint(c, t):
     v = smear(t); (blurred(c, draw_room, t, s, max(s, v)) if s > .4 or v > .6 else draw_room(c, t))
 HOT = [(1.28, 1.95), (3.1, 4.5), (8.0, 8.2), (8.55, 8.75), (9.1, 9.3), (9.65, 10.8), (11.35, 12.3), (12.6, 12.9), (14.5, 15.8), (16.1, 17.4), (18.4, 18.7), (20.2, 21.6), (22.2, 22.6)]
 def frame(i):
-    t0 = i/FPS+1e-6; n = 36 if T['boom']-.02 <= t0 < T['boom']+.2 else 12 if any(a <= t0 < b for a, b in HOT) else 3
+    t0 = i/FPS+1e-6; q = t0 if t0 < T['new'] else t0-INS
+    n = 10 if T['new'] <= t0 < T['new']+INS else 36 if T['boom']-.02 <= q < T['boom']+.2 else 12 if any(a <= q < b for a, b in HOT) else 3
     acc = np.zeros((H, W, 4), np.float32); sf = skia.Surface(W, H)
     for k in range(n):
         with sf as c: c.clear(WALL); paint(c, t0+k/n*.92/FPS)
@@ -507,7 +561,7 @@ if __name__ == '__main__':
     if a[0] == '--still': Image.fromarray(frame(round(float(a[1])*FPS))[:, :, :3]).save(a[2]); sys.exit()
     if a[0] == '--sheet':
         ts = [float(x) for x in a[2:]] or [i*.5 for i in range(46)]
-        with Pool(4) as p: ims = p.map(frame, [min(round(x*FPS), int(DUR*FPS)-1) for x in ts])
+        with Pool(4) as p: ims = p.map(frame, [min(round(x*FPS), int(TOTAL*FPS)-1) for x in ts])
         cols = 8; sh = Image.new('RGB', (cols*270, -(-len(ts)//cols)*480))
         for n, im in enumerate(ims): sh.paste(Image.fromarray(im[:, :, :3]).resize((264, 470)), (n % cols*270, n//cols*480))
         sh.save(a[1]); sys.exit()
@@ -515,5 +569,5 @@ if __name__ == '__main__':
         '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', a[0]], stdin=subprocess.PIPE)
     with Pool(4) as p:
-        for b in p.imap(fb, range(round(DUR*FPS)), chunksize=4): ff.stdin.write(b)
+        for b in p.imap(fb, range(round(TOTAL*FPS)), chunksize=4): ff.stdin.write(b)
     ff.stdin.close(); sys.exit(ff.wait())
