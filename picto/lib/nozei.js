@@ -2,7 +2,7 @@
 import { board, letters, toward, ik, EASE, mix, prog, clamp, rad, sin, cos, PI, min, max, hypot } from './kit.js';
 import { capsule, chain } from './shapes.js';
 import { GLYPHS } from './glyphs.js';
-export const C = { main: '#2f8069', dark: '#1f4f45', mid: '#a3cdbf', pale: '#dfeee8', line: '#8fbfae', bg: '#f4f8f6', hill: '#e6f0eb', white: '#ffffff', gold: '#e3b451', gold2: '#99701f', glow: '#f8e7b8' };
+export const C = { main: '#2f8069', dark: '#1f4f45', mid: '#a3cdbf', pale: '#dfeee8', line: '#8fbfae', bg: '#88ce25', white: '#ffffff', gold: '#e3b451', gold2: '#99701f', glow: '#f8e7b8' };
 export const JP = { [C.main]: '緑', [C.dark]: '濃い緑', [C.mid]: '薄緑', [C.pale]: '淡い緑', [C.white]: '白', [C.gold]: '金', [C.gold2]: '濃い金', [C.line]: '線' };
 export const G = 880; // 地面
 export const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -19,7 +19,7 @@ export function stage({ name, FPS, END, T, roomCenter, behindFrame, building = '
   const LAST = END / FPS, DX = 1560, DY = 232;
   const { tracks, span, track, line, area, disc, drawing } = board(FPS, END);
   const all = (at) => span(0, LAST, { at });
-  const ripple = (name, t0, x, y, r0, r1, dx, dur = 0.9, w = 7) => track(name, span(t0, t0 + dur, disc(C.gold, (t) => { const k = prog(t, t0, t0 + dur); return { x: x + dx(t), y, d: 2 * mix(r0, r1, EASE.out3(k)), o: 90 * (1 - EASE.io(k)) }; }, { stroke: w })));
+  const ripple = (name, t0, x, y, r0, r1, dx, dur = 0.9, w = 7, color = C.main) => track(name, span(t0, t0 + dur, disc(color, (t) => { const k = prog(t, t0, t0 + dur); return { x: x + dx(t), y, d: 2 * mix(r0, r1, EASE.out3(k)), o: 90 * (1 - EASE.io(k)) }; }, { stroke: w })));
 
   // ---------- 全体のスライド (YMM4 ではグループ制御) ----------
   const camera = (t) => ({ z: 1, y: 0, x: 1960 * (1 - EASE.out3(prog(t, 0, 0.8))) - 2000 * EASE.in(prog(t, T.out, LAST - 0.02)) });
@@ -31,14 +31,13 @@ export function stage({ name, FPS, END, T, roomCenter, behindFrame, building = '
 
   const under = [{ name: '背景', items: [span(0, LAST, { kind: 'rect', color: C.bg, at: () => ({ x: 960, y: 540, w: 1930, h: 1090 }) })] }];
 
-  // ---------- 遠景 ----------
-  drawing('丘', [960, 780], (c) => { c.fillStyle = C.hill; c.beginPath(); c.moveTo(40, G); c.bezierCurveTo(200, 600, 520, 560, 760, 760); c.bezierCurveTo(980, 560, 1280, 540, 1480, 740); c.bezierCurveTo(1640, 640, 1800, 700, 1890, G); c.closePath(); c.fill(); }, all((t) => ({ dx: lag(t, 60) })));
+  // ---------- 地面 ----------
   drawing('地面', [960, G + 8], (c) => { c.fillStyle = C.dark; rr(c, 40, G, 1850, 16, 8); c.fill(); }, all());
 
   // ---------- 建物 (家 / 会社) ----------
   const home = {
     inside() {
-      drawing('家の中', [490, 540], (c) => { c.fillStyle = C.white; c.beginPath(); for (const p of [[140, G], [140, 430], [490, 180], [840, 430], [840, G]]) c.lineTo(...p); c.closePath(); c.fill(); c.fillStyle = C.pale; c.beginPath(); for (const p of [[140, 440], [490, 180], [840, 440]]) c.lineTo(...p); c.closePath(); c.fill(); }, all(), JP);
+      drawing('家の中', [490, 540], (c) => { c.fillStyle = C.white; c.beginPath(); for (const p of [[140, G], [140, 402], [490, 154], [840, 402], [840, G]]) c.lineTo(...p); c.closePath(); c.fill(); c.fillStyle = C.pale; c.beginPath(); for (const p of [[140, 446], [140, 402], [490, 154], [840, 402], [840, 446]]) c.lineTo(...p); c.closePath(); c.fill(); }, all(), JP);
     },
     frame() {
       drawing('家の屋根と壁', [490, 520], (c) => {
@@ -123,6 +122,7 @@ export function stage({ name, FPS, END, T, roomCenter, behindFrame, building = '
     // ---------- 書類 (税) ----------
     const BX = DX, HIT = T.coin + T.fly, bump = (t) => (t > HIT ? Math.exp(-(t - HIT) * 9) * sin((t - HIT) * 17) : 0);
     const doc = () => all((t) => ({ dx: far(t), dy: -6 * bump(t) }));
+    ripple('完了の波紋1', T.check, DX + 98, DY - 122, 40, 150, () => 0, 0.7, 10, C.white); ripple('完了の波紋2', T.check + 0.12, DX + 98, DY - 122, 40, 200, () => 0, 0.8, 7, C.white); // 書類の後ろで広がる
     drawing('納付書', [DX, DY], (c) => { c.beginPath(); c.roundRect(DX - 104, DY - 132, 208, 252, 14); c.fillStyle = C.white; c.fill(); c.strokeStyle = C.main; c.lineWidth = 8; c.stroke(); }, doc(), JP);
     const taxText = letters(GLYPHS, '税', 150);
     track('納付書の文字', span(0, LAST, area(C.main, (t) => { const v = doc().at(t); return { x: DX + v.dx, y: DY - 14 + v.dy, pts: taxText }; })));
@@ -135,11 +135,12 @@ export function stage({ name, FPS, END, T, roomCenter, behindFrame, building = '
   function finish() {
     // ---------- 納税完了 ----------
     const OX = DX + 98, OY = DY - 122;
-    ripple('完了の波紋1', T.check, OX, OY, 40, 150, () => 0, 0.7, 9); ripple('完了の波紋2', T.check + 0.12, OX, OY, 40, 200, () => 0, 0.8, 6);
+    track('完了の丸のふち', span(T.check - 0.1, LAST, disc(C.white, (t) => ({ x: OX, y: OY, d: 122 * EASE.back(prog(t, T.check - 0.1, T.check + 0.18)) }))));
     track('完了の丸', span(T.check - 0.1, LAST, disc(C.main, (t) => ({ x: OX, y: OY, d: 104 * EASE.back(prog(t, T.check - 0.1, T.check + 0.18)) }))));
     const tick = (t, t0, s) => { const k = EASE.io(prog(t, t0, t0 + 0.24)) * 1.0, A = [-23 * s, 1 * s], B = [-6 * s, 18 * s], D = [25 * s, -17 * s], l1 = hypot(B[0] - A[0], B[1] - A[1]), l2 = hypot(D[0] - B[0], D[1] - B[1]), d = k * (l1 + l2), u = min(1, d / l1), v = max(0, (d - l1) / l2), M = [mix(A[0], B[0], u), mix(A[1], B[1], u)]; return [A, M, [mix(M[0], D[0], v), mix(M[1], D[1], v)]]; };
     track('完了のチェック', span(T.check + 0.06, LAST, line(C.white, (t) => ({ x: OX, y: OY, pts: tick(t, T.check + 0.06, 1), w: 13 }))));
     const PY = DY + 114, pillIn = (t) => EASE.io(prog(t, T.check + 0.12, T.check + 0.42));
+    track('「納税完了」の帯のふち', span(T.check + 0.12, LAST, line(C.white, (t) => { const k = pillIn(t); return { x: DX, y: PY, pts: [[-112 * k, 0], [112 * k, 0]], w: 78 * EASE.out(prog(k, 0, 0.35)) }; })));
     track('「納税完了」の帯', span(T.check + 0.12, LAST, line(C.gold, (t) => { const k = pillIn(t); return { x: DX, y: PY, pts: [[-112 * k, 0], [112 * k, 0]], w: 62 * EASE.out(prog(k, 0, 0.35)) }; })));
     const doneText = letters(GLYPHS, '納税完了', 50, 6);
     track('「納税完了」の文字', span(T.check + 0.26, LAST, area(C.dark, (t) => ({ x: DX, y: PY, pts: doneText, o: 100 * EASE.io(prog(t, T.check + 0.26, T.check + 0.46)) }))));

@@ -8,7 +8,7 @@ const ROOM = 359;
 const { def, LAST, span, track, line, area, disc, drawing, all, lag, ripple, inRoom, furniture, person, bank, papers, finish } = stage({
   name: 'direct', FPS, END, T, roomCenter: ROOM, building: 'office',
   // パソコンの画面が大きく映し出されている様子
-  behindFrame: ({ track, span, area, LAST, lag }) => track('画面の光', span(0, LAST, area('#cfe5dc', (t) => { const x = 956 + lag(t, 90); return { pts: [[713, 716], [741, 648], [x, 368], [x, 584]], o: 60 }; }))),
+  behindFrame: ({ track, span, area, LAST, lag }) => track('画面の光', span(0, LAST, area(C.white, (t) => { const x = 956 + lag(t, 90); return { pts: [[713, 716], [741, 648], [x, 368], [x, 584]], o: 45 }; }))),
 });
 export { def };
 
@@ -75,6 +75,6 @@ track('カーソル', span(0.55, LAST, line(C.dark, (t) => {
 
 // ---------- 画面から銀行への合図 ----------
 const A = [PX + 134, BY], B = [1560, 700], way = (k) => { const m = [1330, 560], u = 1 - k; return [u * u * A[0] + 2 * u * k * m[0] + k * k * B[0], u * u * A[1] + 2 * u * k * m[1] + k * k * B[1]]; };
-for (let i = 3; i >= 0; i--) track('合図' + (i + 1), span(T.click + 0.06, T.bank + 0.16, disc(C.gold, (t) => { const k = EASE.io(prog(t - 0.035 * i, T.click + 0.06, T.bank + 0.04)), p = way(k); return { x: p[0], y: p[1], d: 30 - 5 * i, o: 100 * min(1, k * 9) * (1 - EASE.in(prog(k, 0.85, 1))) }; })));
+for (let i = 3; i >= 0; i--) track('合図' + (i + 1), span(T.click + 0.06, T.bank + 0.16, disc(C.white, (t) => { const k = EASE.io(prog(t - 0.035 * i, T.click + 0.06, T.bank + 0.04)), p = way(k); return { x: p[0], y: p[1], d: 30 - 5 * i, o: 100 * min(1, k * 9) * (1 - EASE.in(prog(k, 0.85, 1))) }; })));
 
 finish();
