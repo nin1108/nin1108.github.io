@@ -19,11 +19,17 @@ ffmpeg -y -hide_banner -loglevel error -i "$B/audio/mix.wav" \
   -c:a pcm_s24le "$B/audio/mix_norm.wav"
 # 3) 全体版
 OUT="$O/${THEME}_${W}x${H}_${FPS}fps.mp4"
-X264="-c:v libx264 -preset slow -profile:v high -level 4.2 -tune film -b:v 12M -maxrate 16M -bufsize 32M -g $((FPS*4)) -bf 3 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709"
 cd "$B"
+if [ -n "${CRF:-}" ]; then   # 画質固定 (平らな絵が多いピクトグラム版など): CRF=17 bash scripts/encode_long.sh <theme>
+  ffmpeg -y -hide_banner -loglevel error -i video_concat.mp4 -i audio/mix_norm.wav -c:v libx264 -preset medium -profile:v high -level 4.2 -tune animation \
+    -crf "$CRF" -maxrate 16M -bufsize 32M -g $((FPS*4)) -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+    -map 0:v -map 1:a -c:a aac -b:a 320k -ar 48000 -ac 2 -shortest -movflags +faststart -metadata title="$TITLE" "$OUT"
+else
+X264="-c:v libx264 -preset slow -profile:v high -level 4.2 -tune film -b:v 12M -maxrate 16M -bufsize 32M -g $((FPS*4)) -bf 3 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709"
 ffmpeg -y -hide_banner -loglevel error -i video_concat.mp4 $X264 -pass 1 -passlogfile "$B/x264" -an -f mp4 /dev/null
 ffmpeg -y -hide_banner -loglevel error -i video_concat.mp4 -i audio/mix_norm.wav $X264 -pass 2 -passlogfile "$B/x264" \
   -map 0:v -map 1:a -c:a aac -b:a 320k -ar 48000 -ac 2 -shortest -movflags +faststart -metadata title="$TITLE" "$OUT"
+fi
 rm -f "$B"/x264*.log*
 echo "$OUT"
 # 4) 章ごとの分割版 (区切りで正確に切るため再エンコード)

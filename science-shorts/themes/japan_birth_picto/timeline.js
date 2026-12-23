@@ -16,7 +16,7 @@ export function buildTimeline(narr) {
   T.mapFilter = t => (t > at('c5b') && t < at('c5e') + 3 ? 'brightness(1.12)' : t > at('c1e') - 1 && t < at('c1f') ? 'brightness(1.28) saturate(1.05)' : 'brightness(1.5) saturate(1.12)');
   { // 東北の山々 → 日本アルプス: 言葉に合わせてカメラを一拍待たせる
     const c = narr.lines.find(l => l.id === 'c4d').start, i = T.camera.keys.findIndex(k => k.t > c); T.camera.keys.splice(i, 0, { ...T.camera.keys[i - 1], t: c + 1.25, ease: 'inOutSine' }); }
-  const drop = new Set(['大陸の縁', '東日本', '本州・四国・九州はひとつの島', '伊豆半島', '丹沢']), move = { '瀬戸内海が陸地に': [132.4, 35.75], '宗谷海峡が陸続きに': [139.6, 45.2] };
+  const drop = new Set(['大陸の縁', '東日本', '本州・四国・九州はひとつの島', '伊豆半島', '丹沢']), move = { '瀬戸内海が陸地に': [131.0, 36.6], '奥羽山脈': [143.4, 39.6], '日本アルプス': [138.2, 36.95], '宗谷海峡が陸続きに': [139.6, 45.2] };
   T.labels = T.labels.filter(l => seen(l.t0 + .3, l.t1 - .3) && !drop.has(l.text)).map(l => move[l.text] ? { ...l, lon: move[l.text][0], lat: move[l.text][1] } : l);
   // 効果音: 元の音は地図の場面の分だけ残す
   const keep = new Set(['blip', 'water', 'creak', 'line_draw', 'zap', 'tick_bed']);
