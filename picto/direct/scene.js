@@ -1,14 +1,14 @@
-// 「ダイレクト納付」 家のパソコンで「今すぐ納付」を押すと、届け出た口座からすぐに納税が完了する。1920x1080
+// 「ダイレクト納付」 会社のパソコンで「今すぐ納付」を押すと、届け出た口座からすぐに納税が完了する。1920x1080
 import { keyed, letters, EASE, mix, prog, sin, PI, min, max } from '../lib/kit.js';
 import { stage, C, JP, GLYPHS, rr, seg, hands, cheer } from '../lib/nozei.js';
 export const FPS = 60, END = 300; // 5 秒
 // 出来事の時刻 (秒)。sound.py と共通
 export const T = { click: 1.15, bank: 1.38, coin: 1.55, fly: 0.6, check: 2.15, up: 2.45, cheer: 3.2, out: 4.3 };
-const ROOM = 455;
+const ROOM = 359;
 const { def, LAST, span, track, line, area, disc, drawing, all, lag, ripple, inRoom, furniture, person, bank, papers, finish } = stage({
-  name: 'direct', FPS, END, T, roomCenter: ROOM,
+  name: 'direct', FPS, END, T, roomCenter: ROOM, building: 'office',
   // パソコンの画面が大きく映し出されている様子
-  behindFrame: ({ track, span, area, LAST, lag }) => track('画面の光', span(0, LAST, area('#cfe5dc', (t) => { const x = 956 + lag(t, 90); return { pts: [[600, 716], [628, 648], [x, 368], [x, 584]], o: 60 }; }))),
+  behindFrame: ({ track, span, area, LAST, lag }) => track('画面の光', span(0, LAST, area('#cfe5dc', (t) => { const x = 956 + lag(t, 90); return { pts: [[713, 716], [741, 648], [x, 368], [x, 584]], o: 60 }; }))),
 });
 export { def };
 
@@ -29,16 +29,28 @@ const pose = keyed([
   [T.up, { h: 2, t: 4, ...hands('L', 84, 38, -1), ...hands('R', 80, 40, -1), x: 364, y: 784, lx: 424, rx: 440 }],
   [2.78, { x: 372, y: 764, t: 26, b: 6, h: 24, ...hands('L', 44, 70, -1), ...hands('R', 56, 60, -1), lx: 372, ly: 865, rx: 412, ry: 865, sw: 18, hw: 11 }],
   // ガッツポーズ
-  [T.cheer - 0.18, { x: 374, y: 751, t: 8, b: 7, h: 13, Lu: -34, Lf: 8, Ru: 34, Rf: -8, sw: 25, hw: 15, lx: 352, rx: 398 }],
-  [T.cheer + 0.08, { x: 376, y: 730, t: -4, b: -3, h: -7, ...cheer, sw: 27, lx: 350, rx: 402 }, 'back'],
+  [T.cheer - 0.18, { x: 384, y: 751, t: 8, b: 7, h: 13, Lu: -34, Lf: 8, Ru: 34, Rf: -8, sw: 25, hw: 15, lx: 362, rx: 408 }],
+  [T.cheer + 0.08, { x: 392, y: 730, t: -4, b: -3, h: -7, ...cheer, sw: 27, lx: 366, rx: 418 }, 'back'],
   [T.cheer + 0.36, { y: 731, t: -2, h: -4, b: -2 }], [T.cheer + 0.52, { y: 740, t: 2, h: 5, b: 2, Lu: -40, Lf: -166, Ru: 40, Rf: 166 }], [T.cheer + 0.68, { y: 730, t: -4, h: -7, b: -3, ...cheer }, 'back'],
   [LAST, { y: 731, t: -3, h: -5, b: -2 }],
 ]);
 const UP = T.up - 0.1, tap = (t, a) => (t > a - 0.14 && t < a + 0.12 ? sin(prog(t, a - 0.14, a + 0.12) * PI) : 0);
 person({
-  pose, cuts: [['パソコンを操作', 0, UP], ['立ち上がる', UP, T.cheer - 0.2], ['ガッツポーズ', T.cheer - 0.2, LAST]],
+  who: '担当者', suit: true, rays: [34, 48, 62], pose, cuts: [['パソコンを操作', 0, UP], ['立ち上がる', UP, T.cheer - 0.2], ['ガッツポーズ', T.cheer - 0.2, LAST]],
   // キーを打つ手。クリックの瞬間だけ右手を大きく上げて下ろす
   wiggle: (t, k) => (t > T.click + 0.2 ? 0 : (t < T.click - 0.25 ? 1 : 0) * sin(t * 2 * PI * 3.2 + (k === 'L' ? PI : 0)) * 5 + (k === 'R' ? 30 * tap(t, T.click - 0.11) : 0)),
+});
+
+// 後ろで見守る同僚
+const stand = { x: 177, y: 731, t: 5, h: 12, b: 3, sw: 19, hw: 13, ...hands('L', -14, 92, -1), ...hands('R', 14, -22, -1), lx: 159, ly: 865, rx: 199, ry: 865 }, J = T.cheer + 0.07;
+person({
+  who: '同僚', suit: true, rays: [-62, -48, -34], cuts: [['見守る', 0, UP], ['気づく', UP, T.cheer - 0.2], ['ガッツポーズ', T.cheer - 0.2, LAST]],
+  pose: keyed([
+    [0, stand], [T.click, { ...stand, h: 16, t: 7 }], [T.check, { ...stand, h: 14 }], [T.up + 0.1, { ...stand, h: 4, t: 1 }],
+    [J - 0.18, { x: 177, y: 750, t: 7, b: 7, h: 13, Lu: -34, Lf: 8, Ru: 34, Rf: -8, sw: 25, hw: 15, lx: 155, rx: 201 }],
+    [J + 0.08, { y: 730, t: 3, b: 1, h: 3, ...cheer, sw: 27, lx: 153, rx: 203 }, 'back'],
+    [J + 0.36, { y: 731, t: 2, h: 1 }], [J + 0.52, { y: 740, t: 5, h: 8, Lu: -40, Lf: -166, Ru: 40, Rf: 166 }], [J + 0.68, { y: 730, t: 3, h: 3, ...cheer }, 'back'], [LAST, { y: 731, t: 2, h: 2 }],
+  ]),
 });
 
 bank();

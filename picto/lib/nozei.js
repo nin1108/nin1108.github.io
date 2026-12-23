@@ -14,8 +14,8 @@ export const TOR = 98, LEG = 69, ARM = 54, HR = 27, NK = 47;
 export const hands = (s, dx, dy, bend) => { let [u, f] = ik([0, 0], [dx, dy], ARM, ARM, bend); if (s === 'L' && u > 100) { u -= 360; f -= 360; } return { [s + 'u']: u, [s + 'f']: f }; };
 export const cheer = { Lu: -50, Lf: -174, Ru: 50, Rf: 174 };
 
-/** T = { bank, coin, fly, check, up, cheer, out } (秒)。roomCenter は部屋の中央に来る x 座標 (人物の元の寸法で) */
-export function stage({ name, FPS, END, T, roomCenter, behindFrame }) {
+/** T = { bank, coin, fly, check, up, cheer, out } (秒)。roomCenter は部屋の中央に来る x 座標 (人物の元の寸法で)、building は 'home' か 'office' */
+export function stage({ name, FPS, END, T, roomCenter, behindFrame, building = 'home' }) {
   const LAST = END / FPS, DX = 1560, DY = 232;
   const { tracks, span, track, line, area, disc, drawing } = board(FPS, END);
   const all = (at) => span(0, LAST, { at });
@@ -35,19 +35,42 @@ export function stage({ name, FPS, END, T, roomCenter, behindFrame }) {
   drawing('丘', [960, 780], (c) => { c.fillStyle = C.hill; c.beginPath(); c.moveTo(40, G); c.bezierCurveTo(200, 600, 520, 560, 760, 760); c.bezierCurveTo(980, 560, 1280, 540, 1480, 740); c.bezierCurveTo(1640, 640, 1800, 700, 1890, G); c.closePath(); c.fill(); }, all((t) => ({ dx: lag(t, 60) })));
   drawing('地面', [960, G + 8], (c) => { c.fillStyle = C.dark; rr(c, 40, G, 1850, 16, 8); c.fill(); }, all());
 
-  // ---------- 家 ----------
-  drawing('家の中', [490, 540], (c) => { c.fillStyle = C.white; c.beginPath(); for (const p of [[140, G], [140, 430], [490, 180], [840, 430], [840, G]]) c.lineTo(...p); c.closePath(); c.fill(); c.fillStyle = C.pale; c.beginPath(); for (const p of [[140, 440], [490, 180], [840, 440]]) c.lineTo(...p); c.closePath(); c.fill(); }, all(), JP);
-  if (behindFrame) behindFrame({ track, span, area, line, LAST, lag });
-  drawing('家の屋根と壁', [490, 520], (c) => {
-    seg(c, 34, C.dark, [66, 452], [490, 150], [914, 452]); seg(c, 20, C.dark, [140, 430], [140, G - 4]); seg(c, 20, C.dark, [840, 430], [840, G - 4]); seg(c, 12, C.dark, [140, 446], [840, 446]);
-  }, all());
+  // ---------- 建物 (家 / 会社) ----------
+  const home = {
+    inside() {
+      drawing('家の中', [490, 540], (c) => { c.fillStyle = C.white; c.beginPath(); for (const p of [[140, G], [140, 430], [490, 180], [840, 430], [840, G]]) c.lineTo(...p); c.closePath(); c.fill(); c.fillStyle = C.pale; c.beginPath(); for (const p of [[140, 440], [490, 180], [840, 440]]) c.lineTo(...p); c.closePath(); c.fill(); }, all(), JP);
+    },
+    frame() {
+      drawing('家の屋根と壁', [490, 520], (c) => {
+        seg(c, 34, C.dark, [66, 452], [490, 150], [914, 452]); seg(c, 20, C.dark, [140, 430], [140, G - 4]); seg(c, 20, C.dark, [840, 430], [840, G - 4]); seg(c, 12, C.dark, [140, 446], [840, 446]);
+      }, all());
 
+    },
+  };
+  const office = {
+    inside() {
+      drawing('会社の中', [490, 510], (c) => { c.fillStyle = C.white; c.fillRect(140, 440, 700, G - 440); c.fillStyle = C.pale; c.fillRect(140, 140, 700, 306); }, all(), JP);
+    },
+    frame() {
+      drawing('会社の壁と窓', [490, 500], (c) => {
+        c.fillStyle = C.mid; for (let i = 0; i < 6; i++) { rr(c, 184 + i * 106, 186, 82, 84, 5); c.fill(); if (i < 1 || i > 4) { rr(c, 184 + i * 106, 316, 82, 84, 5); c.fill(); } }
+        seg(c, 20, C.dark, [140, 140], [140, G - 4]); seg(c, 20, C.dark, [840, 140], [840, G - 4]); seg(c, 12, C.dark, [140, 446], [840, 446]);
+        c.fillStyle = C.dark; rr(c, 108, 116, 764, 30, 6); c.fill(); rr(c, 290, 316, 400, 84, 10); c.fill();
+      }, all(), JP);
+      const sign = letters(GLYPHS, '株式会社', 66, 16); track('会社の看板', span(0, LAST, area(C.white, () => ({ x: 490, y: 358, pts: sign }))));
+    },
+  };
+  const place = building === 'office' ? office : home;
+  place.inside();
+  if (behindFrame) behindFrame({ track, span, area, line, LAST, lag });
+  place.frame();
   // 人物と家具は元の寸法で描き、家の中に大きく置く
   const K = 1.18, inRoom = ([x, y]) => [500 + (x - roomCenter) * K, G + (y - G) * K];
   const furniture = (name, center, draw, move = () => 0) => drawing(name, center, draw, all((t) => { const [x, y] = inRoom([center[0] + move(t), center[1]]); return { dx: x - center[0], dy: y - center[1], z: 100 * K }; }), JP);
 
-  /** pose: keyed() のポーズ、cuts: 場面の区切り、bob: 右足の上下、wiggle: 前腕の細かい動き (度)、headGap: 頭の後ろのすき間を出す場面 */
-  function person({ pose, cuts, bob = () => 0, wiggle = () => 0, headGap }) {
+  /** pose: keyed() のポーズ、cuts: 場面の区切り、bob: 右足の上下、wiggle: 前腕の細かい動き (度)、headGap: 頭の後ろのすき間を出す場面、
+      who: 備考に出す名前、suit: スーツとネクタイ、rays: 喜びの線の角度 */
+  function person({ pose, cuts, bob = () => 0, wiggle = () => 0, headGap, who = '人物', suit = false, rays = [-80, -60, -40, 40, 60, 80] }) {
     function man(t) {
       const g = (k, l = 0) => pose(k, t - l), rest = 1 - prog(t, T.up - 0.12, T.up), br = sin(t * 2 * PI / 2.6);
       const p = [g('x'), g('y')], a = rad(g('t')), b = rad(g('t') + g('b')), up = (q, r, l) => [q[0] + sin(r) * l, q[1] - cos(r) * l];
@@ -59,15 +82,24 @@ export function stage({ name, FPS, END, T, roomCenter, behindFrame }) {
     }
     const scenes = (f, list = cuts) => list.map(([label, a, b]) => span(a, b, { label, ...f(label) }));
     const drawArm = (k) => scenes(() => line(C.main, (t) => ({ pts: man(t)[k], w: 25 * K })));
-    track('人物 左脚', scenes(() => line(C.main, (t) => ({ pts: man(t).lL, w: 29 * K }))));
-    track('人物 右脚', scenes(() => line(C.main, (t) => ({ pts: man(t).lR, w: 29 * K }))));
-    track('人物 左腕', drawArm('aL'));
-    track('人物 胴', scenes(() => line(C.main, (t) => ({ pts: man(t).torso, w: 27 * K }), { fill: true })));
+    track(who + ' 左脚', scenes(() => line(C.main, (t) => ({ pts: man(t).lL, w: 29 * K }))));
+    track(who + ' 右脚', scenes(() => line(C.main, (t) => ({ pts: man(t).lR, w: 29 * K }))));
+    track(who + ' 左腕', drawArm('aL'));
+    track(who + ' 胴', scenes(() => line(C.main, (t) => ({ pts: man(t).torso, w: 27 * K }), { fill: true })));
+    if (suit) { // 襟もと (白いシャツ) とネクタイ。横を向いているときは前側に寄せる
+      const chest = (t) => {
+        const [, mL, sL, sR, mR] = man(t).torso, c = [(sL[0] + sR[0]) / 2, (sL[1] + sR[1]) / 2], m = [(mL[0] + mR[0]) / 2, (mL[1] + mR[1]) / 2], w = hypot(sR[0] - sL[0], sR[1] - sL[1]), l = hypot(m[0] - c[0], m[1] - c[1]);
+        const n = [(sR[0] - sL[0]) / w, (sR[1] - sL[1]) / w], d = [(m[0] - c[0]) / l, (m[1] - c[1]) / l], turn = 1 - prog(w, 34, 56), f = -2 * turn;
+        return { at: (x, y) => [c[0] + n[0] * (x + f) + d[0] * y, c[1] + n[1] * (x + f) + d[1] * y], h: mix(17, 9, turn) };
+      };
+      track(who + ' シャツ', scenes(() => area(C.white, (t) => { const { at, h } = chest(t); return { pts: [at(-h, -17), at(h, -17), at(0, 40)] }; })));
+      track(who + ' ネクタイ', scenes(() => area(C.dark, (t) => { const { at } = chest(t); return { pts: [at(-5, -17), at(5, -17), at(3, -8), at(7, 30), at(0, 40), at(-7, 30), at(-3, -8)] }; })));
+    }
     if (headGap) track('頭のすき間', scenes(() => disc(C.white, (t) => { const h = man(t).head; return { x: h[0], y: h[1], d: (HR * 2 + 11) * K }; }), headGap));
-    track('人物 頭', scenes(() => disc(C.main, (t) => { const h = man(t).head; return { x: h[0], y: h[1], d: HR * 2 * K }; })));
-    track('人物 右腕', drawArm('aR'));
-    const fists = span(T.cheer - 0.1, LAST, {}); for (const k of ['aL', 'aR']) track(k === 'aL' ? '人物 左こぶし' : '人物 右こぶし', { ...fists, ...disc(C.main, (t) => { const h = man(t)[k][2]; return { x: h[0], y: h[1], d: K * mix(25, 35, EASE.out(prog(t, T.cheer - 0.1, T.cheer + 0.15))) }; }) });
-    track('喜びの線', span(T.cheer + 0.05, T.cheer + 0.95, area(C.gold, (t) => { const k = EASE.out3(prog(t, T.cheer + 0.05, T.cheer + 0.7)), f = 1 - EASE.in(prog(t, T.cheer + 0.4, T.cheer + 0.95)), h = man(t).head; return { pts: chain([-80, -60, -40, 40, 60, 80].map((d) => { const a = rad(d), r = 64 + 30 * k; return capsule([h[0] + sin(a) * r * 1.35, h[1] + 14 - cos(a) * r], [h[0] + sin(a) * (r + 20 * f) * 1.35, h[1] + 14 - cos(a) * (r + 20 * f)], 7 * f + 0.2); })) }; })));
+    track(who + ' 頭', scenes(() => disc(C.main, (t) => { const h = man(t).head; return { x: h[0], y: h[1], d: HR * 2 * K }; })));
+    track(who + ' 右腕', drawArm('aR'));
+    const fists = span(T.cheer - 0.1, LAST, {}); for (const k of ['aL', 'aR']) track(k === 'aL' ? who + ' 左こぶし' : who + ' 右こぶし', { ...fists, ...disc(C.main, (t) => { const h = man(t)[k][2]; return { x: h[0], y: h[1], d: K * mix(25, 35, EASE.out(prog(t, T.cheer - 0.1, T.cheer + 0.15))) }; }) });
+    track(who === '人物' ? '喜びの線' : who + ' 喜びの線', span(T.cheer + 0.05, T.cheer + 0.95, area(C.gold, (t) => { const k = EASE.out3(prog(t, T.cheer + 0.05, T.cheer + 0.7)), f = 1 - EASE.in(prog(t, T.cheer + 0.4, T.cheer + 0.95)), h = man(t).head; return { pts: chain(rays.map((d) => { const a = rad(d), r = 64 + 30 * k; return capsule([h[0] + sin(a) * r * 1.35, h[1] + 14 - cos(a) * r], [h[0] + sin(a) * (r + 20 * f) * 1.35, h[1] + 14 - cos(a) * (r + 20 * f)], 7 * f + 0.2); })) }; })));
 
     return man;
   }
