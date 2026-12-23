@@ -13,6 +13,26 @@
 
 第 4 作（横動画）: **「日本列島の誕生」（約4分45秒, 1920×1080, 30fps）** → 全体版 `out/japan_birth_1920x1080_30fps.mp4`（リポジトリには容量の都合で章ごとの分割版 `out/japan_birth_chapters/` を収録）
 
+第 4 作・ピクトグラム版: **「日本列島の誕生」** → `out/japan_birth_picto_1920x1080_30fps.mp4`（テーマ `japan_birth_picto`。ナレーションと実測地図は元のまま、大半をピクトグラム人形のコントに置き換え、BGM・効果音も作り直した版）
+
+### ピクトグラム版のしくみ
+
+| ファイル | 役割 |
+|---|---|
+| `src/engine/picto.js` | 人型の骨格・約 50 種のポーズ・歩き/走り・「!?」や汗などの漫画記号・地層の床 |
+| `src/engine/picto_props.js` | 看板・マンモス・火山島・浮き輪などの小道具（すべて図形で描画、画像素材なし） |
+| `themes/japan_birth_picto/scenes.js` | 振り付け。`add(開始, 終了, 描画)` が全画面コント、`M(開始, 終了, 描画)` が地図の上のステッカー、`f(時刻, 効果音, dB)` が音、`q(時刻, 秒)` がブレを付ける区間 |
+| `themes/japan_birth_picto/timeline.js` | 元テーマを読み込み、上のコントを重ねる |
+| `src/picto_preview.html?t=12,13.5,…&cols=4` | 地図なしで場面だけを一覧表示する開発用ページ（ローカルサーバーで開く） |
+
+再レンダリング（ナレーションは元テーマのものを使う）:
+
+```
+mkdir -p build/japan_birth_picto && cp -r build/japan_birth/narration build/japan_birth/narration.json build/japan_birth_picto/
+node scripts/render.mjs --theme japan_birth_picto --segments 300 --workers 4 --out build/japan_birth_picto/segs
+python scripts/audio.py japan_birth_picto && bash scripts/encode_long.sh japan_birth_picto
+```
+
 ## 納品物
 
 | ファイル | 内容 |

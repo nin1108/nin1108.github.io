@@ -182,6 +182,7 @@ async function init() {
     g.position.set(lonX(C.lon), C.h, -mercY(C.lat));
     scene.add(g); clouds.push({ g, C });
   }
+  if (TL.subStyle) ui.subs.classList.add(TL.subStyle);
   streams = (TL.streams || []).map(s => FX.makeStreams(s));
   if (TL.legend?.html) ui.legend.innerHTML = TL.legend.html;
   if (TL.caption?.html) ui.caption.innerHTML = TL.caption.html;
@@ -254,6 +255,7 @@ function setUI(t) {
     }
     if (!shownC) ui.chapter.style.opacity = 0;
   }
+  if (TL.pictoChapters) ui.chapter.style.opacity = 0;   // 章題は看板 (picto) で描く
   // 黒ワイプ
   const wu = TL.wipe ? clamp((t - TL.wipe.t0) / TL.wipe.dur) : 0;
   ui.wipe.style.transform = `translateX(${lerp(115, -15, ease.inOutCubic(wu))}%) skewX(-12deg)`;
@@ -262,6 +264,15 @@ function setUI(t) {
 
 window.renderFrame = function (f, sub = 0) {
   const t = (f + sub) / TL.fps;
+  // ピクトグラムの全画面コント: 3D 地図は描かずに 2D だけで完結させる
+  if (TL.picto && TL.picto.active(t)) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'none';
+    ctx.clearRect(0, 0, W, H); TL.picto.draw(ctx, t);
+    ui.vignette.style.opacity = 0; ui.flash.style.opacity = 0; setUI(t); ui.kw.style.opacity = 0;
+    return true;
+  }
+  ui.vignette.style.opacity = 1;
+  if (TL.mapFilter) glCanvas.style.filter = TL.mapFilter(t);
   const c = camState(t);
   applyCamera(c);
   const ppu = pxPerUnit(c);
@@ -381,6 +392,7 @@ window.renderFrame = function (f, sub = 0) {
     const p = L.follow === 'fan' ? projObj(fan.frontAnchor) : L.xz ? proj(L.xz[0], L.h ?? 0.5, L.xz[1]) : proj(lonX(L.lon), L.h ?? 0.5, -mercY(L.lat));
     FX.drawLabel(ctx, p, t, L);
   }
+  if (TL.picto) TL.picto.drawMap(ctx, t, API);
   if (TL.flash) flash = Math.max(flash, env(TL.flash, t));
   ui.flash.style.opacity = flash * 0.35;
   setUI(t);
@@ -390,6 +402,7 @@ window.renderFrame = function (f, sub = 0) {
 // 動きの速い区間はサブフレームを重ねてモーションブラーを付ける (レンダラ側で平均)
 window.motionSamples = function (f) {
   const t = f / TL.fps, dt = 1 / TL.fps;
+  if (TL.picto && TL.picto.active(t)) return TL.picto.motion(t);
   const a = camState(t), b = camState(t + dt);
   const zoom = Math.abs(Math.log(b.w / a.w)) * W;      // ズーム時の画面端の移動量 (px 相当)
   const pan = Math.hypot(lonX(b.lon) - lonX(a.lon), mercY(b.lat) - mercY(a.lat)) / a.w * W;

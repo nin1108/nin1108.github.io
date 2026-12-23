@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><!-- 開発用: 地図なしでピクトグラム場面だけを一覧表示 (?t=秒,秒,... &cols=4) -->
+<style>@font-face{font-family:"Noto Sans JP";font-weight:900;src:url(../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-latin-900-normal.woff2);unicode-range:U+0-FF}
+@font-face{font-family:"Noto Sans JP";font-weight:900;src:url(../node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-900-normal.woff2)}body{margin:0}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { buildScenes } from '../themes/japan_birth_picto/scenes.js';
+const q=new URLSearchParams(location.search),ts=q.get('t').split(',').map(Number),C=+(q.get('cols')||4);
+const narr=await (await fetch('../build/japan_birth/narration.json')).json();
+await document.fonts.load('900 40px "Noto Sans JP"','日本列島の誕生');await document.fonts.load('900 40px "Noto Sans JP"','A1');
+const S=buildScenes(narr),g=document.getElementById('c').getContext('2d'),w=1920/C,k=w/1920;
+ts.forEach((t,i)=>{g.save();g.translate((i%C)*w,Math.floor(i/C)*1080*k);g.scale(k,k);g.beginPath();g.rect(0,0,1910,1070);g.clip();g.fillStyle='#467';g.fillRect(0,0,1920,1080);
+try{S.draw(g,t)}catch(e){console.log('ERR',t,e.stack)}
+let s='';for(const l of narr.lines)for(const u of l.subs)if(t>=u.start&&t<u.end)s=u.text;g.setTransform(1,0,0,1,0,0);g.translate((i%C)*w,Math.floor(i/C)*1080*k);g.scale(k,k);g.font='900 52px "Noto Sans JP"';g.textAlign='center';if(s){const m=g.measureText(s).width;g.fillStyle='rgba(18,18,18,.72)';g.fillRect(960-m/2-24,900,m+48,78);g.fillStyle='#fff';g.fillText(s,960,958)}
+g.fillStyle='#f0f';g.font='900 40px sans-serif';g.textAlign='right';g.fillText(t.toFixed(1),1890,50);g.restore()});
+if(q.get('t')==='0')console.log(JSON.stringify(S.scenes.map(a=>a.map(x=>+x.toFixed(2)))));
+window.OK=1;
+</script>

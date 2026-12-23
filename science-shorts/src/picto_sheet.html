@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><canvas id="c" width="1920" height="1080"></canvas><style>body{margin:0}</style>
+<script type="module">
+import * as P from './engine/picto.js';
+const g=document.getElementById('c').getContext('2d');g.fillStyle=P.COL.bg;g.fillRect(0,0,1920,1080);
+const ks=[...Object.keys(P.POSE).map(k=>[k,k]),...[0,.25,.5,.75,1,1.25,1.5,1.75].map(p=>['w'+p,P.walk(p)]),...[0,.25,.5,.75,1,1.5].map(p=>['r'+p,P.walk(p,1)])];
+ks.forEach(([n,p],i)=>{const x=80+(i%12)*160,y=190+Math.floor(i/12)*205;g.fillStyle='#ccc';g.fillRect(x-70,y,140,2);P.fig(g,{x,y,s:150,c:[P.COL.W,P.COL.E,P.COL.K,P.COL.Z][i%4],pose:p});g.fillStyle='#555';g.font='16px sans-serif';g.fillText(n,x-60,y+20)});
+window.OK=1;
+</script>

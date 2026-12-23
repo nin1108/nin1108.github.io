@@ -203,6 +203,7 @@ def fan_and_wind():
     t = np.arange(N) / SR
     rps = env_points(TL['fanRps'], t)
     wind = env_points(TL['wind'], t) if TL.get('wind') else np.zeros_like(t)
+    if not rps.any() and not wind.any(): return np.zeros((N, 2))   # 使わないテーマでは計算しない
     bpf = rps * 3                                   # 羽根通過周波数
     ph = 2 * np.pi * np.cumsum(bpf) / SR
     motor_ph = 2 * np.pi * np.cumsum(rps * 7.5) / SR
@@ -267,12 +268,124 @@ def sfx_water(d=3.4, seed=31):
     return reverb(stereo(x, 0, 0.9), 1.2, 0.3, 32)
 
 
+# ---------------------------------------------------------------- コメディ用の効果音
+def _tone(f, t): return np.sin(2 * np.pi * np.cumsum(np.broadcast_to(f, t.shape)) / SR)
+def _place(d, items):
+    x = np.zeros(int(d * SR))
+    for t0, y in items:
+        i = int(t0 * SR); L = min(len(y), len(x) - i)
+        if L > 0: x[i:i + L] += y[:L]
+    return x
+def _knock(f=900, d=0.09, k=60): t = t_(d); return (_tone(f, t) + 0.5 * _tone(f * 2.7, t)) * np.exp(-t * k)
+def _thud(f=70, d=0.25, k=18): t = t_(d); return _tone(f + 90 * np.exp(-t * 40), t) * np.exp(-t * k) + 0.25 * lp(noise(d, 3), 900) * np.exp(-t * 60)
+def _slide(a, b, d, vib=0.0): t = t_(d); u = t / d; f = a * (b / a) ** u * (1 + vib * np.sin(2 * np.pi * 9 * t)); return (_tone(f, t) + 0.18 * _tone(2 * f, t)) * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.35
+def _boing(f=150, d=0.7): t = t_(d); w = f * (1 + 0.55 * np.sin(2 * np.pi * (15 - 8 * t / d) * t) * np.exp(-t * 2)); return (_tone(w, t) + 0.5 * _tone(2 * w, t) + 0.3 * _tone(3 * w, t)) * np.exp(-t * 5)
+def _metal(d=1.0, f=520): t = t_(d); return sum(_tone(f * r, t) * np.exp(-t * (4 + i * 2.2)) / (1 + i * .6) for i, r in enumerate([1, 1.48, 2.09, 2.56, 3.39, 4.7])) + 0.5 * bp(noise(d, 7), 1500, 7000) * np.exp(-t * 60)
+def _brass(f, d): t = t_(d); return lp(signal.sawtooth(2 * np.pi * f * t) + signal.sawtooth(2 * np.pi * f * 1.004 * t), 2600) * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .06)
+def _poff(d=0.5): t = t_(d); return lp(noise(d, 12), 1100, 2) * 3 * np.exp(-t * 9) * np.minimum(1, t / .01)
+def _burst(d, n, lo, hi, L, seed, amp=1.0):
+    r = np.random.default_rng(seed); x = np.zeros(int(d * SR))
+    for _ in range(n):
+        k = int(r.uniform(0, d * .9) * SR); m = int(L * SR); y = r.standard_normal(m) * np.exp(-np.arange(m) / m * 5) * r.uniform(.3, 1); q = min(m, len(x) - k); x[k:k + q] += y[:q]
+    return bp(x, lo, hi) * amp
+def _mono(x, pan=0, rev=0.0): y = stereo(x, pan, 0.25); return reverb(y, 0.7, rev, 9) if rev else y
+
+COMIC = {
+    'steps': lambda: _mono(_place(0.9, [(i * .16, _knock(420 + 60 * (i % 2), .06, 90) + _thud(90, .08, 60)[:int(.06 * SR)]) for i in range(5)])),
+    'ding': lambda: _mono(_metal(1.2, 1320) * .6, 0, .2),
+    'slide_down': lambda: _mono(_slide(1500, 280, .62, .02), 0, .12), 'slide_up': lambda: _mono(_slide(320, 1700, .55, .02), 0, .12),
+    'surprise': lambda: _mono(_place(.5, [(0, _slide(880, 990, .07)), (.08, _slide(1320, 1500, .16))])),
+    'crash': lambda: _mono(_place(1.3, [(0, _thud(80, .4, 9)), (.02, _burst(.9, 90, 900, 9000, .03, 5, 2.2)), (.3, _metal(.8, 700) * .4)]), 0, .15),
+    'gan': lambda: _mono(_metal(1.4, 330) + np.pad(_thud(75, .4, 10) * 1.6, (0, int(1.4 * SR) - int(.4 * SR))), 0, .18),
+    'stomp': lambda: _mono(np.tanh(_thud(48, .7, 7) * 2.4)), 'wood': lambda: _mono(_knock(1150, .12, 45)),
+    'rip': lambda: _mono(bp(noise(.4, 14), 900, 7500) * (0.4 + 0.6 * (signal.sawtooth(2 * np.pi * 48 * t_(.4)) > 0)) * np.exp(-t_(.4) * 4)),
+    'spring': lambda: _mono(_boing(170, .8)), 'bonk': lambda: _mono(_place(.5, [(0, _knock(310, .3, 16) * 1.3), (0, _thud(110, .3, 16))]), 0, .1),
+    'tada': lambda: _mono(_place(1.1, [(0, _brass(392, .11)), (.14, _brass(523.25, .7) * .8), (.14, _brass(659.3, .7) * .7), (.14, _brass(784, .7) * .6)]), 0, .22),
+    'birds': lambda: _mono(_place(1.4, [(i * .17, _slide(2600 + 300 * (i % 3), 3300, .09) * .8) for i in range(8)]), .1, .15), 'bird': lambda: _mono(_place(1, [(0, _slide(2400, 3000, .12)), (.18, _slide(2700, 2300, .16)), (.55, _slide(2500, 3100, .12))]), -.3, .25),
+    'rewind': lambda: _mono(_place(3.2, [(0, (_tone(700 + 500 * np.sin(2 * np.pi * 11 * t_(3.1)) + 260 * t_(3.1), t_(3.1)) * .5 + .35 * bp(noise(3.1, 6), 1500, 6000)) * np.minimum(1, t_(3.1) / .1) * np.minimum(1, (3.1 - t_(3.1)) / .2))])),
+    'peta': lambda: _mono(_place(.2, [(0, lp(noise(.12, 8), 1800) * np.exp(-t_(.12) * 45) * 2), (0, _slide(420, 170, .1))])),
+    'conveyor': lambda: _mono(_place(3, [(i * .15, _knock(240 + 30 * (i % 2), .08, 50)) for i in range(18)])),
+    'splash': lambda: _mono(_place(1.3, [(0, lp(noise(1.2, 21), 2600) * 2 * np.exp(-t_(1.2) * 5)), (.05, _burst(1.1, 60, 700, 4500, .025, 22, 1.4)), (0, _slide(300, 90, .2))]), 0, .15),
+    'pull': lambda: _mono(_slide(230, 340, .3, .06) * .7 + .3 * bp(noise(.3, 4), 300, 1200)), 'stretch': lambda: _mono(_slide(180, 620, 1.2, .05) * (.6 + .4 * np.sin(2 * np.pi * 21 * t_(1.2)))),
+    'crack': lambda: _mono(_place(1.3, [(0, _thud(60, .6, 6) * 1.2), (0, _burst(1.2, 40, 400, 6000, .02, 25, 2.4))]), 0, .12),
+    'door': lambda: _mono(_place(1.8, [(0, bp(signal.sawtooth(2 * np.pi * np.cumsum(95 + 45 * np.sin(np.pi * t_(1.4) / 1.4)) / SR), 200, 1600) * np.sin(np.pi * t_(1.4) / 1.4)), (1.4, _thud(80, .35, 11) * 1.3)]), 0, .2),
+    'spin': lambda: _mono(_place(1.8, [(sum(.07 * 1.13 ** j for j in range(i)), _slide(500, 900, .06) * (1 - i / 14)) for i in range(12)])),
+    'push': lambda: _mono(_place(.45, [(0, _slide(120, 210, .3, .08)), (0, .5 * lp(noise(.3, 41), 700) * np.sin(np.pi * t_(.3) / .3))])),
+    'angry': lambda: _mono(_place(.5, [(i * .09, _brass(146, .07)) for i in range(4)])),
+    'bubbles': lambda: _mono(_place(2.2, [(.1 + i * .17 + .05 * (i % 3), _slide(280 + 60 * (i % 4), 760, .08)) for i in range(11)]), 0, .2),
+    'shiver': lambda: _mono(_place(.85, [(i * .045, _knock(1500 + 200 * (i % 2), .03, 130)) for i in range(17)])),
+    'trumpet': lambda: _mono(lp(signal.sawtooth(2 * np.pi * np.cumsum(330 + 330 * np.sin(np.pi * np.clip(t_(1.1) / 1.1, 0, 1)) ** .6 + 14 * np.sin(2 * np.pi * 24 * t_(1.1))) / SR), 3200) * np.sin(np.pi * t_(1.1) / 1.1) ** .5, -.3, .25),
+    'poff': lambda: _mono(_poff()), 'wind_ice': lambda: _mono(bp(noise(4.5, 51), 500, 1500) * np.sin(np.pi * t_(4.5) / 4.5) * (.6 + .4 * np.sin(2 * np.pi * .9 * t_(4.5)))),
+    'fire': lambda: _mono(_burst(1.8, 60, 700, 6000, .008, 52, 1.5) + .15 * lp(noise(1.8, 53), 400)),
+    'freeze': lambda: _mono(_place(2.4, [(i * .11, _metal(.5, 1700 + 170 * ((i * 5) % 9)) * .35) for i in range(18)]), 0, .3),
+    'drain': lambda: _mono(_place(2.6, [(0, _slide(520, 110, 2.0, .09) * .7), (1.9, _place(.7, [(j * .1, _slide(160, 380, .07)) for j in range(6)]))]), 0, .12),
+    'dig': lambda: _mono(bp(noise(.22, 61), 700, 5200) * np.exp(-t_(.22) * 14) * np.minimum(1, t_(.22) / .03)),
+    'pop_big': lambda: _mono(_place(.5, [(0, _slide(260, 1200, .07) * 1.2), (0, _thud(130, .25, 18))]), 0, .1),
+    'drip': lambda: _mono(_place(1.2, [(i * .28, _slide(1100, 1900, .05)) for i in range(4)]), 0, .3),
+    'snore': lambda: _mono(_place(1.0, [(0, bp(signal.sawtooth(2 * np.pi * 62 * t_(.5)), 90, 900) * np.sin(np.pi * t_(.5) / .5)), (.58, .5 * _slide(620, 420, .35))])),
+    'clap': lambda: _mono(_burst(1.6, 170, 900, 5000, .012, 71, 1.5) * np.minimum(1, (1.6 - t_(1.6)) / .6), 0, .2),
+    'flip': lambda: _mono(_place(.5, [(0, _slide(400, 1300, .22)), (.25, _knock(700, .15, 30) * 1.4)])),
+    'radar': lambda: _mono(_place(.9, [(0, _tone(1568, t_(.5)) * np.exp(-t_(.5) * 8)), (.18, .5 * _tone(1568, t_(.5)) * np.exp(-t_(.5) * 9))]), .2, .35),
+    'heart': lambda: _mono(np.tanh(_place(.7, [(0, _thud(46, .25, 13) * 2), (.19, _thud(40, .3, 12) * 1.6)]))),
+    'brake': lambda: _mono(_slide(1900, 1250, .4, .03) * .6 + .5 * bp(noise(.4, 81), 2000, 6000) * np.exp(-t_(.4) * 5)),
+    'sigh': lambda: _mono(bp(noise(.9, 82), 400, 1600) * np.sin(np.pi * t_(.9) / .9) ** 1.5),
+    'end': lambda: _mono(_place(1.6, [(0, _brass(392, .16)), (.22, _brass(369.99, .16)), (.44, _brass(349.23, .16)), (.66, _brass(329.63, .7) * (1 + .0) * (.75 + .25 * np.sin(2 * np.pi * 6 * t_(.7))))]), 0, .2),
+}
+
+
+def bgm_comic():
+    """無言コメディ風の伴奏: 弾むベースとウッドブロック + ピチカートの旋律。旋律・和音はこの動画用の自作。"""
+    M = TL['music']; bpm = M.get('bpm', 116); e8 = 30 / bpm; bar = 8 * e8
+    chs = sorted(M.get('chapters', [])); trans = [0, 0, 2, 5, -2, -4, 3]
+    N0 = None
+    mel = [[4, N0, 7, 4, N0, 0, N0, -1], [1, N0, 4, 1, N0, -3, N0, N0], [2, N0, 5, 2, N0, -3, -1, 0], [-1, N0, 2, 5, N0, N0, 7, N0], [4, N0, 7, 4, N0, 0, N0, 4], [9, N0, 7, N0, 4, N0, 1, N0], [5, 4, 2, N0, -1, N0, 2, N0], [0, N0, N0, 0, N0, N0, N0, N0],
+           [5, N0, 9, N0, 12, N0, 9, N0], [6, N0, 9, N0, 12, N0, 9, N0], [7, 4, 0, 4, 7, N0, 12, N0], [10, 9, 7, 4, 1, N0, N0, N0], [2, 4, 5, N0, 9, N0, 5, N0], [7, 5, 2, N0, -1, N0, -5, N0], [0, N0, 4, N0, 0, N0, -5, N0], [0, N0, N0, N0, 0, N0, N0, N0]]
+    ch = [(0, [0, 4, 7]), (9, [1, 4, 9]), (2, [2, 5, 9]), (7, [2, 5, 11]), (0, [0, 4, 7]), (9, [1, 4, 9]), (7, [2, 5, 11]), (0, [0, 4, 7]), (5, [0, 5, 9]), (6, [0, 6, 9]), (7, [0, 4, 7]), (9, [1, 4, 7]), (2, [2, 5, 9]), (7, [2, 5, 11]), (0, [0, 4, 7]), (0, [0, 4, 7])]
+    out = np.zeros((N + SR * 2, 2)); cache = {}
+    def pluck(f, kind):
+        k = (round(f, 2), kind)
+        if k in cache: return cache[k]
+        d = {'piz': .32, 'cel': .7, 'stab': .13, 'bass': .3}[kind]; t = t_(d)
+        if kind == 'piz': x = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (11 + 7 * h)) / h ** 1.1 for h in range(1, 7)) + .12 * bp(noise(d, 3), 800, 4000) * np.exp(-t * 130)
+        elif kind == 'cel': x = np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 6) + .35 * np.sin(2 * np.pi * f * 8 * t) * np.exp(-t * 16)
+        elif kind == 'stab': x = lp(signal.square(2 * np.pi * f * t, .35), 1800) * np.exp(-t * 16) * .5
+        else: x = lp(np.sin(2 * np.pi * f * t) + .5 * signal.sawtooth(2 * np.pi * f * t), 480) * np.exp(-t * 9) * np.minimum(1, t / .006) * 1.6
+        x = x * np.minimum(1, (d - t) / .02); cache[k] = x; return x
+    def add(t0, x, g, pan):
+        i = int(t0 * SR); L = min(len(x), len(out) - i)
+        if L > 0: out[i:i + L, 0] += x[:L] * g * np.sqrt(.5 * (1 - pan)); out[i:i + L, 1] += x[:L] * g * np.sqrt(.5 * (1 + pan))
+    wood = _knock(1250, .08, 70); wood2 = _knock(820, .08, 70); hat = hp(noise(.04, 77), 7000) * np.exp(-t_(.04) * 110)
+    # 章の頭で小節を数え直す (看板が落ちる所から曲が始まる)
+    starts = [0.0] + chs + [DUR]; C5 = 523.25
+    for s, (a, b) in enumerate(zip(starts[:-1], starts[1:])):
+        tr = 2 ** (trans[s % 7] / 12); ice = s == 5; j = 0
+        while a + j * bar < b - .05:
+            t0 = a + j * bar; root, cd = ch[j % 16]; m = mel[j % 16]
+            sw = lambda i: t0 + (i + (.18 if i % 2 else 0)) * e8
+            rootf = 65.41 * 2 ** (((root + 5) % 12 - 5) / 12) * tr
+            for i in range(8):
+                tt = sw(i)
+                if tt >= b - .03: break
+                if m[i] is not None and j >= (1 if s == 0 else 0): add(tt, pluck(C5 * 2 ** (m[i] / 12) * tr, 'cel' if ice else 'piz'), .34 if ice else .5, .15)
+                if i in (0, 4): add(tt, pluck(rootf * (1 if i == 0 else 1.4983), 'bass'), .5 if not ice else .3, -.05)
+                if i in (2, 6) and not ice:
+                    for c in cd: add(tt, pluck(261.63 * 2 ** (c / 12) * tr, 'stab'), .17, -.25)
+                if i % 2: add(tt, wood if i % 4 == 1 else wood2, .10 if ice else .16, .35)
+                elif s in (2, 3, 4, 6): add(tt, hat, .10, -.35)
+            j += 1
+    out = out[:N]; t = np.arange(N) / SR
+    g = env_points([[0, .8], [DUR - 5.2, .8], [DUR - 4.4, 0]], t)
+    for c, d in M.get('cuts', []): g = g * env_points([[0, 1], [c, 1], [c + .03, 0], [c + d, 0], [c + d + .08, 1], [DUR, 1]], t)   # 「間」で音楽を止める
+    return reverb(out * g[:, None], .9, .12, 21)
+
+
 BUILDERS = {
     'whoosh': lambda: sfx_whoosh(0.5, 400, 4200, 1), 'whoosh_big': lambda: sfx_whoosh(0.8, 250, 3200, 2, True),
     'pop': lambda: sfx_pop(False), 'pop_out': lambda: sfx_pop(True), 'blip': sfx_blip, 'sub_hit': sfx_sub_hit,
     'impact': sfx_impact, 'impact_small': sfx_impact_small, 'zap': sfx_zap, 'sparks': sfx_sparks,
     'air_rumble': sfx_air_rumble, 'riser': sfx_riser, 'scribble': sfx_scribble, 'shimmer': sfx_shimmer, 'rain': sfx_rain,
     'water': sfx_water, 'tick_bed': sfx_tick_bed, 'creak': sfx_creak, 'quake': sfx_quake, 'line_draw': sfx_line_draw,
+    **COMIC,
     'wind': None, 'motor_start': None, 'motor_stop': None,   # 連続音として fan_and_wind() で生成
 }
 
@@ -397,6 +510,7 @@ def main():
         sf.write(os.path.join(OUT, 'sfx', k + '.wav'), norm(fn(), 0.9), SR, subtype='PCM_24')
     cache = {}
     for t0, name, gain in TL['sfx']:
+        if name not in BUILDERS: print('警告: 未定義の効果音', name)
         fn = BUILDERS.get(name)
         if fn is None: continue
         if name not in cache: cache[name] = norm(fn(), 0.9)
@@ -405,7 +519,7 @@ def main():
         if L > 0: sfx[i0:i0 + L] += x[:L]
     fw = fan_and_wind()
     sfx += norm(fw, 0.9) * db(-15)
-    music = norm(bgm(), 0.9)
+    music = norm(bgm_comic() if TL.get('music', {}).get('comic') else bgm(), 0.9)
     # ナレーションに合わせた BGM のダッキング
     vo_env = np.abs(nar)
     vo_env = signal.sosfiltfilt(signal.butter(1, 6, 'lowpass', fs=SR, output='sos'), vo_env)
