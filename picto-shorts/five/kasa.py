@@ -52,7 +52,7 @@ def paint(c, t):
         cy = seg(u, (0, -400), (.35, -400), (.52, 560, back), (1.5, 560), (1.7, -400)); cloudy(c, 520, cy, 1., 'smirk', t, mixc(0xFFE9EEF3, 0xFF8D9CAA, dark))
         if u > .5: vrain(c, t, prog(u, .5, .06)*(1-prog(u, 1.5, .15)), 660)
     else: final(c, t, u)
-    for a, s in ((D1, '月'), (D2, '火'), (D3, '水'), (D4, '木')): lab(c, s+'曜日', 540, 210, t, a+.02, 1.05 if a != D3 else .8, 92)
+    for n, a in enumerate((D1, D2, D3, D4)): cal(c, n+1, 540, 260, t, a+.02, 1.05 if a != D3 else .8)
     f = max(0, 1-min(abs(t-a) for a in (D2, D3, D4))/.05); 
     if f: c.drawColor((int(200*f) << 24) | 0xFFFFFF)
 TOP = -2350                                  # 雲の上の高さ

@@ -62,7 +62,7 @@ def reunion(c, t, X):
     elif t < T['land']:                                      # しっぽがプロペラになって浮く
         u = t-T['heli']; up_ = math.sin(math.pi*clamp(u/2.4))**.7*560; sw = 60*math.sin(u*4); w = fig(c, man(acc=('tie',)), 700+sw, FL-up_, ps(-1, torso=-4+9*math.sin(u*5), head=-12, a1=(74, 118), a2=(60, 104), l1=(14+16*math.sin(u*9), -8), l2=(-10+16*math.sin(u*9+2), -26)), g=FL); x, y = 540+sw, FL-250-up_+14*math.sin(u*13); dog(c, x, y, 1, t, 'stand', wag=0, g=False, k=1.15); px, py = x-104*1.15, y-150; 
         for i in range(3): a = t*60+i*2.1; c.drawOval(skia.Rect.MakeLTRB(px-110*abs(math.cos(a))-10, py-64, px+110*abs(math.cos(a))+10, py-46), P(FUR, .75))
-        [poly(c, [(px-90+i*60, py+30), (px-96+i*60, py+150)], WHITE, a=.7, stroke=8, close=False) for i in range(4)]; mark(c, 'ブーン', 800, 250, t, T['heli']+.25, HERO, 1.4, 130)
+        [poly(c, [(px-90+i*60, py+30), (px-96+i*60, py+150)], WHITE, a=.7, stroke=8, close=False) for i in range(4)]
     else:
         k = 0; m = Play((0, ps(-1, torso=-6, a1=(74, 118), a2=(60, 104))), (T['land']+.05, ps(-1, torso=8, head=22, a1=(50, 84), a2=(40, 70), l1=(125, 47), l2=(96, 86)), .25, inout), (T['night'], lambda q: ps(-1, torso=8+1.5*math.sin(q*2.4), head=24, a1=(50+5*math.sin(q*3), 80), a2=(40, 70), l1=(96, 88), l2=(90, 92)), .3, inout)).at(t); fig(c, man(acc=('tie',)), 720, FL, m); q = prog(t, T['land'], .25)
         if t < T['night']: dog(c, 500, FL+34, 1, t, 'sit', wag=2, look=-16); 
@@ -97,6 +97,6 @@ def paint(c, t):
             c.translate(0, lerp(0, 160, k)); home_scene(c, t)
         c.restore(); rect(c, 0, cut-9, W, 18, WHITE)
     if T['dawn']-.35 < t < T['dawn']+.35: c.drawColor((int(255*(1-abs(t-T['dawn'])/.35)) << 24) | 0xFFF6E2)
-    lab(c, '次の日', 540, 330, t, T['dawn']+.15, .9, 90)
+    daybreak(c, 830, 620, t, T['dawn']+.12, .95)
 import scenes2 as s2
 if __name__ == '__main__': run(paint, DUR, sys.argv[1:])

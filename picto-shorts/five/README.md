@@ -11,6 +11,7 @@
 | `fusen.mp4` | 風船 | 20.2 秒 | お出かけ日和、ドジっ子マーチ |
 
 - 同じ名前の `.py` … 映像 / `sound.py` … 音の配置 / `common.py` … 共通部品 (`../../picto-film/issho/` の部品を使う)
+- 画面に日本語の文字は出さない。曜日や時刻などは絵と記号で伝える (`common.py` の `text` は日本語を描こうとすると止まる)
 - フォント: [Zen Maru Gothic](https://fonts.google.com/specimen/Zen+Maru+Gothic) (SIL OFL 1.1)
 
 音源は再配布が禁止されているため、このリポジトリには入れていない。入手先:

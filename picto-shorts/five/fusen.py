@@ -82,7 +82,7 @@ def paint(c, t):
             else: kidw = fig(c, child, kx_, FL, kpp)
             if T['cry'] < t < T['sh']: [tear(c, kidw['head'][0]+s*(40+60*v), kidw['head'][1]-10-70*v*(1-v)*2+50*v, 1.2, 1-v) for s, v in ((1, (t*1.8) % 1), (-1, (t*1.8+.5) % 1))]
             if t < T['go'] or loop_: h = kidw['a1h']; balloon(c, h[0]+(24 if not loop_ or t > T['end']-.8 else 20), h[1]-215, t, h)
-            mark(c, 'あっ', home_x-40, FL-520, t, T['go']+.05, INK, .6, 110)
+            mark(c, '!', home_x-20, FL-440, t, T['go']+.05, INK, .6, 130)
         # 風船ゲット → くずれる → 山
         if T['get'] <= t < T['fall'] and kidw: 
             h = kidw['a1h']; balloon(c, h[0]+16, h[1]-215, t, h); k = back(prog(t, T['get'], .14))*(1-prog(t, T['wob']-.1, .15)); lines(c, h[0], h[1]-150, 14, 170, 230, 0xFFFFD75A, k, 0, 360, 13) if k > .02 else None
@@ -94,7 +94,7 @@ def paint(c, t):
             k = prog(t, T['fall'], 1.5); kx_, ky_ = lerp(lx, 420, k)+50*math.sin(k*7), lerp(TOP+HT(child), FL-110, k**1.15); w = fig(c, child, kx_, ky_, ps(1, torso=2, head=-6, a1=(158, 172), a2=(-20, 0), l1=(20+14*math.sin(t*8), -10), l2=(-10+14*math.sin(t*8), -24)), g=False); h = w['a1h']; balloon(c, h[0]+10, h[1]-215, t, h)
         if T['land'] <= t < T['gather']:
             for w, x, y, f in ((biz, 500, FL, 1), (run_, 300, FL, -1), (gran, 560, FL-54, -1), (dad, 340, FL-58, 1)): fig(c, w, x, y, ps(f, rot=f*88, torso=0, head=4, a1=(150+10*math.sin(t*9+x), 168), a2=(-20, -10), l1=(10, 4), l2=(-12, -8)), g=FL)
-            u = t-T['land']; [circ(c, 420+s*(150+(60+i*50)*out(min(1, u/.6))), FL-20-(20+i*16)*u, (76-i*9)*max(0, 1-u/.7), WHITE) for i in range(5) for s in (-1, 1)]; mark(c, 'どさっ', 520, 1130, t, T['land'], INK, .7, 130); [star(c, 420+140*math.cos(t*5+i*2.1), FL-330+30*math.sin(t*5+i*2.1), 22, 0xFFFFD75A) for i in range(3)]
+            u = t-T['land']; [circ(c, 420+s*(150+(60+i*50)*out(min(1, u/.6))), FL-20-(20+i*16)*u, (76-i*9)*max(0, 1-u/.7), WHITE) for i in range(5) for s in (-1, 1)]; 0; [star(c, 420+140*math.cos(t*5+i*2.1), FL-330+30*math.sin(t*5+i*2.1), 22, 0xFFFFD75A) for i in range(3)]
         if T['gather'] <= t < T['walk']:
             j = lambda i: abs(math.sin((t-T['cheer'])*7.5+i*.5))*64*(T['cheer'] < t < T['bye']-.3); by_ = t > T['bye']
             for i, (w, x, f) in enumerate(((run_, 200, 1), (gran, 355, 1), (dad, 720, -1), (biz, 880, -1))):
@@ -102,9 +102,9 @@ def paint(c, t):
                 if by_ and go > 0 and w is not dad: d = -1 if w is not biz else 1; fig(c, w, sx, FL, wk(wx(sx, w)*d, d, 1, a2=(-150, -170+14*math.sin(t*11))))
                 else: fig(c, w, x, FL-j(i), ps(f, torso=-6, head=-8, a1=(150, 172), a2=(-150, -172), l1=(8, 2), l2=(-8, -4)) if not by_ else ps(f, torso=0, a1=(150, 168+16*math.sin(t*11)), a2=(-8, 0)), g=FL)
             w = fig(c, child, 540 if t < T['bye'] else lerp(540, 640, prog(t, T['bye'], .5)), FL-j(2)*.9, ps(1, torso=-6, head=-8, a1=(150, 172), a2=(-150, -172)) if not by_ else ps(-1, torso=24*math.sin(math.pi*prog(t, T['bye'], .7)), a1=(140, 164), a2=(-8, 0)), g=FL); h = w['a1h']; balloon(c, h[0]+10, h[1]-215, t, h)
-            k = back(prog(t, T['cheer'], .15))*(1-prog(t, T['bye']-.4, .2)); lines(c, 540, 1160, 18, 430, 500, 0xFFFFD75A, k, -190, 10, 15) if k > .02 else None; mark(c, 'やったー!', 540, 640, t, T['cheer'], RED, 1.5, 150)
+            k = back(prog(t, T['cheer'], .15))*(1-prog(t, T['bye']-.4, .2)); lines(c, 540, 1160, 18, 430, 500, 0xFFFFD75A, k, -190, 10, 15) if k > .02 else None; [(star(c, 540+math.cos(a)*(330+20*math.sin(t*8+a*3)), 1000+math.sin(a)*330, (34+8*math.sin(t*9+a*5))*k, (0xFFFFD75A, RED, 0xFF5FA8D3)[i % 3], t*60)) for i, a in enumerate([math.radians(-160+i*20) for i in range(8)])] if k > .02 else None
             cat(c, 880, FL+60, -1, nk.c_up, t, .85)
         if T['r'] < t < T['near']: pass
-        mark(c, '…', lx+210, FL-HT(dad)-330, t, T['sh']+.6, INK, .45, 120); mark(c, 'ぐらっ', 640, BR[1]+520, t, T['wob']+.05, INK, .6, 120)
-        if T['g']+.35 < t < T['near']-.1: mark(c, 'ぬんっ!', 610, FL-330, t, T['g']+.36, 0xFFB13D70, .9, 120)
+        mark(c, '…', lx+210, FL-HT(dad)-330, t, T['sh']+.6, INK, .45, 120); mark(c, '!?', 640, BR[1]+520, t, T['wob']+.05, INK, .6, 140)
+        if T['g']+.35 < t < T['near']-.1: mark(c, '!!', 520, FL-300, t, T['g']+.36, 0xFFB13D70, .9, 150)
 if __name__ == '__main__': run(paint, DUR, sys.argv[1:])

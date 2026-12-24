@@ -72,11 +72,11 @@ def paint(c, t):
             ks += [(T['down']+.35+o, ps(f, torso=6, head=4, a1=(30, 60), a2=(20, 50), **SITH), .2, inout), (T['laugh'], lambda q, f=f: ps(f, torso=-8+7*math.sin(q*17), head=-8, a1=(50, 120), a2=(40, 110), **SITH), .14, inout), (T['bell'], ps(f, torso=-4, head=-8, a1=(150, 172), a2=(-150, -172), l1=(20, 4), l2=(-20, -12)), .12, back), (T['box']-.1, lambda q, f=f: ps(f, **rest(q)), .16, inout), (T['eat'], lambda q, f=f: ps(f, torso=14+6*math.sin(q*13+f), head=6, a1=(58+34*max(0, math.sin(q*7.5+f*1.6)), 146-30*max(0, math.sin(q*7.5+f*1.6))), a2=(50, 140), **SITH), .1, out), (T['last'], ps(f, torso=22, head=0, a1=(70, 90), a2=(20, 70), **SITH), .1, out), (T['last']+.7, lambda q, f=f: ps(f, **rest(q-DUR+(0 if f > 0 else .7))), .35, inout)]
         w1, w2 = fig(c, A, LX, FL, Play(*keysA).at(t)), fig(c, B_, RX, FL, Play(*keysB).at(t)); table(c, n, duel)
         for ww, wh in ((w1, A), (w2, B_)): pass
-        if T['hit'] < t < T['hit']+.5: lines(c, 540, TY-80, 14, 70, 150, INK, back(prog(t, T['hit'], .1)), 0, 360, 13, 1-prog(t, T['hit']+.25, .25)); mark(c, 'ガッ', 540, TY-250, t, T['hit'], INK, .55, 140)
+        if T['hit'] < t < T['hit']+.5: lines(c, 540, TY-80, 14, 70, 150, INK, back(prog(t, T['hit'], .1)), 0, 360, 13, 1-prog(t, T['hit']+.25, .25))
         for i, (g1, g2) in enumerate((('g', 'g'), ('c', 'c'), ('p', 'g'))):
             a = T['jan']+i*.82; k = back(prog(t, a+.4, .12))*(1-prog(t, a+(.76 if i < 2 else 1.4), .06)) if t > a+.4 else 0; janken(c, 300, 700, 1.15*k, g1, HERO); janken(c, 780, 700, 1.15*k*(1 if i < 2 or t < T['win'] else .8), g2, WIFE)
-            if i < 2: mark(c, 'あいこ', 540, 720, t, a+.46, INK, .34, 84)
-        if T['win'] < t < 7.95: k = back(prog(t, T['win'], .14)); lines(c, LX+20, FL-640, 14, 210, 290, 0xFFF3B63A, k*(1-prog(t, 7.8, .15)), 0, 360, 14); mark(c, 'ずーん', 850, 860, t, T['win']+.15, 0xFF5A6A80, .9, 80)
+            if i < 2: mark(c, '=', 540, 738, t, a+.46, INK, .34, 150)
+        if T['win'] < t < 7.95: k = back(prog(t, T['win'], .14)); lines(c, LX+20, FL-640, 14, 210, 290, 0xFFF3B63A, k*(1-prog(t, 7.8, .15)), 0, 360, 14); [rect(c, 770+i*34, 800+(i*37 % 40), 9, 190*prog(t, T['win']+.12+i*.03, .2), 0xFF5A6A80, r=4, a=.7) for i in range(6)]
         mark(c, '!?', LX+90, 760, t, T['gone'], HERO, .55, 150); mark(c, '!?', RX-60, 780, t, T['gone']+.12, 0xFFB57A0A, .5, 130)
         # ネコ
         if stolen-.15 < t < T['laugh']+.7 or 0:
@@ -85,14 +85,15 @@ def paint(c, t):
                 cat(c, 880, SY, -1, dict(nk.c_paw if eat else nk.c_smug, dy=nk.c_sit['dy']+(5*math.sin(t*26) if eat else 0)), t, 1.15, g=False)
                 b_ = int(max(0, (t-T['up']-.4)/.42)); 
                 if b_ < 3: slice_(c, 762, SY-58, .85-.08*b_, 64, b_*.75)
-                if eat: [circ(c, 790-30*((t*3+i*.3) % 1)-i*14, SY-70+70*((t*3+i*.3) % 1), 7, CHEESE) for i in range(4)]; mark(c, 'もぐもぐ', 880, SY-330, t, T['up']+.35, INK, 1.3, 62)
+                if eat: [circ(c, 790-30*((t*3+i*.3) % 1)-i*14, SY-70+70*((t*3+i*.3) % 1), 7, CHEESE) for i in range(4)]
                 if t > T['down']-.35 and t < T['laugh']: heart(c, 760, SY-250-30*prog(t, T['down']-.3, .6), .9*back(prog(t, T['down']-.3, .15)))
             else: x, y = lerp(560, 880, k), lerp(TY-90, SY, k)-160*math.sin(math.pi*k); cat(c, x, y, 1, nk.c_leap, t, 1.15, g=False); slice_(c, x+130, y-140, .7, 60)
-        if T['laugh'] < t < T['bell']-.05: text(c, 'あははは', 540, 760, 96, INK, math.sin(math.pi*prog(t, T['laugh'], .7))**.4)
-        mark(c, 'ピンポーン', 540, 720, t, T['bell'], INK, .75, 100)
+        if T['laugh'] < t < T['bell']-.05: ha(c, w1['head'][0], w1['head'][1], t, T['laugh'], .68, HERO, -1); ha(c, w2['head'][0], w2['head'][1], t, T['laugh'], .68, 0xFFB57A0A, 1)
+        bell(c, 540, 660, t, T['bell'], .78, 1.15)
         if T['box']-.35 < t < T['box']: k = prog(t, T['box']-.35, .35); rect(c, 350, lerp(300, TY-46, k*k), 380, 46, 0xFFD9B27C, r=6); rect(c, 350, lerp(300, TY-46, k*k)+20, 380, 6, 0xFFB88A52)
         if T['box'] < t < T['box']+.55: lines(c, 540, TY-130, 14, 250, 330, 0xFFF3B63A, back(prog(t, T['box'], .14))*(1-prog(t, T['box']+.42, .12)), -190, 10, 13)
-        if T['eat'] < t < T['last']: [mark(c, 'ぱくっ', (300, 780)[i % 2], 730+(i*53 % 90), t, T['eat']+i*.42, (HERO, 0xFFB57A0A)[i % 2], .38, 84) for i in range(7)]
+        if T['eat'] < t < T['last']:                             # 食べるたびに立つ音の線
+            for i in range(7): v = prog(t, T['eat']+i*.42, .3); ww = (w1, w2)[i % 2]; lines(c, ww['head'][0], ww['head'][1], 5, 84+30*v, 112+44*v, (HERO, 0xFFB57A0A)[i % 2], 1, -150, -30, 10, 1-v) if 0 < v < 1 else None
         mark(c, '…', 540, 700, t, T['last']+.1, INK, .7, 150)
         if duel > .3 and (t < 1.5 or t > T['last']+.6):          # 荒野の枯れ草
             with at(c, x, y-46, 1, u*330): [c.drawArc(skia.Rect.MakeLTRB(-52+i*5, -52+i*9, 52-i*7, 52-i*4), i*70, 230, False, P(0xFF8A5A2C, stroke=7)) for i in range(6)]

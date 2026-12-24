@@ -55,7 +55,7 @@ def _paint(c, t):
         w = fig(c, man, 560 if not flip else 470, y, p, g=False); h, hd = w['a1h'], w['head']
         # スマホ
         using = (t < 7.05 and not flip) or t >= 17.35 if not end else t >= 17.35
-        if end and 15.05 < t < 17.45: phone(c, 1000, FL-262, 90, 15.6 < t, .9); mark(c, 'ブブッ', 850, FL-520, t, 15.6, INK if 0 else WHITE, .7, 60)
+        if end and 15.05 < t < 17.45: phone(c, 1000, FL-262, 90, 15.6 < t, .9); buzz(c, 1000, FL-262, t, 15.6, .7)
         if flip: 
             if t < 5.35: phone(c, h[0]-30, h[1]-36, -14)
             else: phone(c, h[0]-10, BY-40, -86, t < 5.6)
@@ -63,13 +63,13 @@ def _paint(c, t):
             if 1.32 <= t < 2.2: k = prog(t, 1.32, .1); fx = lerp(h[0], hd[0]+14, k); fy = lerp(h[1]-34, hd[1]-44, k*k); phone(c, fx, fy, lerp(80, 96, k))
             else: phone(c, h[0]-16, h[1]-30, 78)
         elif not end and t < 9.1: phone(c, 1000, FL-262, 90, 7.95 < t < 8.75, .9)
-        if 1.42 <= t < 1.9: k = prog(t, 1.42, .1); lines(c, hd[0], hd[1]-20, 9, 100, 160, 0xFFFFD75A, back(k)*(1-prog(t, 1.7, .2)), -190, 10, 13); mark(c, 'ゴッ', hd[0]+170, hd[1]-190, t, 1.42, 0xFFFFD75A, .55, 110)
+        if 1.42 <= t < 1.9: k = prog(t, 1.42, .1); lines(c, hd[0], hd[1]-20, 9, 100, 160, 0xFFFFD75A, back(k)*(1-prog(t, 1.7, .2)), -190, 10, 13); [star(c, hd[0]+90*math.cos(t*7+i*2.1), hd[1]-120+26*math.sin(t*7+i*2.1), 24, 0xFFFFD75A) for i in range(3)]
         if 5.38 <= t < 5.9 or 7.3 < t < 7.95 or 8.95 < t < 9.7 or end and 15.2 < t < 15.6: [text(c, 'z', hd[0]-20-i*46, hd[1]-90-i*66-10*math.sin(t*5), 70+i*18, WHITE if dawn < .5 else INK) for i in range(3)]
         bigbed(c, dawn, True, cover)
         cx = 800; catp = nk.c_nap(t) if not (1.42 < t < 2.2 or 7.95 < t < 8.8 or t > 9.7 and not end) else nk.c_up; cat(c, cx, BY-(70 if cover else 0)+8, -1, catp, t, 1.0, g=False)
-        if 8.62 < t < 9.1: mark(c, 'あと5分…', 520, 800, t, 8.62, INK, .5, 96)
+        if 8.62 < t < 9.1: plus5(c, 330, 800, t, 8.6, .75, 1.1)
         if t > 9.72 and not end: mark(c, '!!!', 560, 760, t, 9.72, HERO, .3, 190)
-        if t < 1.3 or end and t > 17.7: lab(c, 'あと5分だけ', 320, 650, t, 17.7 if end else 17.7-DUR, 2.1, 66, WHITE, 0xFF46548A)
+        if t < 1.3 or end and t > 17.7: plus5(c, 320, 660, t, 17.7 if end else 17.7-DUR, 2.1, .95, 0xFF46548A, WHITE)
         if 7.95 < t < 8.6: lines(c, 320, 420, 14, 300, 372, 0xFFE8493A, 1+.06*math.sin(t*60), 0, 360, 14)
     elif t < 11.5:                                          # 全力で走る
         u = t-9.9; c.drawColor(0xFFBFE3F2); sun(c, 830, 330, 90, t); [rect(c, (i*260-u*1500) % 1820-300, 1130-i*67 % 260, 210, 700, 0xFFA9CBD8) for i in range(7)]; [rect(c, (i*300-u*2300) % 2100-300, 1220, 190, 300, (0xFFF1DFC2, 0xFFE8B9A0, 0xFFC9D8B0)[i % 3]) for i in range(7)]; ground(c, 0xFFCFC7BA); [rect(c, (i*300-u*2900) % 2100-300, FL+110, 150, 22, WHITE, r=5, a=.7) for i in range(7)]
@@ -79,12 +79,12 @@ def _paint(c, t):
     elif t < 13.2:                                          # 会社で舟をこぐ
         u = t-11.5; c.drawColor(0xFFE9EEF0); [rect(c, 60+i*340, 460, 280, 330, 0xFFBFE3F2, r=8) for i in range(3)]; ground(c, 0xFFB9C3C9)
         with at(c, 190, FL, 1.5): shadow(c, -90, 60, 0); s2.chair(c, 100, 0); s2.desk(c, 330, 0)
-        nod = abs(math.sin(u*2.6))**3; b_ = prog(u, 1.15, .1); p = ps(1, torso=16+20*nod*(1-b_)+46*b_, head=12+34*nod*(1-b_)+20*b_, a1=(50, 96), a2=(46, 90), l1=(88, 2), l2=(80, -6)); w = fig(c, man(acc=('tie',), scale=1.5), 320, FL, p); hd = w['head']; [text(c, 'z', hd[0]+90+i*50, hd[1]-90-i*66, 70+i*18, INK) for i in range(3)] if u < 1.15 else None; mark(c, 'ゴン', hd[0]+150, hd[1]-130, u, 1.18, INK, .5, 120)
+        nod = abs(math.sin(u*2.6))**3; b_ = prog(u, 1.15, .1); p = ps(1, torso=16+20*nod*(1-b_)+46*b_, head=12+34*nod*(1-b_)+20*b_, a1=(50, 96), a2=(46, 90), l1=(88, 2), l2=(80, -6)); w = fig(c, man(acc=('tie',), scale=1.5), 320, FL, p); hd = w['head']; [text(c, 'z', hd[0]+90+i*50, hd[1]-90-i*66, 70+i*18, INK) for i in range(3)] if u < 1.15 else None
         if u > 1.18: lines(c, hd[0]+20, hd[1], 7, 90, 140, INK, back(prog(u, 1.18, .1)), -180, 0, 11, 1-prog(u, 1.45, .2))
         text(c, '14:00', 540, 330, 130, INK)
     else:                                                    # 夜、ふらふら帰る
         u = t-13.2; grad(c, 0, GT, 0xFF1B2450, 0xFFE58A6B); circ(c, 220, 380, 60, 0xFFFFF3C4); [rect(c, -60+i*150, 1080-i*67 % 230, 126, 500, 0xFF3A3F66) for i in range(9)]; [rect(c, -30+i*75, 1130+i*53 % 200, 22, 30, 0xFFF6D98A, a=.8) for i in range(15)]; ground(c, 0xFF4A4A63); rect(c, 300, FL-760, 18, 760, INK); glow(c, 309, FL-760, 330, 0xFFFFE9A8, .5); circ(c, 309, FL-770, 40, 0xFFFFF0BE)
-        x = 330+u*270; p = wk(wx(x, man), 1, .6, torso=30+5*math.sin(u*5), head=34, a1=(6, 4), a2=(-2, -4)); w = fig(c, man(acc=('tie',)), x, FL, p); lab(c, '今日こそ早く寝る', 540, 640, u, .12, 1.4, 76)
+        x = 330+u*270; p = wk(wx(x, man), 1, .6, torso=30+5*math.sin(u*5), head=34, a1=(6, 4), a2=(-2, -4)); w = fig(c, man(acc=('tie',)), x, FL, p); sleepy(c, w['head'][0]-150, w['head'][1]-270, u, .15, 1.35, 1.15)
     for a in (2.9, 3.75, 4.6, 5.9, 6.7, 9.9, 11.5, 13.2, 14.7):
         f = 1-prog(t, a, .09) if t >= a else 0
         if f: c.drawColor((int(170*f) << 24) | 0xFFFFFF)
