@@ -73,7 +73,7 @@ def paint(c, t):
         if on(t, T['can'], T['can']+.6): can_(c, VX-60, GT-VH+16+740, 90, .9); impact(c, VX, GT-VH+16+700, t, T['can'], 90, INK, .3, 10)
         if on(t, T['can']+.6, T['slide']): h = w['a1h']; can_(c, h[0]+10, h[1]+40, 0, .95); [spark4(c, h[0]+dx, h[1]+dy, 24*abs(math.sin(t*8+dx)), GOLD) for dx, dy in ((-60, -60), (70, -50))]
         if t > T['nice']-.1: hearts(c, 560, 1080, t, T['nice']-.1, T['walk'], .25, 90)
-    shut(c, t, DUR, .6, 640, 1300); shut(c, t, 0, .6, 540, 900)
+    shut(c, t, DUR, .6, 640, 1300)
 LIE = dict(torso=84, head=-60, l1=(-70, -86), l2=(-76, -92))
 def LR(a, b=20): return ps(1, a1=(a, a+4), a2=(b, b+66), **LIE)
 _pull = lambda a: [(a-.32, lambda q: ps(1, a1=(92+5*math.sin(q*26), 94), a2=(20, 86), **LIE), .1, inout), (a, ps(1, torso=62, head=-44, a1=(40, -20), a2=(20, 80), l1=(-60, -88), l2=(-66, -94)), .1, back), (a+.42, lambda q: ps(1, a1=(92+7*math.sin(q*12), 92), a2=(20, 86), **LIE), .16, inout)]

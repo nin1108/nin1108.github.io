@@ -67,7 +67,7 @@ def paint(c, t):
             else: k = Lk(T['sit']+.55); p = front(c, 800-40*k, Y+bob, 0xFF2F6E8E, 1.06, 'm', sit=True, lean=-14*k, head=-12*k, eye='sleep' if t > T['sit']+.4 else 'open', a1=(14, -40), a2=(14, -40)); c.drawArc(skia.Rect.MakeLTRB(p['head'][0]-56, p['head'][1]-60, p['head'][0]+56, p['head'][1]+40), 180-12*k, 180, True, P(INK)); (Z(p) if t > T['sit']+.7 else None)
         if on(t, T['wake']-.0, T['wake']+.7): bell(c, 540, 560, t, T['wake'], .65, 1.1)
         if t < T['stop']+99: dim(c, .16*nite(t))
-    shut(c, t, DUR, .7, 540, 1100); shut(c, t, 0, .7, 540, 1100)
+    shut(c, t, DUR, .7, 540, 1100)
 def sound(m):
     for a, b in ((0, T['stop']-.1), (T['shutd']+.5, T['last']-.1)): m.E(a, 'on_train1', .26, b-a, 4 if a == 0 else 12, fi=.4, fo=.5, loop=True)
     m.M('nichinichikorekoujitsu', 0, T['stop']-.1, 1, .9, .1, .2); m.M('hinatabokko', T['kid']-.2, T['wake']-.05, 0, .9, .2, .06); m.M('dozikkomarch', T['wake']+.2, T['fall'], 0, .9, .05, .1); m.M('hinatabokko', T['fall']+.4, DUR, 0, .95, .2, .5)

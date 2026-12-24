@@ -84,7 +84,7 @@ def paint(c, t):
             mark(c, '!', 800, 720, t, T['post2']+.25, INK, .5, 150)
         if t > T['zz']: [zz(c, x_, y_, t+x_*.01, INK, .8) for x_, y_ in ((300, FL-470), (720, FL-460), (985, FL-430))]
         if on(t, T['sit']+.5, T['bell2']): zz(c, 720, FL-460, t, INK, .8)
-    shut(c, t, DUR, .8, 540, 1100); shut(c, t, 0, .8, 540, 1000)
+    shut(c, t, DUR, .8, 540, 1100)
 def toy(c, x, y, k, t):
     """すずの付いたネコじゃらし"""
     with at(c, x, y, max(.01, k), 10*math.sin(t*14)): poly(c, [(0, 70), (0, -40)], WOOD2, stroke=9, close=False); circ(c, 0, -62, 30, GOLD); circ(c, 0, -62, 30, 0xFFE0A526, stroke=6); circ(c, 0, -52, 7, INK); [c.drawOval(skia.Rect.MakeLTRB(*b), P(0xFFE8493A)) for b in ((-36, -110, 0, -88), (0, -110, 36, -88))]

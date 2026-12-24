@@ -39,6 +39,7 @@ def paint(c, t):
             stool(c, 800, F2+6, 0xFFB08CC0); tbl(c, 975, F2+6, 150, 210, 0xFFB08CC0); 
             if t < T['roof']+.8: wg = fig(c, gal, gx, F2+8, A_(t, *GACT)); h_ = wg['a1h']; (cup(c, h_[0]-4, h_[1]-4, t) if t < T['tea']-.3 else None); mark(c, '!!', wg['head'][0]+50, wg['head'][1]-80, t, T['burst_']+.05, WHITE if n > .4 else INK, .7, 140)
         else: stool(c, 800, F2+6, 0xFFB08CC0); tbl(c, 975, F2+6, 150, 210, 0xFFB08CC0)
+        if reset: wg = fig(c, gal, 810, F2+8, A_(t-DUR, *GACT)); cup(c, wg['a1h'][0]-4, wg['a1h'][1]-4, t)
         for y, a in ((F2, T['burst_']), (F2-FH+20, T['roof'])):
             if t > a and not reset: brk(c, PX, y, 74, 1); puff(c, PX, y-20, t, a, 2.2, 0xFFE9DCC8); [rect(c, PX+(i-3)*60*(1+(t-a)*2), y-40-400*(t-a)+900*(t-a)**2, 26, 20, 0xFFC9B08A, r=4) for i in range(7)] if t < a+.9 else None
         pot(c, PX, F1+34); tip = stem(c, t, h)

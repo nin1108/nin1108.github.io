@@ -70,7 +70,7 @@ def paint(c, t):
             if on(t, T['eat'], T['eat']+.27*N): [circ(c, x+30*math.sin(t*22+i*2), 1000+((t*3+i*.3) % 1)*90, 7, EDGE, 1-((t*3+i*.3) % 1)) for x in (260, 820) for i in range(3)]
         if t > T['last']-.9:                                     # 天井に、もう 1 枚
             wob = 6*math.sin(t*26)*prog(t, T['last'], .8); ceil_(c, 543, 1, t, wob+10*prog(t, T['last'], 1.3)); [mark(c, '!', x, 800, t, T['last']-.2, INK, .7, 130) for x in (250, 830)]
-    shut(c, t, DUR, .6, 540, 500); shut(c, t, 0, .6, 560, 800)
+    shut(c, t, DUR, .6, 540, 500)
 def EATP(t, f):
     k = math.sin(t*13)
     if t < T['eat']: return ps(f, torso=0, head=-4, a1=(120, 160), a2=(110, 150), **SIT_)

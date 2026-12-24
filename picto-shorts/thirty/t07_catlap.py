@@ -53,7 +53,7 @@ def paint(c, t):
         mark(c, '…', w['head'][0]+60, w['head'][1]-120, t, T['nap2']+.2, INK, 1.2, 140)
         if t > T['back']+1.6: tear(c, w['head'][0]+20, w['head'][1]+30+20*((t*1.2) % 1), 1.1, 1-((t*1.2) % 1))
         dim(c, .38*n)
-    shut(c, t, DUR, .8, 560, 1150); shut(c, t, 0, .8, 560, 1000)
+    shut(c, t, DUR, .8, 560, 1150)
 def wcbub(c, w, k, t):
     if k <= .02: return
     with bub(c, 760, 560, k, w['head'][0]+40, w['head'][1]-50, 190, 150): rect(c, -70, -76, 60, 92, 0xFFDDE6EC, r=12); c.drawOval(skia.Rect.MakeLTRB(-40, -4, 84, 40), P(0xFFDDE6EC)); poly(c, [(-30, 24), (66, 24), (36, 86), (-10, 86)], 0xFFDDE6EC); c.drawOval(skia.Rect.MakeLTRB(-34, -12, 88, 16), P(0xFFB4C0CC)); circ(c, 110, -70, 26, 0xFFF4F1EA); circ(c, 110, -70, 26, 0xFFB4C0CC, stroke=6); circ(c, 110, -70, 8, 0xFFB4C0CC)

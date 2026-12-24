@@ -83,7 +83,7 @@ def paint(c, t):
         if t > T['joy']: hearts(c, 610, 640, t, T['joy']-.2, T['end']+.4, .16, 160); lines(c, 540, 800, 16, 260, 320, GOLD, pulse(t, T['joy'], T['end']+.2), 180, 360, 11)
         if on(t, T['turn'], T['turn']+.5): star(c, 660, 760, 60*pulse(t, T['turn'], T['turn']+.7), GOLD)
         dim(c, .3*(.5-.5*math.cos((t-T['lapse'])*8))*lap)
-    shut(c, t, DUR, .7, 540, 1000); shut(c, t, 0, .7, 540, 1100)
+    shut(c, t, DUR, .7, 540, 1000)
 def sound(m):
     m.M('comicalpizzicato', 0, T['sw1'], 0, .85, .1, .1); m.M('dozikkomarch', T['sw1'], T['shut_'], 3, 1., .05, .03); m.M('comicalpizzicato', T['sw3'], T['none']-.02, 20, .85, .1, .03); m.M('hidamari', T['gran']+.2, DUR, 0, 1.05, .2, .4)
     m.E(0, 'gro_store_cashier', .12, T['none'], 2, fi=.2, fo=.3, loop=True); [m.E(.1+i*.28, 'by_chance', .16, pitch=1+.1*i) for i in range(3)]; m.steps(T['pick'], T['pick']+.5, .16, .2)

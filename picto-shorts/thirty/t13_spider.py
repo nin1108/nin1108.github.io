@@ -90,7 +90,7 @@ def paint(c, t):
         elif t > T['fam']-.35:
             for i in range(11): a = T['fam']-.35+i*.06; x = 480+i*58+10*math.sin(i*2.); y = seg(t, (a, -300), (a+.4, 640+110*(i % 3)+30*math.sin(i), out)); s_ = 1.5 if i == 5 else .8+.12*(i % 3); poly(c, [(x, -500), (x, y)], 0xFF8E9AA6, stroke=3, close=False); spider(c, x, y, t+i*.3, s_, 6*math.sin(t*4+i), wave=1, bag=CONF[i % 5] if i % 2 else None)
         if again: mark(c, '!!!', 830, 1100, t, T['fam']+.1, INK, .8, 150)
-    shut(c, t, DUR, .8, 700, 800); shut(c, t, 0, .8, 640, 900)
+    shut(c, t, DUR, .8, 700, 800)
 def CLP(t, f): k = abs(math.sin(t*14)); return ps(f, torso=0, a1=(70+22*k, 112), a2=(60-20*k, 108))
 def sound(m):
     m.M('pugtoosanpo', 0, T['see'], 8, 1.05, .1, .02); m.M('chocolatedaisakusen', T['see']+.1, T['wave']-.1, 0, 1., .02, .2); m.M('hidamari', T['kid']-.2, T['clap']+.1, 0, 1., .3, .2); m.M('hoshinomatataki', T['night'], T['fam']-.1, 1, 1.05, .2, .05); m.M('chocolatedaisakusen', T['fam']+.05, DUR, 0, 1.1, .02, .4)

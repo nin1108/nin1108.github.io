@@ -39,7 +39,7 @@ def paint(c, t):
             if on(t, T['sleep'], T['see']-.3) or on(t, T['morn'], T['wake']): zz(c, w['head'][0]+40, w['head'][1]-50, t, WHITE if n > .5 else INK, .9)
             if t < T['help_']-.6: h = w['a1h']; tv_ = 0; poly(c, [(h[0]-8, h[1]-50), (h[0]+34, h[1]-56), (h[0]+40, h[1]+12), (h[0]-2, h[1]+18)], 0xFF3F6FA8)
             return w
-        near = on(t, T['help_']-.5, T['free']+.3) or on(t, T['see']-.1, T['love']+.4)
+        near = on(t, T['help_']-.5, T['free']+.3) or on(t, T['see']-.2, T['love']+.4)
         w = me() if sit or on(t, T['free']+.3, T['cat']) else None
         # ロボット
         if t < T['carry']+.0:

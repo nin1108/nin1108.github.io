@@ -87,7 +87,6 @@ def paint(c, t):
         impact(c, 625, 1060, t, T['bump'], 60, WHITE, .3, 9); mark(c, '!', 480, 700, t, T['turn']+.25, WHITE, .5, 150); mark(c, '!', 790, 700, t, T['turn']+.25, WHITE, .5, 150); mark(c, '?', BX+330, 1010, t, T['wake']+.7, WHITE, .9, 130)
         if froze: sweat(c, 470, 830, t, 2); sweat(c, 800, 830, t+.3, 2)
         impact(c, 640, 960, t, T['five']+.12, 50, GOLD, .35, 10)
-    if t < .5: dim(c, .75*(1-prog(t, 0, .45)))
     if t > DUR-.55: dim(c, .75*prog(t, DUR-.55, .5))
     flash(c, t, T['sky'], .3, 0x16204A); flash(c, t, T['back'], .3, 0x16204A)
 tipS = lambda q: wk(q*1.5, -1, .5, torso=10, head=6, a1=(66, 118), a2=(46, 104)); tipD = lambda q: wk(-q*1.5, 1, .5, torso=10, head=4, a1=(70, 100), a2=(50, 104))
