@@ -26,7 +26,7 @@ def phone(c, x, y, rot, lit=True, s=1.):
 LIE = dict(l1=(-3, -3), l2=(-6, -5))
 def lie(hx, a1=(66, 104), a2=(52, 96), head=10, **k): return ps(1, rot=88, torso=0, head=head, a1=a1, a2=a2, **dict(LIE, **k))
 def paint(c, t):
-    with cam(c, 540, 1010, 1.1): _paint(c, t)
+    with cam(c, 540, 975, 1.08): _paint(c, t)
 def _paint(c, t):
     # (始まり, 時刻, 夜明け, 月の位置)
     ck = [(0, '23:00', 0, .15), (2.9, '0:30', 0, .4), (3.75, '2:00', 0, .6), (4.6, '3:30', .0, .85), (5.9, '5:00', .3, 1.1), (6.7, '6:58', .75, 1.2)]
@@ -37,7 +37,7 @@ def _paint(c, t):
             if t > 7.35: s = '6:59'; pop = 1-prog(t, 7.35, .16)
             if t > 7.95: s = '7:00'; alarm = t < 8.75 and int(t*9) % 2 == 0; pop = abs(math.sin(t*38))*.8 if t < 8.75 else 0; dawn = .9
             if t > 9.1: k = prog(t, 9.1, .6); mm = int(lerp(420, 525, k)); s = f'{mm//60}:{mm%60:02d}'; dawn = 1
-        else: moon_[0] = .1; s = '22:50' if t < 16.6 else '22:55' if t < 17.7 else '23:00'; pop = 1-prog(t, 17.7, .16) if t >= 17.7 else 0
+        else: moon_[0] = .15; s = '22:50' if t < 16.6 else '22:55' if t < 17.7 else '23:00'; pop = 1-prog(t, 17.7, .16) if t >= 17.7 else 0
         # 画面全体をスマホの光で照らす
         bedroom(c, t, dawn, s, alarm, pop); bigbed(c, dawn); hx = 520; y = BY+8; hit = lambda a: a <= t < a+.75; ph = None; cover = 1
         if end:
@@ -55,7 +55,7 @@ def _paint(c, t):
         w = fig(c, man, 560 if not flip else 470, y, p, g=False); h, hd = w['a1h'], w['head']
         # スマホ
         using = (t < 7.05 and not flip) or t >= 17.35 if not end else t >= 17.35
-        if end and 15.05 < t < 17.45: phone(c, 1000, FL-262, 90, 15.6 < t, .9); mark(c, 'ブブッ', 960, FL-560, t, 15.6, INK if 0 else WHITE, .7, 60)
+        if end and 15.05 < t < 17.45: phone(c, 1000, FL-262, 90, 15.6 < t, .9); mark(c, 'ブブッ', 850, FL-520, t, 15.6, INK if 0 else WHITE, .7, 60)
         if flip: 
             if t < 5.35: phone(c, h[0]-30, h[1]-36, -14)
             else: phone(c, h[0]-10, BY-40, -86, t < 5.6)
@@ -69,7 +69,7 @@ def _paint(c, t):
         cx = 800; catp = nk.c_nap(t) if not (1.42 < t < 2.2 or 7.95 < t < 8.8 or t > 9.7 and not end) else nk.c_up; cat(c, cx, BY-(70 if cover else 0)+8, -1, catp, t, 1.0, g=False)
         if 8.62 < t < 9.1: mark(c, 'あと5分…', 520, 800, t, 8.62, INK, .5, 96)
         if t > 9.72 and not end: mark(c, '!!!', 560, 760, t, 9.72, HERO, .3, 190)
-        if .1 < t < 1.3 or end and t > 17.7: a = 17.7 if end else .1; lab(c, 'あと5分だけ', 540, 200, t, a-(0 if end else .8), 2.1, 74, WHITE, 0xFF46548A)
+        if t < 1.3 or end and t > 17.7: lab(c, 'あと5分だけ', 320, 650, t, 17.7 if end else 17.7-DUR, 2.1, 66, WHITE, 0xFF46548A)
         if 7.95 < t < 8.6: lines(c, 320, 420, 14, 300, 372, 0xFFE8493A, 1+.06*math.sin(t*60), 0, 360, 14)
     elif t < 11.5:                                          # 全力で走る
         u = t-9.9; c.drawColor(0xFFBFE3F2); sun(c, 830, 330, 90, t); [rect(c, (i*260-u*1500) % 1820-300, 1130-i*67 % 260, 210, 700, 0xFFA9CBD8) for i in range(7)]; [rect(c, (i*300-u*2300) % 2100-300, 1220, 190, 300, (0xFFF1DFC2, 0xFFE8B9A0, 0xFFC9D8B0)[i % 3]) for i in range(7)]; ground(c, 0xFFCFC7BA); [rect(c, (i*300-u*2900) % 2100-300, FL+110, 150, 22, WHITE, r=5, a=.7) for i in range(7)]
