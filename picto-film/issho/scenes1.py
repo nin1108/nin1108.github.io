@@ -67,7 +67,7 @@ def meet(c, t, d):
     with cam(c, lerp(960, 1110, prog(t, 0, d)), lerp(540, 640, prog(t, 0, d)), z):
         bed(c, 1390, FL, 460); m = mother; bx, by = 1350, FL-96
         W_ = fig(c, m(kind='F'), bx+40, by+46, ps(-1, torso=-6, head=16, a1=(46, 96), a2=(40, 92), l1=(90, 88), l2=(86, 92)))
-        rect(c, 1170, FL-128, 300, 66, 0xFFDCE6EF, r=22); bundle(c, W_['a1h'][0]+34, W_['a1h'][1]-30, 1.0, 0, 3*math.sin(t*2.2))
+        rect(c, 1170, FL-128, 310, 88, 0xFFDCE6EF, r=22); bundle(c, W_['a1h'][0]+34, W_['a1h'][1]-30, 1.0, 0, 3*math.sin(t*2.2))
         x = lerp(260, 1035, 1-(1-prog(t, .1, 2.6))**1.6); tip = t < 2.6
         p = Play((0, lambda q: wk(x/(130*father.s), 1, .55, torso=14, head=8, a1=(40, 110), a2=(34, 104))), (2.6, ps(1, torso=26, head=12, a1=(50, 100), a2=(30, 80), l1=(16, -4), l2=(-14, -14)), .4, inout), (3.6, lambda q: ps(1, torso=30, head=14, a1=(66+2*math.sin(q*30), 88), a2=(40, 90), l1=(16, -4), l2=(-14, -14)), .3, inout)).at(t)
         w = fig(c, father, x, FL, p); 

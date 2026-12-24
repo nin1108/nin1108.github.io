@@ -317,7 +317,9 @@ def _bench(c, t, d):
     if i == 2: petals(c, t*1.2, 60, 21, k, 0xFFE58D3C, wind=120, sp=120, size=1.3)
     if i == 2 and gone > 0: [circ(c, 1000+math.sin(j*2.4+t*2)*60, B-150-260*((gone*1.1+j*.07) % 1), 5+j % 3*2, 0xFFFFF0C0, (1-gone)*1.) for j in range(14)]
     if i == 3:
-        snow(c, t, k); umbrella(c, 1084, B-140, 0, .82, 0); rect(c, 690, B-226, 410, 10, WHITE, r=5, a=prog(u, .5, 2)); ck = prog(u, 3.6, .3)
+        snow(c, t, k)
+        with fade(c, k): umbrella(c, 1084, B-140, 0, .82, 0)
+        rect(c, 690, B-226, 410, 10, WHITE, r=5, a=prog(u, .5, 2)); ck = prog(u, 3.6, .3)
         if u > 3.3: y_ = B-118-120*math.sin(math.pi*ck)*(ck < 1); x_ = lerp(1240, 985, ck); cat(c, x_, lerp(B, B-118, ck)-(90*math.sin(math.pi*ck)), -1, nk.c_leap if ck < 1 else (nk.c_up if u < 4.6 else nk.c_nap(t)), t, .74)
 
 def lastbed(c, t, d):
@@ -326,11 +328,11 @@ def lastbed(c, t, d):
     with cam(c, lerp(960, 1080, inout(prog(t, .5, d-1))), lerp(540, 660, inout(prog(t, .5, d-1))), z):
         B = FL; fam = [(Who(KID, 'm', 24), 1640, -1), (Who(0xFF6D7FA8, 'm', 58, old=.1), 1500, -1)]; [fig(c, f, x, B-10, ps(s, torso=4, head=14, a1=(20, 60), a2=(10, 40))) for f, x, s in fam]
         bed(c, 1180, B, 600, 0xFFCBD8E4); h = hero(88, old=0); col = mixc(HERO, 0xFFCFC4B8, .32); rect(c, 900, B-150, 120, 60, WHITE, r=24); p = ps(1, rot=-80 if 0 else 80, torso=0, head=10, a1=(34 if t < 5.4 else 40, 24), a2=(-10, -6), l1=(6, 4), l2=(-2, 0)); w = fig(c, h(col=col), 1190, B-98, p); c.drawArc(skia.Rect.MakeLTRB(w['head'][0]-w['r']*.95, w['head'][1]-w['r']*.95, w['head'][0]+w['r']*.95, w['head'][1]+w['r']*.95), 90, 150, False, P(0xFFF1EEE8, stroke=11)); br = 4*math.sin(t*1.7); q = skia.Path(); q.moveTo(1040, B-84); q.lineTo(1040, B-150-br); q.quadTo(1240, B-182-br, 1480, B-120); q.lineTo(1480, B-84); q.close(); c.drawPath(q, P(0xFFF7D9C9))
-        g = Who(GIRL, 'd', 60, old=.35, scale=.95); gw = fig(c, g, 1330 if 0 else 1390, B+30, ps(-1, torso=18, head=14, a1=(50, 60), a2=(40, 50))); 
-        m = Who(0xFF8A6FB0, 'w', 25, scale=.95); mx = lin(t, (0, 1750), (2.8, 1160)); mp_ = Play((0, lambda q: wk(-mx/(250*m.s), -1, .7, a1=(48, 100), a2=(40, 96))), (2.8, ps(-1, torso=20, head=14, a1=(54, 92), a2=(46, 88)), .4, inout), (4.4, ps(-1, torso=34, head=14, a1=(60, 78), a2=(52, 76)), .6, inout)).at(t); mw = fig(c, m, mx, B+50, mp_); bundle_(c, mw['a1h'][0]-34, mw['a1h'][1]-24, .9, 3*math.sin(t*2.2)); 
-        cat(c, 760, B, 1, nk.c_up, t, .7)
+        g = Who(GIRL, 'd', 60, old=.35, scale=.95); gw = fig(c, g, 1400, B+30, ps(-1, torso=18, head=14, a1=(50, 60), a2=(40, 50))); 
+        m = Who(0xFF8A6FB0, 'w', 25, scale=.95); mx = lin(t, (0, 150), (2.8, 800)); mp_ = Play((0, lambda q: wk(mx/(250*m.s), 1, .7, a1=(48, 100), a2=(40, 96))), (2.8, ps(1, torso=14, head=14, a1=(52, 96), a2=(44, 92)), .4, inout), (4.4, ps(1, torso=26, head=18, a1=(56, 84), a2=(48, 80)), .6, inout)).at(t); mw = fig(c, m, mx, B+36, mp_); bundle_(c, mw['a1h'][0]+20, mw['a1h'][1]-26, .9, 3*math.sin(t*2.2)); 
+        cat(c, 1770, B+40, -1, nk.c_up, t, .7)
 def bundle_(c, x, y, s, rot):
-    with at(c, x, y, s, rot, -s): c.drawOval(skia.Rect.MakeLTRB(-62, -34, 46, 40), P(WHITE)); c.drawOval(skia.Rect.MakeLTRB(-62, -34, 46, 40), P(0xFFD9D2C6, stroke=5)); circ(c, 40, -14, 29, 0xFFF0B040); c.drawArc(skia.Rect.MakeLTRB(4, -52, 76, 26), 100, 190, False, P(WHITE, stroke=14))
+    with at(c, x, y, s, rot): c.drawOval(skia.Rect.MakeLTRB(-62, -34, 46, 40), P(WHITE)); c.drawOval(skia.Rect.MakeLTRB(-62, -34, 46, 40), P(0xFFD9D2C6, stroke=5)); circ(c, 40, -14, 29, 0xFFF0B040); c.drawArc(skia.Rect.MakeLTRB(4, -52, 76, 26), 100, 190, False, P(WHITE, stroke=14))
 def grip3(c, t, d):
     col = mixc(HERO, 0xFFCFC4B8, .32); grip(c, t, col, 0xFFF0B040, 0xFFFFEBCB, prog(t, .9, .45), .62, old=1); f = inout(prog(t, d-2.4, 2.4)); 
     if f > 0: c.drawColor((int(255*f) << 24) | 0xFFFFFF)

@@ -7,7 +7,7 @@ from multiprocessing import get_context
 from base import *
 import scenes1 as s1, scenes2 as s2
 S_ = [('title', s1.title, 9, None), ('corridor', s1.corridor, 11, None), ('meet', s1.meet, 5.5, (0, 0)), ('grip1', s1.grip1, 5, (0, 0)), ('sapling', s1.sapling, 7, (0, 0)), ('crawl', s1.crawl, 5, (0, 1)), ('firststep', s1.firststep, 9, (1, 1)),
-      ('pillar', s1.pillar, 5.4, (3, 5)), ('river', s1.river, 6.2, (5, 5)), ('school', s1.school, 8, (6, 6)), ('summer', s1.summer, 8, (8, 8)), ('relay', s1.relay, 8, (10, 10)), ('fireworks', s1.fireworks, 6.5, (11, 12)),
+      ('pillar', s1.pillar, 5.4, (3, 5.99)), ('river', s1.river, 6.2, (5, 5)), ('school', s1.school, 8, (6, 6)), ('summer', s1.summer, 8, (8, 8)), ('relay', s1.relay, 8, (10, 10)), ('fireworks', s1.fireworks, 6.5, (11, 12)),
       ('doorslam', s2.doorslam, 8.2, (14, 14)), ('umbrella', s2.umbrella_, 9, (15, 15)), ('grad', s2.grad_, 3.4, (18, 18)), ('station1', s2.station1, 9.8, (18, 18)), ('room1', s2.room1, 6.8, (18, 19)), ('work', s2.work, 12.6, (22, 25)),
       ('reunion', s2.reunion, 8.6, (26, 26)), ('propose', s2.propose, 7.8, (28, 28)), ('wedding', s2.wedding, 6.8, (29, 29)), ('corridor2', s2.corridor2, 8.7, (31, 31)), ('grip2', s2.grip2, 3.8, (31, 31)), ('steps2', s2.steps2, 6.2, (32, 33)),
       ('school2', s2.school2, 6.9, (37, 37)), ('door2', s2.door2, 7.2, (45, 45)), ('hospital', s2.hospital, 10.8, (48, 48)), ('funeral', s2.funeral, 9.8, (48, 48)), ('station2', s2.station2, 9.8, (55, 55)), ('retire', s2.retire, 5.4, (65, 65)),
@@ -41,7 +41,7 @@ def _frame(args):
         with sf as c: c.clear(0xFFFFFFFF); paint(c, i/FPS+k/n*.6/FPS)
         acc += sf.toarray(colorType=skia.kRGBA_8888_ColorType)
     return ((acc+n//2)//n).astype(np.uint8)[:, :, :3]
-def write(path, a, b, n=4, crf=16):
+def write(path, a, b, n=4, crf=18):
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-pix_fmt', 'yuv420p',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path], stdin=subprocess.PIPE)
     with get_context('fork').Pool(4) as p:
