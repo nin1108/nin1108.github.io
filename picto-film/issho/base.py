@@ -4,7 +4,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'picto-shorts', 'lib'))
 from picto import *
 W, H, FPS = 1920, 1080, 30
-FL = 880                                     # 地面の高さ
+FL = 880                                     # 人が立つ高さ
+GT = FL-28                                   # 床や地面の奥の端 (壁との境目)。足元はこれより手前に来る
 # 人物の色。主人公はずっと同じ色なので、何歳でも見分けられる
 HERO, DAD, MOM, WIFE, GIRL, KID = 0xFFE5583A, 0xFF2E4A78, 0xFF3A8C7C, 0xFFE3A21A, 0xFFD6588C, 0xFF5FA052
 SHADE = (0xFF8E9AA6, 0xFFA3ADB7, 0xFF7C8894, 0xFF95A1AC)
@@ -76,13 +77,17 @@ class Who:
     def __call__(s, **k): q = Who(s.col, s.kind, s.age, s.old, s.k, s.acc); q.__dict__.update({('k' if n == 'scale' else n): v for n, v in k.items()}); return q
     @property
     def s(s): return interp(AGE_S, s.age)*s.k
-def fig(c, who, x, y, p, front=None, behind=None, a=1.):
-    """人物を足元 (x, y) に描き、関節の画面座標を返す"""
+def shadow(c, x0, x1, y, k=1.): c.drawOval(skia.Rect.MakeLTRB(x0, y-9*k-2, x1, y+9*k+3), P(0xFF1A1410, .17*k))
+def fig(c, who, x, y, p, front=None, behind=None, a=1., g=None):
+    """人物を足元 (x, y) に描き、関節の画面座標を返す。g は影を落とす地面の高さ (跳んでいるとき)、False なら影なし"""
     s, hf, col, f = who.s, interp(AGE_H, who.age), who.col, p['face']
     if who.old: p = dict(p, torso=p['torso']+16*who.old, head=p['head']-10*who.old)
     if who.old > .4: col = mixc(col, 0xFFB9B4AC, .22*who.old)
     j = joints(p); sh, hip = j['sh'], j['hip']; ux, uy = (j['head'][0]-sh[0])/(1.13*S), (j['head'][1]-sh[1])/(1.13*S); hr = .5*hf*S
     hd = (sh[0]+ux*(.63*S+hr), sh[1]+uy*(.63*S+hr)); j['head'] = hd; W_ = {k: (x+v[0]*s, y+v[1]*s) for k, v in j.items()}; W_['r'] = hr*s
+    if g is not False:
+        gy = y if g is None else g; up_ = max(0, gy-y)+p.get('y', 0)*s; lows = [W_[n][0] for n in ('l1h', 'l2h', 'l1e', 'l2e', 'a1h', 'a2h', 'hip', 'sh') if W_[n][1] > y-p.get('y', 0)*s-.75*S*s] or [W_['hip'][0]]
+        m, w = (min(lows)+max(lows))/2, (max(lows)-min(lows))/2+.55*S*s; k = clamp(1-up_/320, .25, 1); shadow(c, m-w*k, m+w*k, gy, k*clamp(s/.5, .6, 1))
     c.save(); c.translate(x, y); c.scale(s, s); pt = P(col); rot = f*(p['torso']+p['head']-p['rot'])
     if behind: behind(c, W_, x, y, s)
     def limb(n):
@@ -192,6 +197,7 @@ def door(c, x, y, w, h, op=0, col=0xFFB98A5E, inside=0xFFFFF2CF):
     rect(c, x-w/2-14, y-h-14, w+28, h+14, mixc(col, INK, .25), r=6); rect(c, x-w/2, y-h, w, h, inside)
     k = 1-.78*op; rect(c, x-w/2, y-h, w*k, h, col, r=3); rect(c, x-w/2+w*k*.16, y-h*.9, w*k*.68, h*.36, mixc(col, WHITE, .16), r=5); rect(c, x-w/2+w*k*.16, y-h*.46, w*k*.68, h*.38, mixc(col, WHITE, .16), r=5); circ(c, x-w/2+w*k*.88, y-h*.47, 10, 0xFFF3D27A)
 def bed(c, x, y, w=420, col=0xFFCBD8E4):
+    shadow(c, x-w/2-20, x+w/2+20, y-2)
     rect(c, x-w/2-14, y-190, 24, 190, 0xFF9AA7B4, r=6); rect(c, x+w/2-10, y-140, 24, 140, 0xFF9AA7B4, r=6); rect(c, x-w/2, y-104, w, 44, WHITE, r=14); rect(c, x-w/2, y-70, w, 30, 0xFFB4C0CC, r=6)
 def grip(c, t, cA, cB, bg, k=1., small=1., old=0, let=0., big2=False):
     """指をにぎる手のアップ。cA: 差し出す指、cB: にぎる手。small: にぎる手の大きさ"""

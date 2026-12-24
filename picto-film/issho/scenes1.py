@@ -20,14 +20,14 @@ def title(c, t, d):
     if f > 0: circ(c, 960, 520, 1300*f**2, WHITE)
 
 def _corridor(c, t, d, second):
-    c.drawColor(0xFFE4ECEA); rect(c, 0, 560, 1920, 14, 0xFFC3D3CF); rect(c, 0, 574, 1920, FL-574, 0xFFD6E2DF); rect(c, 0, FL, 1920, 300, 0xFFB4C4C0); rect(c, 0, FL, 1920, 10, 0xFF9FB2AD)
+    c.drawColor(0xFFE4ECEA); rect(c, 0, 560, 1920, 14, 0xFFC3D3CF); rect(c, 0, 574, 1920, GT-574, 0xFFD6E2DF); rect(c, 0, GT, 1920, 300, 0xFFB4C4C0); rect(c, 0, GT, 1920, 10, 0xFF9FB2AD)
     for x in (110, 1690): window(c, x, 250, 190, 250, 0xFF36436A); circ(c, x+130, 310, 26, 0xFFF6EFC8); frame_(c, x, 250, 190, 250)
     cry = 5.9 if second else 7.4; hh = 1.2+t*(1.4 if t < cry else 0)+(cry*0 if t < cry else cry*1.4); clock(c, 960, 250, 74, hh)
     op = back(prog(t, cry+1.5, .25)); on = t < cry
-    if op > .1: poly(c, [(1240, FL), (1460, FL), (1300-200, 1080), (800, 1080)], 0xFFFFF2CF, a=.7*op)
-    door(c, 1350, FL, 230, 480, op, 0xFF9DB8B4); rect(c, 1270, 318, 160, 50, INK, r=12); rect(c, 1278, 326, 144, 34, 0xFFE8493A if on else 0xFF59605F, r=8)
-    if on: glow(c, 1350, 343, 150, 0xFFFF6A50, .35)
-    rect(c, 330, FL-128, 420, 24, 0xFF6F8F8A, r=8); [rect(c, x, FL-108, 16, 108, 0xFF58736F) for x in (360, 704)]; rect(c, 330, FL-250, 420, 60, 0xFF7E9F9A, r=10)
+    if op > .1: poly(c, [(1240, GT), (1460, GT), (1300-200, 1080), (800, 1080)], 0xFFFFF2CF, a=.7*op)
+    door(c, 1350, GT, 230, 480, op, 0xFF9DB8B4); rect(c, 1270, 290, 160, 50, INK, r=12); rect(c, 1278, 298, 144, 34, 0xFFE8493A if on else 0xFF59605F, r=8)
+    if on: glow(c, 1350, 315, 150, 0xFFFF6A50, .35)
+    shadow(c, 340, 740, FL-2); rect(c, 330, FL-106, 420, 24, 0xFF6F8F8A, r=8); [rect(c, x, FL-86, 16, 86, 0xFF58736F) for x in (360, 704)]; rect(c, 330, FL-228, 420, 60, 0xFF7E9F9A, r=10)
     main = hero(31) if second else father
     # 行ったり来たり
     def pace(u, x0=800, x1=1180, v=300): 
@@ -38,7 +38,7 @@ def _corridor(c, t, d, second):
         if u < 1.35: y = max(0, abs(math.sin(u*math.pi/.45))*74*(1-.12*old*4)); p = jump(cry+.04, x, face)
         else: x = lerp(x, 1345, prog(u, 1.7, 1.15)); p = rn(x/(520*who.s), 1) if u > 1.7 and not old else wk(x/(250*who.s), 1); 
         if u > 2.8: return
-        fig(c, who, x, FL-y, p)
+        fig(c, who, x, FL-y, p, g=FL)
     if second:
         gp = father(age=66, old=.75)
         if t < 2.6: fig(c, gp, 540, FL, Play((0, ps(1, torso=2, a1=(40, 70), a2=(30, 60), **SITC)), (1.6, ps(1, torso=0, head=-10, a1=(40, 70), a2=(30, 60), **SITC), *sn), (2.3, ps(1, torso=20, a1=(40, 60), l1=(60, -10), l2=(50, -20)), .25, inout)).at(t))
@@ -60,13 +60,15 @@ def corridor(c, t, d):
     with cam(c, 960, 620, 1.16): _corridor(c, t, d, False)
 
 def meet(c, t, d):
-    grad(c, 0, FL, 0xFFFFEFD2, 0xFFFFF8EA); rect(c, 0, FL, 1920, 300, 0xFFE3CDAA)
+    k = prog(t, 0, d)
+    with cam(c, lerp(960, 1110, k), lerp(560, 640, k), lerp(1.06, 1.26, inout(k))): _meet(c, t, d)
+def _meet(c, t, d):
+    grad(c, -200, FL, 0xFFFFEFD2, 0xFFFFF8EA); rect(c, 0, GT, 1920, 300, 0xFFE3CDAA)
     window(c, 700, 200, 420, 330, 0xFFFFD79B); circ(c, 910, 420, 90, 0xFFFFF3D0); glow(c, 910, 420, 420, 0xFFFFF0C0, .8); frame_(c, 700, 200, 420, 330)
     rect(c, 640, 170, 70, 420, 0xFFF7E3C2); rect(c, 1112, 170, 70, 420, 0xFFF7E3C2)
-    z = lerp(1.0, 1.22, inout(prog(t, 0, d)))
-    with cam(c, lerp(960, 1110, prog(t, 0, d)), lerp(540, 640, prog(t, 0, d)), z):
+    if True:
         bed(c, 1390, FL, 460); m = mother; bx, by = 1350, FL-96
-        W_ = fig(c, m(kind='F'), bx+40, by+46, ps(-1, torso=-6, head=16, a1=(46, 96), a2=(40, 92), l1=(90, 88), l2=(86, 92)))
+        W_ = fig(c, m(kind='F'), bx+40, by+46, ps(-1, torso=-6, head=16, a1=(46, 96), a2=(40, 92), l1=(90, 88), l2=(86, 92)), g=False)
         rect(c, 1170, FL-128, 310, 88, 0xFFDCE6EF, r=22); bundle(c, W_['a1h'][0]+34, W_['a1h'][1]-30, 1.0, 0, 3*math.sin(t*2.2))
         x = lerp(260, 1035, 1-(1-prog(t, .1, 2.6))**1.6); tip = t < 2.6
         p = Play((0, lambda q: wk(x/(130*father.s), 1, .55, torso=14, head=8, a1=(40, 110), a2=(34, 104))), (2.6, ps(1, torso=26, head=12, a1=(50, 100), a2=(30, 80), l1=(16, -4), l2=(-14, -14)), .4, inout), (3.6, lambda q: ps(1, torso=30, head=14, a1=(66+2*math.sin(q*30), 88), a2=(40, 90), l1=(16, -4), l2=(-14, -14)), .3, inout)).at(t)
@@ -86,8 +88,8 @@ def garden(c, sky0, sky1, grass=0xFFA8CC7E, hx=360, hills=True):
     grad(c, 0, FL, sky0, sky1)
     if hills:
         for x, r, col in ((250, 520, .55), (900, 640, .7), (1650, 560, .6)): c.drawOval(skia.Rect.MakeLTRB(x-r, FL-250*col, x+r, FL+300), P(mixc(grass, sky1, .55)))
-    if hx is not None: house(c, hx, FL)
-    rect(c, -400, FL, 2720, 400, grass); rect(c, -400, FL, 2720, 12, mixc(grass, INK, .14))
+    if hx is not None: house(c, hx, GT+14)
+    rect(c, -400, GT, 2720, 400, grass); rect(c, -400, GT, 2720, 12, mixc(grass, INK, .14))
 def sapling(c, t, d):
     k = inout(prog(t, .2, 4.6))
     with cam(c, lerp(960, 1160, k), lerp(540, 690, k), lerp(1, 1.5, k)): _sapling(c, t, d)
@@ -111,14 +113,15 @@ def _sapling(c, t, d):
             if 0 < v < 1: heart(c, tx-20+i*26-40, FL-170-120*v, .55, HERO, math.sin(math.pi*v))
 
 def living(c, sky=0xFFBFE3F2, wall=0xFFFBEFD9, g=.08, season='spring', t=0, modern=False):
-    c.drawColor(wall); rect(c, 0, FL, 1920, 300, 0xFFD9B98C); [rect(c, 0, FL+k*62+50, 1920, 5, 0xFFC7A576) for k in range(4)]; rect(c, 0, FL-20, 1920, 20, 0xFFEAD6B4)
+    c.drawColor(wall); rect(c, 0, GT, 1920, 300, 0xFFD9B98C); [rect(c, 0, FL+k*62+50, 1920, 5, 0xFFC7A576) for k in range(4)]; rect(c, 0, GT-20, 1920, 20, 0xFFEAD6B4)
     window(c, 200, 230, 420, 420, sky); c.save(); c.clipRect(skia.Rect.MakeXYWH(200, 230, 420, 420)); rect(c, 200, 560, 420, 120, 0xFFA8CC7E); tree(c, 430, 580, g, season, t); c.restore(); frame_(c, 200, 230, 420, 420)
     rect(c, 1560, 560, 280, 320, 0xFFC69867, r=8); [rect(c, 1580, 582+i*100, 240, 84, 0xFFD6AC7C, r=6) for i in range(3)]; rect(c, 1620, 470, 150, 90, INK if modern else 0xFF8A6A4A, r=8); rect(c, 1632, 482, 126, 66, 0xFF9DB7C4, r=4)
     c.drawOval(skia.Rect.MakeLTRB(480, FL+26, 1500, FL+130), P(0xFFE9A98B)); c.drawOval(skia.Rect.MakeLTRB(520, FL+38, 1460, FL+118), P(0xFFF3C6AE, stroke=6))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'picto-shorts', 'neko'))
 import importlib.util
 _s = importlib.util.spec_from_file_location('neko_render', os.path.join(HERE, '..', '..', 'picto-shorts', 'neko', 'render.py')); nk = importlib.util.module_from_spec(_s); _s.loader.exec_module(nk)
-def cat(c, x, y, face, p, t, k=.8, a=1.):
+def cat(c, x, y, face, p, t, k=.8, a=1., g=None):
+    if g is not False: shadow(c, x-92*k, x+92*k, y if g is None else g, 1 if g is None else clamp(1-(g-y)/300, .3, 1))
     c.save(); c.translate(x, y); c.scale(k, k); nk.cat(c, 0, 0, face, p, t); c.restore()
 
 def crawl(c, t, d):
@@ -127,7 +130,8 @@ def crawl(c, t, d):
 def _crawl(c, t, d):
     living(c, t=t); b = hero(lerp(.6, 1., prog(t, 0, d))); u = min(t, 3.7); x = 420+u*165; ball = 640+u*190+(0 if t < 3.7 else 0)
     bx = min(ball, 1330); by = FL-34-abs(math.sin(min(t, 3.7)*5))*26*(1-prog(t, 2.8, .9)); 
-    catp = nk.c_sit if t < 3.45 else nk.c_leap if t < 3.8 else nk.c_smug; cat(c, 1420, FL-(0 if not 3.45 < t < 3.8 else 120*math.sin(math.pi*prog(t, 3.45, .35))), -1, catp, t, .82)
+    catp = nk.c_sit if t < 3.45 else nk.c_leap if t < 3.8 else nk.c_smug; cat(c, 1420, FL-(0 if not 3.45 < t < 3.8 else 120*math.sin(math.pi*prog(t, 3.45, .35))), -1, catp, t, .82, g=FL)
+    shadow(c, bx-34, bx+34, FL, .8); 
     with at(c, bx, by, 1, bx*1.6): circ(c, 0, 0, 36, 0xFF4FA3C7); star(c, 0, 0, 20, WHITE); 
     s = math.sin(t*9); cp_ = dict(torso=76, head=-52, a1=(8+18*s, 4), a2=(8-18*s, 4), l1=(4-16*s, -84), l2=(4+16*s, -86))
     p = Play((0, lambda q: ps(1, **cp_)), (3.75, ps(1, torso=8, head=-16, a1=(60, 80), a2=(40, 70), l1=(92, 88), l2=(84, 92)), .2, back), (4.2, lambda q: ps(1, torso=6, head=-16, a1=(90+30*math.sin(q*16), 110+30*math.sin(q*16)), a2=(80-30*math.sin(q*16), 100), l1=(92, 88), l2=(84, 92)), .1, out)).at(t)
@@ -135,8 +139,8 @@ def _crawl(c, t, d):
     w = fig(c, mother, 1130 if 0 else 230, FL, ps(1, torso=10, head=12, a1=(30, 60), a2=(20, 50), **SITF)); fig(c, father, 130 if 0 else 90, FL, ps(1, torso=4, head=12, a1=(30, 50), a2=(-10, 10), **SITF))
 
 def _steps(c, t, d, baby, pa, ma, room):
-    room(); X1 = 1290; u_ = inout(prog(t, 5.4, 1.3)); z = lerp(1.36, 1.3, u_)
-    c.save(); c.translate(W/2, H/2); c.scale(z, z); c.translate(-lerp(1010, 1230, u_), -lerp(680, 520, u_))
+    X1 = 1290; u_ = inout(prog(t, 5.4, 1.3)); z = lerp(1.36, 1.28, u_)
+    c.save(); c.translate(W/2, H/2); c.scale(z, z); c.translate(-lerp(1010, 1150, u_), -lerp(640, 560, u_)); room()
     tgt = 6.1; lift = out(prog(t, 6.35, .3)); spin = max(0, t-6.7)
     walk_x = lin(t, (0, 700), (3.3, 700), (3.8, 770), (4.1, 775), (4.6, 850), (4.9, 855), (5.3, 950), (5.6, 965), (6.1, 1130)); wob = math.sin(t*7)*9
     # 親
@@ -151,7 +155,7 @@ def _steps(c, t, d, baby, pa, ma, room):
     if t < 6.12:
         p = Play((0, lambda q: ps(1, torso=74, head=-50, a1=(8, 2), a2=(4, 0), l1=(4, -84), l2=(4, -86))), (.5, ps(1, torso=50, head=-30, a1=(20, 10), a2=(10, 0), l1=(40, -40), l2=(20, -50)), .3, inout), (.95, stand, .25, back), (1.75, ps(1, torso=-14, head=6, a1=(70, 60), a2=(60, 50), l1=(94, 86), l2=(84, 92)), .12, out), (2.4, ps(1, torso=46, head=-30, a1=(20, 10), a2=(10, 0), l1=(40, -40), l2=(20, -50)), .25, inout), (2.8, stand, .25, back), (3.3, step_, .1, out)).at(t); fig(c, baby, walk_x, FL, p)
     else:
-        k = lift; hx, hy = (w['a1h'][0]+w['a2h'][0])/2, min(w['a1h'][1], w['a2h'][1]); bx, by = lerp(1150, hx, k), lerp(FL, hy+66, k)-max(0, math.sin(spin*7))*34*(t > 6.7); fig(c, baby, bx, by, ps(1, torso=4, head=-4, a1=(130+20*math.sin(t*14), 150), a2=(-130-20*math.sin(t*14), -150), l1=(24+14*math.sin(t*14), 0), l2=(-24-14*math.sin(t*14), -14)))
+        k = lift; hx, hy = (w['a1h'][0]+w['a2h'][0])/2, min(w['a1h'][1], w['a2h'][1]); bx, by = lerp(1150, hx, k), lerp(FL, hy+66, k)-max(0, math.sin(spin*7))*34*(t > 6.7); fig(c, baby, bx, by, ps(1, torso=4, head=-4, a1=(130+20*math.sin(t*14), 150), a2=(-130-20*math.sin(t*14), -150), l1=(24+14*math.sin(t*14), 0), l2=(-24-14*math.sin(t*14), -14)), g=False)
     if 1.78 < t < 2.1: lines(c, 690, FL-14, 6, 40, 66, INK, 1, -170, -10, 7, 1-prog(t, 1.95, .15))
     mark(c, '!', X1+60, FL-430, t, 1.78, INK, .6, 90)
     if t > 6.7:
@@ -167,10 +171,10 @@ def pillar_(c, x, marks, col=0xFFB58F63):
 def pillar(c, t, d):
     with cam(c, 1010, 690, 1.75+.05*t/d): _pillar(c, t, d)
 def _pillar(c, t, d):
-    c.drawColor(0xFFFBEFD9); rect(c, 0, FL, 1920, 300, 0xFFD9B98C); rect(c, 0, FL-20, 1920, 20, 0xFFEAD6B4); window(c, 230, 230, 400, 400, (0xFFBFE3F2, 0xFFFFD9A8, 0xFFBFE3F2)[min(2, int(t/1.8))]); frame_(c, 230, 230, 400, 400)
+    c.drawColor(0xFFFBEFD9); rect(c, 0, GT, 1920, 300, 0xFFD9B98C); rect(c, 0, GT-20, 1920, 20, 0xFFEAD6B4); window(c, 230, 230, 400, 400, (0xFFBFE3F2, 0xFFFFD9A8, 0xFFBFE3F2)[min(2, int(t/1.8))]); frame_(c, 230, 230, 400, 400)
     i = min(2, int(t/1.7)); u = t-i*1.7; ages = (3, 4, 5); hs = [7.3*S*interp(AGE_S, a)+12 for a in ages]; hs = [FL-Who(HERO, 'm', a).s*S*(3.44+.42+2.35+.13+interp(AGE_H, a)) for a in ages]
     mk = [(hs[j], f'{ages[j]}さい', 1.) for j in range(i)]+([(hs[i], f'{ages[i]}さい', prog(u, .75, .2))] if u > .75 else []); pillar_(c, 960, mk)
-    b = hero(ages[i]); tip = i == 2 and .1 < u < .72; fig(c, b, 962, FL-(26 if tip else 0), ps(1 if 0 else -1, torso=-2, head=-4, a1=(4, 4), a2=(-4, -4), l1=(3, 0), l2=(-3, 0)))
+    b = hero(ages[i]); tip = i == 2 and .1 < u < .72; fig(c, b, 962, FL-(26 if tip else 0), ps(1 if 0 else -1, torso=-2, head=-4, a1=(4, 4), a2=(-4, -4), l1=(3, 0), l2=(-3, 0)), g=FL)
     dx = 1118; hd = lh(father, dx, FL, 1000, hs[i]-4); p = Play((0, ps(-1, torso=10, head=6, a1=(60, 90), a2=(-10, 10))), (.35, ps(-1, torso=14, head=8, h1=hd, a2=(-10, 14)), .2, inout), (1.35, ps(-1, torso=4, a1=(30, 60), a2=(-10, 10)), .2, inout)).at(u); p = dict(p, floor=0)
     if i == 2: p = Play((0, ps(-1, torso=14, head=10, h1=lh(father, dx, FL, 985, hs[2]-46), a2=(-10, 14))), (.62, ps(-1, torso=16, head=10, h1=lh(father, dx, FL, 985, hs[2]-16), a2=(-10, 14)), .1, out), (1.5, ps(-1, torso=-6, head=-8, a1=(42, -30), a2=(-46, 24)), .2, back)).at(u)
     w = fig(c, father, dx, FL, p)
@@ -188,7 +192,7 @@ def river(c, t, d):
     for a in (2.0, 3.5, 5.0): v = (t-a)/.55; jump += math.sin(math.pi*v)*110 if 0 < v < 1 else 0
     ph = t*1.05; y = FL-40; kx = X0+118+(22 if jump else 0); wh = (X0+72, y-196-jump*.35)
     fig(c, dk, X0, y, dict(wk(ph, 1, .9), **{k_: v_ for k_, v_ in ps(1, torso=4, h1=lh(dk, X0, y, *wh)).items() if k_ in ('a1u', 'a1l')}))
-    base_ = wk(ph*1.6, 1, 1.) if not jump else ps(1, torso=-10, head=-10, a1=(120, 140), l1=(60, 10), l2=(-20, -60)); q = ps(1, torso=base_['torso'], head=base_['head'], h2=lh(k, kx, y-jump, *wh)); base_ = dict(base_, a2u=q['a2u'], a2l=q['a2l']); fig(c, k, kx, y-jump, base_)
+    base_ = wk(ph*1.6, 1, 1.) if not jump else ps(1, torso=-10, head=-10, a1=(120, 140), l1=(60, 10), l2=(-20, -60)); q = ps(1, torso=base_['torso'], head=base_['head'], h2=lh(k, kx, y-jump, *wh)); base_ = dict(base_, a2u=q['a2u'], a2l=q['a2l']); fig(c, k, kx, y-jump, base_, g=y)
     for i in range(3):                              # 赤とんぼ
         xx = (300+i*640-t*90) % 2100-60; yy = 380+i*70+math.sin(t*3+i)*30; poly(c, [(xx, yy), (xx+52, yy+4)], sil, stroke=7, close=False); [poly(c, [(xx+14, yy), (xx+20+s*16, yy-34*abs(math.sin(t*30+s)))], sil, a=.6, stroke=5, close=False) for s in (-1, 1)]
 
@@ -198,7 +202,7 @@ def street(c, t, sky=(0xFFBFE3F2, 0xFFFDF4EE), gate=True, blossom=True):
         rect(c, 1330, 380, 700, 500, 0xFFEFE3D0); [rect(c, 1390+i*140, 430+j*140, 90, 86, 0xFFA9CBD8) for i in range(4) for j in range(2)]; rect(c, 1600, 300, 160, 90, 0xFFEFE3D0); clock(c, 1680, 345, 32, 8.2)
         for x in (1120, 1500): rect(c, x, 600, 60, 280, 0xFFA2795A, r=4); rect(c, x-8, 588, 76, 22, 0xFF8A6549, r=5)
     if blossom: tree(c, 250, FL, .78, 'spring', t); tree(c, 760, FL-6, .55, 'spring', t+2)
-    rect(c, 0, FL, 1920, 300, 0xFFCFC7BA); rect(c, 0, FL, 1920, 10, 0xFFB5AB9C)
+    rect(c, 0, GT, 1920, 300, 0xFFCFC7BA); rect(c, 0, GT, 1920, 10, 0xFFB5AB9C)
 def _school(c, t, d, pa, kid, acc, second=False):
     street(c, t); 
     fr = [Who(SHADE[0], 'm', 6, acc=('bag', 'yellow')), Who(SHADE[1], 'd', 6, acc=('yellow',))]
@@ -223,7 +227,7 @@ def school(c, t, d):
 def summer(c, t, d):
     k = inout(prog(t, 4.6, 1.6)); grad(c, 0, FL, mixc(0xFF8FD0EE, 0xFFF0935A, k), mixc(0xFFEAF7F2, 0xFFFFDC9A, k)); 
     cl = mixc(WHITE, 0xFFFFC79A, k); cloud_(c, 1500, 330, 2.2, cl); cloud_(c, 1640, 250, 1.8, cl); cloud_(c, 330, 210, 1.1, cl); circ(c, lerp(300, 420, k), lerp(150, 640, k), 70, mixc(0xFFFFF3B8, 0xFFFFE08A, k)); gr = mixc(0xFF86BF62, 0xFF9A8A4E, k)
-    c.drawOval(skia.Rect.MakeLTRB(-200, 650, 1100, 1300), P(mixc(gr, WHITE, .25))); c.drawOval(skia.Rect.MakeLTRB(900, 690, 2300, 1300), P(mixc(gr, WHITE, .18))); rect(c, 0, FL, 1920, 300, gr); tx = 1130
+    c.drawOval(skia.Rect.MakeLTRB(-200, 650, 1100, 1300), P(mixc(gr, WHITE, .25))); c.drawOval(skia.Rect.MakeLTRB(900, 690, 2300, 1300), P(mixc(gr, WHITE, .18))); rect(c, 0, GT, 1920, 300, gr); tx = 1130
     tree(c, tx, FL+6, .92, 'summer', t); sw = 2.35; bug = (tx-34, FL-250)
     a_, b = hero(8, acc=('cap',)), Who(SHADE[2], 'm', 8, acc=('yellow',)); ax = lin(t, (0, 560), (1.7, 800), (4.9, 800), (8, 260)); bx = lin(t, (0, 1420), (4.9, 1420), (8, 1960)) if t > 4.9 else lin(t, (0, 1420), (1.6, 1330), (2.2, 1230), (4.9, 1230))
     if t > 4.9: bx = lin(t, (4.9, 1230), (8, 1800))
@@ -246,10 +250,10 @@ def summer(c, t, d):
 def relay(c, t, d):
     grad(c, 0, 640, 0xFF8FCBEA, 0xFFEAF6F4); [poly(c, [(i*150-40, 90+30*math.sin(i)), (i*150+20, 96+30*math.sin(i)), (i*150-10, 140+30*math.sin(i))], (0xFFE86A5A, 0xFFF3B63A, 0xFF5FA8D3, 0xFF6DB56D)[i % 4]) for i in range(14)]; poly(c, [(i*150-10, 92+30*math.sin(i)) for i in range(15)], INK, stroke=3, close=False)
     cx = lin(t, (0, 500), (2.2, 960), (4.0, 1000), (7.0, 1560), (8, 1600)); c.save(); c.translate(960-cx*.5-460, 0)
-    for i in range(38): q = random.Random(i); up_ = abs(math.sin(t*(5+q.random()*4)+i))*16*(1 if t < 2.2 or t > 4 else .15); w_ = Who(SHADE[i % 4], 'mfd'[i % 3], 30, scale=.62); fig(c, w_, -100+i*68, 690-up_, ps(-1 if i % 2 else 1, a1=(150, 170) if (i+int(t*3)) % 4 == 0 and (t < 2.2 or t > 3.9) else (20, 60)))
+    for i in range(38): q = random.Random(i); up_ = abs(math.sin(t*(5+q.random()*4)+i))*16*(1 if t < 2.2 or t > 4 else .15); w_ = Who(SHADE[i % 4], 'mfd'[i % 3], 30, scale=.62); fig(c, w_, -100+i*68, 690-up_, ps(-1 if i % 2 else 1, a1=(150, 170) if (i+int(t*3)) % 4 == 0 and (t < 2.2 or t > 3.9) else (20, 60)), g=False)
     c.restore(); fx_ = 960-cx*.5-460
     shout = 3.15; dadx = 1180+fx_*0; fig(c, father(scale=.8), dadx, 716, Play((0, ps(-1, a1=(30, 70))), (2.35, ps(-1, torso=8, head=-6, a1=(80, 160), a2=(70, 150)), *sn), (shout, lambda q: ps(-1, torso=10, head=-14, a1=(130+16*math.sin(q*14), 60), a2=(120-16*math.sin(q*14), 60)), *sn), (6.6, lambda q: ps(-1, torso=-8, a1=(160, 175), a2=(-160, -175), y=30*abs(math.sin(q*9))), .1, out)).at(t))
-    rect(c, 0, 700, 1920, 400, 0xFFD79A6B); [rect(c, 0, 760+i*84, 1920, 6, WHITE, a=.8) for i in range(4)]
+    rect(c, 0, 686, 1920, 420, 0xFFD79A6B); [rect(c, 0, 760+i*84, 1920, 6, WHITE, a=.8) for i in range(4)]
     hx = lin(t, (0, 260), (2.15, 830), (2.6, 930), (4.0, 930), (6.7, 1520), (8, 1660)); gx = 1520
     rect(c, gx-5, 560, 10, 420, WHITE); 
     if t < 6.62: poly(c, [(gx, 700), (gx+60, 990)], WHITE, stroke=9, close=False)
@@ -280,5 +284,5 @@ def fireworks(c, t, d):
         if 0 < u < 1.2: li += (1-u/1.2)*.5; lc = col
     rect(c, 0, 740, 1920, 60, 0xFF27305E); [rect(c, x*150-20, 740-(x*47 % 70), 120, 90, 0xFF1D2449) for x in range(14)]; rect(c, 0, 800, 1920, 300, 0xFF141A38); rect(c, 0, 800, 1920, 6, lc or 0xFF27305E, a=min(1, li))
     sil = lambda col: mixc(0xFF0B0F22, col, min(.85, li*1.5)+.22); y = 930
-    fig(c, father(col=sil(DAD)), 820, y, ps(1, torso=-10, head=-20, a1=(-30, -10), a2=(-34, -14), l1=(94, 40), l2=(88, 44))); fig(c, mother(col=sil(MOM), kind='F'), 1150, y, ps(-1, torso=-8, head=-20, a1=(50, 40), a2=(40, 34), l1=(94, 40), l2=(88, 44)))
-    j = max(0, math.sin((t-.3)*5.6))*34 if any(0 < t-q[0] < .9 for q in bs) else 0; fig(c, hero(10, col=sil(HERO)), 985, y-j, ps(1, torso=-10, head=-16, a1=(140, 165), a2=(-140, -165), l1=(10, 2), l2=(-10, -4)))
+    fig(c, father(col=sil(DAD)), 820, y, ps(1, torso=-10, head=-20, a1=(-30, -10), a2=(-34, -14), l1=(125, 47), l2=(118, 55))); fig(c, mother(col=sil(MOM), kind='F'), 1150, y, ps(-1, torso=-8, head=-20, a1=(50, 40), a2=(40, 34), l1=(125, 47), l2=(118, 55)))
+    j = max(0, math.sin((t-.3)*5.6))*34 if any(0 < t-q[0] < .9 for q in bs) else 0; fig(c, hero(10, col=sil(HERO)), 985, y-j, ps(1, torso=-10, head=-16, a1=(140, 165), a2=(-140, -165), l1=(10, 2), l2=(-10, -4)), g=y)

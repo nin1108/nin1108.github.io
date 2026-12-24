@@ -5,10 +5,10 @@ wife, girl = Who(WIFE, 'w', scale=.95), Who(GIRL, 'd')
 
 def _door(c, t, d, teen, pa, ma, knows=False):
     """部屋に閉じこもる子と、おにぎりを置く親"""
-    c.drawColor(0xFFF3E7D3); rect(c, 0, FL, 1920, 300, 0xFFB98F63); rect(c, 0, FL-20, 1920, 20, 0xFFD9BE96); rect(c, 0, 640, 1920, 8, 0xFFE2D0B3)
+    c.drawColor(0xFFF3E7D3); rect(c, 0, GT, 1920, 300, 0xFFB98F63); rect(c, 0, GT-20, 1920, 20, 0xFFD9BE96); rect(c, 0, 640, 1920, 8, 0xFFE2D0B3)
     rect(c, 1420, 250, 200, 150, 0xFFC9B08A, r=6); rect(c, 1436, 266, 168, 118, 0xFFBFE3F2); tree(c, 1520, 384, .13, 'summer', t); slam = 1.75
     sh = 9*math.exp(-(t-slam)*9)*math.cos((t-slam)*60) if t > slam else 0; bang2 = 3.55; sh += 6*math.exp(-(t-bang2)*9)*math.cos((t-bang2)*60) if t > bang2 else 0
-    op = 1-clamp(prog(t, slam-.09, .09)) if t > 1.0 else prog(t, .7, .3); late = prog(t, d-1.5, .3)*(1-prog(t, d-.65, .3)); door(c, 960+sh, FL, 250, 520, max(op, late*.5), 0xFF9C7148, 0xFF6B5138 if t < d-1.6 else 0xFFFFE9B8)
+    op = 1-clamp(prog(t, slam-.09, .09)) if t > 1.0 else prog(t, .7, .3); late = prog(t, d-1.5, .3)*(1-prog(t, d-.65, .3)); door(c, 960+sh, GT, 250, 520, max(op, late*.5), 0xFF9C7148, 0xFF6B5138 if t < d-1.6 else 0xFFFFE9B8)
     tx = lerp(330, 930, prog(t, 0, 1.45)); 
     if t < slam:
         with fade(c, 1-prog(t, 1.4, .25)): fig(c, teen, tx, FL, wk(wphase(tx, teen), 1, 1.1, torso=16, head=16, a1=(12, 20), a2=(6, 14)))
@@ -40,7 +40,7 @@ def door2(c, t, d):
     with cam(c, 860, 630, 1.24): _door(c, t, d, Who(GIRL, 'd', 14), hero(45), None, True)
 
 def umbrella_(c, t, d):
-    grad(c, 0, FL, 0xFF8497A8, 0xFFB4C2CB); [rect(c, i*260-40, 420-i*37 % 130, 200, 500, 0xFF95A6B4) for i in range(9)]; rect(c, 0, FL, 1920, 300, 0xFF76848F)
+    grad(c, 0, FL, 0xFF8497A8, 0xFFB4C2CB); [rect(c, i*260-40, 420-i*37 % 130, 200, 500, 0xFF95A6B4) for i in range(9)]; rect(c, 0, GT, 1920, 300, 0xFF76848F)
     run = 5.0; g_ = Who(WIFE, 'w', 15); h = hero(15); gx = 1270
     rect(c, 1080, 300, 560, 34, 0xFF5E6B77, r=6); [rect(c, x, 330, 18, FL-330, 0xFF5E6B77) for x in (1100, 1600)]; rect(c, 1330, FL-110, 230, 20, 0xFF8A6A4A, r=6); [rect(c, x, FL-92, 14, 92, 0xFF6E543A) for x in (1350, 1526)]
     x = lin(t, (0, 260), (2.5, 1010), (2.75, 1060), (3.2, 1100), (run, 1100), (7.0, 2050)) if t > 2.75 else lin(t, (0, 260), (2.5, 1010), (2.75, 1060))
@@ -58,8 +58,8 @@ def umbrella_(c, t, d):
 
 def grad_(c, t, d):
     street(c, t, (0xFFF6D6DC, 0xFFFFF4EE)); tw = 1.05
-    for i in range(6): f = Who(SHADE[i % 4], 'md'[i % 2], 18, acc=('cap',) if i % 2 == 0 else ()); xx = 520+i*170+(60 if i > 2 else 0); u = max(0, t-tw-.04*i); y = max(0, abs(math.sin(u*5.2))*46) if u > 0 else 0; fig(c, f, xx, FL-y, ps(1 if i < 3 else -1, torso=-4 if u else 0, a1=(150, 172) if u else (10, 20), a2=(-14, 0)))
-    h = hero(18); u = max(0, t-tw); y = abs(math.sin(u*5.2))*58 if u else 0; w = fig(c, h, 1010, FL-y, ps(1, torso=-8 if u else 2, head=-10 if u else 0, a1=(156, 172) if u else (40, 90), a2=(-150, -170) if u else (30, 84)))
+    for i in range(6): f = Who(SHADE[i % 4], 'md'[i % 2], 18, acc=('cap',) if i % 2 == 0 else ()); xx = 520+i*170+(60 if i > 2 else 0); u = max(0, t-tw-.04*i); y = max(0, abs(math.sin(u*5.2))*46) if u > 0 else 0; fig(c, f, xx, FL-y, ps(1 if i < 3 else -1, torso=-4 if u else 0, a1=(150, 172) if u else (10, 20), a2=(-14, 0)), g=FL)
+    h = hero(18); u = max(0, t-tw); y = abs(math.sin(u*5.2))*58 if u else 0; w = fig(c, h, 1010, FL-y, ps(1, torso=-8 if u else 2, head=-10 if u else 0, a1=(156, 172) if u else (40, 90), a2=(-150, -170) if u else (30, 84)), g=FL)
     hx, hy = w['a1h']; tb = lambda x, y, r: at(c, x, y, 1, r)
     for i in range(7): 
         x0 = 520+i*170 if i < 6 else hx; 
@@ -81,10 +81,10 @@ def _station(c, t, d, pa, ma, kid, extra=None, sky=(0xFFCFE6F0, 0xFFFFF6EE)):
             rect(c, x0+60+i*360, 400, 250, 160, 0xFF9CC3D2, r=14)
     op = (1-prog(t, dep-.75, .35)); x0 = 470
     if t > dep-.35:
-        c.save(); c.clipRect(skia.Rect.MakeXYWH(720, 400, 250, 160)); fig(c, kid, lerp(740, 830, out(prog(t, dep-.35, .6))), 868, ps(1, torso=4, head=2, a1=(130, 158+20*math.sin(t*11)), a2=(20, 60))); c.restore()
+        c.save(); c.clipRect(skia.Rect.MakeXYWH(720, 400, 250, 160)); fig(c, kid, lerp(740, 830, out(prog(t, dep-.35, .6))), 868, ps(1, torso=4, head=2, a1=(130, 158+20*math.sin(t*11)), a2=(20, 60)), g=False); c.restore()
     rect(c, x0, 372, 230, 438, 0xFFFFF0C8); 
     kidin = t > dep-1.5
-    if kidin and t < dep-.38: fig(c, kid, x0+118, 806, Play((0, ps(1, torso=0)), (dep-1.2, ps(1, torso=0, head=4, a1=(20, 40)), .1, out), (dep+.3, lambda q: ps(1, torso=6, a1=(120, 160+16*math.sin(q*10)), a2=(20, 60)), .2, out)).at(t))
+    if kidin and t < dep-.38: fig(c, kid, x0+118, 806, Play((0, ps(1, torso=0)), (dep-1.2, ps(1, torso=0, head=4, a1=(20, 40)), .1, out), (dep+.3, lambda q: ps(1, torso=6, a1=(120, 160+16*math.sin(q*10)), a2=(20, 60)), .2, out)).at(t), g=False)
     for s in (0, 1): w_ = 115*(1-op); rect(c, x0+(0 if s == 0 else 230-w_), 372, w_, 438, 0xFFE4E0D6); rect(c, x0+(14 if s == 0 else 230-w_+14), 420, max(0, w_-28), 200, 0xFF9CC3D2, r=10, a=.55)
     c.restore(); rect(c, 0, 806, 1920, 30, 0xFF7E8489); rect(c, 0, 830, 1920, 300, 0xFFC9C2B6); rect(c, 0, 846, 1920, 16, 0xFFF3C93B)
     G = 930; px = 1090; kx = lin(t, (0, 760), (2.9, 760), (dep-2.2, 760), (dep-1.5, 640)); kid_ = kid
@@ -116,11 +116,11 @@ def room1(c, t, d):
     k = inout(prog(t, 0, d))
     with cam(c, lerp(960, 960, k), lerp(540, 690, k), lerp(1.05, 1.5, k)): _room1(c, t, d)
 def _room1(c, t, d):
-    c.drawColor(0xFF39415E); rect(c, 0, FL, 1920, 300, 0xFF2C3149); window(c, 1180, 230, 420, 320, 0xFF141B38); r = random.Random(5)
+    c.drawColor(0xFF39415E); rect(c, 0, GT, 1920, 300, 0xFF2C3149); window(c, 1180, 230, 420, 320, 0xFF141B38); r = random.Random(5)
     for i in range(14): w = 24+r.random()*20; h = r.uniform(60, 220); rect(c, 1180+i*30, 550-h, w, h, 0xFF222B50); [rect(c, 1186+i*30, 550-h+14+j*26, 7, 10, 0xFFF6D98A, a=.9) for j in range(int(h/30)) if r.random() < .5]
     frame_(c, 1180, 230, 420, 320); glow(c, 900, 260, 760, 0xFFFFE3A8, .35); poly(c, [(900, 0), (900, 150)], INK, stroke=5, close=False); poly(c, [(850, 200), (950, 200), (925, 150), (875, 150)], 0xFFF3E3BC); circ(c, 900, 204, 20, 0xFFFFF6D8)
     for x, y, s in ((420, FL, 1.), (420, FL-120, .8), (590, FL, .8)): rect(c, x-90*s, y-120*s, 180*s, 120*s, 0xFFC99A63, r=5); rect(c, x-14*s, y-120*s, 28*s, 120*s, 0xFFE2C08E)
-    h = hero(18); eat = lambda q: ps(1, torso=8, head=14+3*math.sin(q*13), a1=(38, 150), a2=(28, 60), l1=(100, 40), l2=(94, 46)); p = Play((0, ps(1, torso=16, head=22, a1=(50, 60), a2=(40, 56), l1=(100, 40), l2=(94, 46))), (1.2, ps(1, torso=10, head=16, a1=(40, 110), a2=(34, 90), l1=(100, 40), l2=(94, 46)), .2, inout), (2.1, eat, .2, inout), (3.6, ps(1, torso=12, head=24, a1=(36, 116), a2=(28, 60), l1=(100, 40), l2=(94, 46)), .25, inout), (4.8, lambda q: ps(1, torso=20+1.5*math.sin(q*24), head=30, a1=(36, 126), a2=(50, 150), l1=(100, 40), l2=(94, 46)), .3, inout)).at(t); w = fig(c, h, 900, FL, p)
+    h = hero(18); eat = lambda q: ps(1, torso=8, head=14+3*math.sin(q*13), a1=(38, 150), a2=(28, 60), l1=(125, 47), l2=(118, 55)); p = Play((0, ps(1, torso=16, head=22, a1=(50, 60), a2=(40, 56), l1=(125, 47), l2=(118, 55))), (1.2, ps(1, torso=10, head=16, a1=(40, 110), a2=(34, 90), l1=(125, 47), l2=(118, 55)), .2, inout), (2.1, eat, .2, inout), (3.6, ps(1, torso=12, head=24, a1=(36, 116), a2=(28, 60), l1=(125, 47), l2=(118, 55)), .25, inout), (4.8, lambda q: ps(1, torso=20+1.5*math.sin(q*24), head=30, a1=(36, 126), a2=(50, 150), l1=(125, 47), l2=(118, 55)), .3, inout)).at(t); w = fig(c, h, 900, FL, p)
     if t < 1.2: parcel(c, 1010, FL-32)
     else: rect(c, 962, FL-10, 110, 8, 0xFF4C8C5C, r=4); onigiri(c, 1035, FL-38, .7) 
     if t > 1.25: onigiri(c, w['a1h'][0]+16, w['a1h'][1]-18, .8, 8, 0 if t < 2.4 else 1 if t < 3.1 else 2)
@@ -146,14 +146,14 @@ def _work(c, t, d):
             with at(c, 960+sway, FL+60, 1, 0, None): fig(c, h(scale=1.35), 0, 0, ps(1, torso=-6+sway*.2, head=-26, a1=(172, 178), a2=(-8, 0)))
             for i in range(5): f = Who(SHADE[(i+1) % 4], 'mf'[i % 2], 30, scale=1.4); fig(c, f, 640+i*160+sway*1.3, FL+200, ps(-1 if i % 2 else 1, torso=sway*.15))
         elif k == 2:
-            c.drawColor(0xFFE9E3D6); rect(c, 0, FL, 1920, 300, 0xFFB8AFA0); [rect(c, 100+i*330, 200, 240, 200, 0xFFCFDDE0, r=6) for i in range(6)]; fig(c, Who(0xFF555E68, 'm', 50, scale=1.35, acc=('tie',)), 1260, FL, ps(-1, torso=10, head=6, a1=(84+8*math.sin(t*20), 96), a2=(-54, 30))); b_ = abs(math.sin(u*math.pi*(2.2-.2*r_)/q*1.)); fig(c, h(scale=1.25), 720, FL, ps(1, torso=16+62*b_, head=12, a1=(8, 6), a2=(2, 0), l1=(3, 0), l2=(-3, 0))); [text(c, '!', 1090+i*30, 420-i*26, 80, 0xFF555E68) for i in range(3)]
+            c.drawColor(0xFFE9E3D6); rect(c, 0, GT, 1920, 300, 0xFFB8AFA0); [rect(c, 100+i*330, 200, 240, 200, 0xFFCFDDE0, r=6) for i in range(6)]; fig(c, Who(0xFF555E68, 'm', 50, scale=1.35, acc=('tie',)), 1260, FL, ps(-1, torso=10, head=6, a1=(84+8*math.sin(t*20), 96), a2=(-54, 30))); b_ = abs(math.sin(u*math.pi*(2.2-.2*r_)/q*1.)); fig(c, h(scale=1.25), 720, FL, ps(1, torso=16+62*b_, head=12, a1=(8, 6), a2=(2, 0), l1=(3, 0), l2=(-3, 0))); [text(c, '!', 1090+i*30, 420-i*26, 80, 0xFF555E68) for i in range(3)]
         elif k == 3:
-            c.drawColor(0xFFD7DDE2 if r_ < 2 else 0xFF6B7488); rect(c, 0, FL, 1920, 300, 0xFFAEB7BF); desk(c, 1010, FL); n = int(3+v*(7+5*r_)); [rect(c, 1130+(i*37 % 13), FL-262-i*24, 190, 20, WHITE if i % 2 else 0xFFEDE8DC, r=3) for i in range(n)]; ty = math.sin(t*46); w = fig(c, h, 800, FL, ps(1, torso=16, head=8, a1=(50+6*ty, 96), a2=(46-6*ty, 90), **SITC)); chair(c, 800, FL); [tear(c, w['head'][0]-46-20*((t*2+i*.5) % 1), w['head'][1]-20-30*((t*2+i*.5) % 1), .7) for i in range(2)]
+            c.drawColor(0xFFD7DDE2 if r_ < 2 else 0xFF6B7488); rect(c, 0, GT, 1920, 300, 0xFFAEB7BF); desk(c, 1010, FL); n = int(3+v*(7+5*r_)); [rect(c, 1130+(i*37 % 13), FL-262-i*24, 190, 20, WHITE if i % 2 else 0xFFEDE8DC, r=3) for i in range(n)]; ty = math.sin(t*46); w = fig(c, h, 800, FL, ps(1, torso=16, head=8, a1=(50+6*ty, 96), a2=(46-6*ty, 90), **SITC)); chair(c, 800, FL); [tear(c, w['head'][0]-46-20*((t*2+i*.5) % 1), w['head'][1]-20-30*((t*2+i*.5) % 1), .7) for i in range(2)]
         else:
-            c.drawColor(0xFF39415E); rect(c, 0, FL, 1920, 300, 0xFF2C3149); bed(c, 960, FL, 640); k_ = min(1, v*3); fig(c, h, 1010, FL-104-(1-k_)*260, ps(-1, rot=-90*k_, torso=0, head=0, a1=(20, 10), a2=(-30, -20), l1=(4, 4), l2=(-8, -6)) if 0 else ps(-1, rot=-88*k_, a1=(140, 160), a2=(-20, -10))); [text(c, 'z', 620-i*40, 560-i*60, 60+i*14, WHITE, min(1, v*2)) for i in range(3)] if v > .4 else None
+            c.drawColor(0xFF39415E); rect(c, 0, GT, 1920, 300, 0xFF2C3149); bed(c, 960, FL, 640); k_ = min(1, v*3); rect(c, 662, FL-128, 120, 44, WHITE, r=18); fig(c, h, 1010, FL-78-(1-k_)*260, ps(-1, rot=-90*k_, torso=0, head=0, a1=(20, 10), a2=(-30, -20), l1=(4, 4), l2=(-8, -6)) if 0 else ps(-1, rot=-88*k_, a1=(140, 160), a2=(-20, -10)), g=False); [text(c, 'z', 620-i*40, 560-i*60, 60+i*14, WHITE, min(1, v*2)) for i in range(3)] if v > .4 else None
         return
     # 夜の会社にひとり。母からの電話に出られない
-    u = t-tt; c.drawColor(0xFF2B3350); rect(c, 0, FL, 1920, 300, 0xFF20263E); [rect(c, 120+i*300, 170, 220, 330, 0xFF18203E, r=4) for i in range(6)]; r = random.Random(9); [rect(c, 130+i*300+r.uniform(0, 180), r.uniform(200, 460), 14, 18, 0xFFF6D98A, a=.8) for i in range(6) for _ in range(5)]
+    u = t-tt; c.drawColor(0xFF2B3350); rect(c, 0, GT, 1920, 300, 0xFF20263E); [rect(c, 120+i*300, 170, 220, 330, 0xFF18203E, r=4) for i in range(6)]; r = random.Random(9); [rect(c, 130+i*300+r.uniform(0, 180), r.uniform(200, 460), 14, 18, 0xFFF6D98A, a=.8) for i in range(6) for _ in range(5)]
     glow(c, 1010, 560, 460, 0xFFBFE0F0, .4); desk(c, 1010, FL, True); [rect(c, 1130+(i*37 % 13), FL-262-i*24, 190, 20, 0xFFB9BECB, r=3) for i in range(9)]; chair(c, 800, FL)
     w = fig(c, h, 800, FL, Play((0, lambda q: ps(1, torso=18, head=10, a1=(50+5*math.sin(q*30), 96), a2=(46-5*math.sin(q*30), 90), **SITC)), (.8, ps(1, torso=14, head=30, a1=(50, 96), a2=(46, 90), **SITC), .2, inout), (1.7, ps(1, torso=30, head=40, a1=(60, 140), a2=(54, 136), **SITC), .35, inout)).at(u)); b_ = math.sin(t*80)*5*(int(u*1.7) % 2 == 0)
     with at(c, 940+b_, FL-250, 1, -8): rect(c, -30, -8, 74, 14, INK, r=5)
@@ -163,14 +163,15 @@ def _work(c, t, d):
 def clk(c):
     sv = nk.D, nk.band; nk.D, nk.band = INK, lambda *a: None; nk.clock(c, 0); nk.D, nk.band = sv
 def desk(c, x, y, night=False):
+    shadow(c, x-90, x+330, y-2)
     rect(c, x-90, y-240, 420, 22, 0xFF8A6A4A, r=5); rect(c, x+240, y-220, 70, 220, 0xFF77593C, r=4); rect(c, x-70, y-220, 18, 220, 0xFF77593C); rect(c, x-60, y-384, 170, 118, INK, r=8); rect(c, x-50, y-374, 150, 98, 0xFFDDF1FA if night else 0xFF9CC3D2, r=4); rect(c, x+14, y-268, 24, 30, INK)
-def chair(c, x, y): rect(c, x-70, y-132, 110, 18, 0xFF4A5560, r=8); rect(c, x-84, y-290, 18, 170, 0xFF4A5560, r=8); rect(c, x-20, y-114, 14, 90, 0xFF4A5560); rect(c, x-70, y-26, 116, 12, 0xFF4A5560, r=6)
+def chair(c, x, y): shadow(c, x-80, x+60, y-2); rect(c, x-70, y-106, 110, 18, 0xFF4A5560, r=8); rect(c, x-84, y-264, 18, 170, 0xFF4A5560, r=8); rect(c, x-20, y-90, 14, 66, 0xFF4A5560); rect(c, x-70, y-26, 116, 12, 0xFF4A5560, r=6)
 
 def reunion(c, t, d):
     k_ = inout(prog(t, 4.4, 2.)); grad(c, 0, FL, mixc(0xFF56657A, 0xFFF0B78E, k_), mixc(0xFF8797A6, 0xFFFFE6C4, k_)); [rect(c, i*210-60, 180+i*53 % 220, 170, 760, mixc(0xFF62717F, 0xFFD9A587, k_)) for i in range(10)]
-    r = random.Random(4); [rect(c, i*210-40+j % 3*50, 230+i*53 % 220+j//3*70, 26, 34, 0xFFF6D98A, a=.6) for i in range(10) for j in range(12) if r.random() < .35]; rect(c, 0, FL, 1920, 300, mixc(0xFF55616D, 0xFFB08F7D, k_)); [rect(c, i*190, FL+60, 110, 90, WHITE, a=.35) for i in range(11)]
+    r = random.Random(4); [rect(c, i*210-40+j % 3*50, 230+i*53 % 220+j//3*70, 26, 34, 0xFFF6D98A, a=.6) for i in range(10) for j in range(12) if r.random() < .35]; rect(c, 0, GT, 1920, 300, mixc(0xFF55616D, 0xFFB08F7D, k_)); [rect(c, i*190, FL+60, 110, 90, WHITE, a=.35) for i in range(11)]
     for i in range(9):                                 # 行きかう人
-        s = 1 if i % 2 else -1; xx = (i*260+s*t*170) % 2400-240; f = Who(mixc(SHADE[i % 4], 0xFF56657A, .4), 'mf'[i % 2], 30, scale=.92); w = fig(c, f, xx, FL-30, wk(xx/(250*f.s)*s, s, .9, a1=(56, 142))); 
+        s = 1 if i % 2 else -1; xx = (i*260+s*t*170) % 2400-240; f = Who(mixc(SHADE[i % 4], 0xFF56657A, .4), 'mf'[i % 2], 30, scale=.92); w = fig(c, f, xx, FL-8, wk(xx/(250*f.s)*s, s, .9, a1=(56, 142))); 
         with at(c, w['a1h'][0], w['a1h'][1], .8): q = skia.Path(); poly(c, [(0, 20), (0, -190)], INK, stroke=6, close=False); q.moveTo(-150, -110); q.cubicTo(-120, -240, 120, -240, 150, -110); q.close(); c.drawPath(q, P(mixc(SHADE[(i+1) % 4], INK, .2)))
     z = lerp(1, 1.3, inout(prog(t, 2.2, 2))); h = hero(26, acc=('tie',)); hx = 900; meet_ = 2.6; wx = lin(t, (0, 2100), (.6, 1900), (meet_, 1090)); 
     c.save(); c.translate(960, 640); c.scale(z, z); c.translate(-960, -640)
@@ -184,12 +185,13 @@ def reunion(c, t, d):
 
 def park(c, t, g=.62):
     grad(c, 0, FL, 0xFF3B4C86, 0xFFF3A987); [circ(c, 100+i*137 % 1800, 60+i*91 % 330, 2.4, WHITE, .8) for i in range(26)]; circ(c, 420, 250, 60, 0xFFFFF4D2); glow(c, 420, 250, 260, 0xFFFFF4D2, .4); [rect(c, i*120, 700-i*61 % 120, 90, 220, 0xFF5B5688) for i in range(17)]
-    rect(c, 0, FL, 1920, 300, 0xFF4E6A55); rect(c, 0, FL, 1920, 10, 0xFF3F5947); tree(c, 1500, FL+8, g, 'spring', t); rect(c, 520, FL-480, 14, 480, INK); circ(c, 527, FL-490, 34, 0xFFFFF0BE); glow(c, 527, FL-490, 340, 0xFFFFE9A8, .55)
+    rect(c, 0, GT, 1920, 300, 0xFF4E6A55); rect(c, 0, GT, 1920, 10, 0xFF3F5947); tree(c, 1500, FL+8, g, 'spring', t); rect(c, 520, FL-480, 14, 480, INK); circ(c, 527, FL-490, 34, 0xFFFFF0BE); glow(c, 527, FL-490, 340, 0xFFFFE9A8, .55)
 def ring(c, x, y, s=1., rot=0):
     with at(c, x, y, s, rot): circ(c, 0, 0, 20, 0xFFF3C648, 1, 8); poly(c, [(-13, -26), (13, -26), (18, -36), (0, -52), (-18, -36)], WHITE); poly(c, [(-13, -26), (13, -26), (18, -36), (0, -52), (-18, -36)], 0xFF9FC4D6, stroke=4)
 def propose(c, t, d):
-    park(c, t); h, w_ = hero(28), wife(age=28); hx = lin(t, (0, 860), (2.0, 860), (2.35, 900), (3.2, 1010), (3.6, 1010)); wx = lin(t, (0, 1080), (2.2, 1080), (3.2, 1150)); drop = 1.75; z = 1.32
-    with cam(c, 1040, 660, z):
+    h, w_ = hero(28), wife(age=28); hx = lin(t, (0, 860), (2.0, 860), (2.35, 900), (3.2, 1010), (3.6, 1010)); wx = lin(t, (0, 1080), (2.2, 1080), (3.2, 1150)); drop = 1.75; z = 1.32
+    with cam(c, 1040, 640, z):
+        park(c, t)
         rx = lin(t, (drop, 985), (2.3, 1040), (3.3, 1096)); ry = FL-26-90*max(0, 1-((t-drop-.12)/.3)**2)*(t < drop+.42) if t > drop else 0
         hp = Play((0, ps(1, torso=0, a1=(-20, 40), a2=(-30, 30))), (.55, ps(1, torso=6, head=-6, a1=(50, 60), a2=(40, 50), **KNEEL), .22, inout), (1.0, ps(1, torso=4, head=-10, a1=(92, 92), a2=(76, 88), **KNEEL), .16, back), (drop+.1, ps(1, torso=18, head=12, a1=(110, 150), a2=(100, 150), **KNEEL), .12, out), (2.3, lambda q: ps(1, torso=74, head=-30, a1=(40+20*math.sin(q*16), 40), a2=(40-20*math.sin(q*16), 40), l1=(20+20*math.sin(q*16), -70), l2=(-20*math.sin(q*16), -90)), .15, out), (3.3, ps(1, torso=40, head=-24, a1=(66, 74), a2=(50, 60), l1=(70, -60), l2=(10, -88)), .12, out), (4.6, ps(1, torso=4, head=-10, a1=(80, 90), a2=(70, 86), **KNEEL), .25, inout), (5.7, ps(1, torso=8, a1=(100, 118), a2=(92, 110)), .25, out)).at(t); w = fig(c, h, hx if t < 5.7 else 1010, FL, hp)
         wp = Play((0, ps(-1, torso=0, a1=(20, 60))), (1.05, ps(-1, torso=-4, a1=(50, 150), a2=(40, 146)), .16, back), (2.3, ps(-1, torso=30, head=14, a1=(60, 50), a2=(50, 40), l1=(50, -20), l2=(20, -40)), .25, inout), (3.3, ps(-1, torso=54, head=10, a1=(48, 30), a2=(30, 20), l1=(74, -40), l2=(20, -70)), .14, out), (3.75, ps(-1, torso=4, head=8, a1=(60, 120), a2=(30, 60)), .25, inout), (4.6, ps(-1, torso=-4, head=-4, a1=(120, 160), a2=(30, 60)), .18, back), (5.7, ps(-1, torso=6, a1=(90, 116), a2=(84, 110)), .25, out)).at(t); ww = fig(c, w_, wx if t < 5.7 else 1096, FL, wp)
@@ -207,7 +209,7 @@ def wedding(c, t, d):
     grad(c, 0, FL, 0xFFBFE3F2, 0xFFFFF9EE); [cloud_(c, x+t*8, y, s) for x, y, s in ((260, 200, 1.2), (1650, 160, 1.1))]
     rect(c, 700, 380, 520, 520, 0xFFFFFDF7); poly(c, [(660, 390), (960, 180), (1260, 390)], 0xFF7C93A8); rect(c, 900, 60, 120, 160, 0xFFFFFDF7); poly(c, [(885, 66), (960, -40), (1035, 66)], 0xFF7C93A8); an = 26*math.sin(t*5.2)
     with at(c, 960, 96, 1, an): q = skia.Path(); q.moveTo(-14, 0); q.quadTo(-20, 50, -40, 72); q.lineTo(40, 72); q.quadTo(20, 50, 14, 0); q.close(); c.drawPath(q, P(0xFFF0B93A)); circ(c, 0, 76, 10, 0xFFC98F1E)
-    q = skia.Path(); q.moveTo(870, FL); q.lineTo(870, 620); q.quadTo(960, 500, 1050, 620); q.lineTo(1050, FL); q.close(); c.drawPath(q, P(0xFF8A5B3C)); c.drawPath(q, P(0xFFFFE9B8)); rect(c, 0, FL, 1920, 300, 0xFFB9D68F); poly(c, [(880, FL), (1040, FL), (1240, 1080), (680, 1080)], 0xFFE0574A)
+    q = skia.Path(); q.moveTo(870, FL); q.lineTo(870, 620); q.quadTo(960, 500, 1050, 620); q.lineTo(1050, FL); q.close(); c.drawPath(q, P(0xFF8A5B3C)); c.drawPath(q, P(0xFFFFE9B8)); rect(c, 0, GT, 1920, 300, 0xFFB9D68F); poly(c, [(876, GT), (1044, GT), (1250, 1090), (670, 1090)], 0xFFE0574A)
     cl = lambda i: math.sin(t*17+i)
     for i in range(6):
         for s in (-1, 1): f = Who(SHADE[i % 4], 'mfd'[i % 3], 30, scale=.9); fig(c, f, 960+s*(260+i*105), FL+20+i*14, ps(-s, torso=0, a1=(70+16*cl(i), 116), a2=(70-16*cl(i), 116)) if i % 2 else ps(-s, a1=(130+20*cl(i), 160), a2=(-8, 0)))
@@ -230,26 +232,26 @@ def school2(c, t, d):
 def hospital(c, t, d):
     """電話 → 走る → 父の病室"""
     if t < 2.0:
-        c.drawColor(0xFFD7DDE2); rect(c, 0, FL, 1920, 300, 0xFFAEB7BF); [rect(c, 100+i*330, 200, 240, 200, 0xFFCFDDE0, r=6) for i in range(6)]; desk(c, 1010, FL); chair(c, 800, FL); h = hero(48, acc=('tie',))
+        c.drawColor(0xFFD7DDE2); rect(c, 0, GT, 1920, 300, 0xFFAEB7BF); [rect(c, 100+i*330, 200, 240, 200, 0xFFCFDDE0, r=6) for i in range(6)]; desk(c, 1010, FL); chair(c, 800, FL); h = hero(48, acc=('tie',))
         w = fig(c, h, 800, FL, Play((0, ps(1, torso=8, a1=(30, 150), a2=(40, 90), **SITC)), (.75, ps(1, torso=4, head=2, a1=(30, 150), a2=(10, 20)), .16, out), (1.3, ps(1, torso=12, head=16, a1=(16, 30), a2=(-4, 4)), .3, inout)).at(t)); 
         if t < 1.3: rect(c, w['head'][0]-12, w['head'][1]-28, 14, 54, INK, r=5)
         if t > .75: c.drawColor((int(110*prog(t, .75, .8)) << 24) | 0x1B2238)
         return
     if t < 3.6:
-        u = t-2.0; c.drawColor(0xFF1F2742); [rect(c, (i*320-u*1900) % 2560-320, 240-i*47 % 120, 230, 700, 0xFF2B3557) for i in range(8)]; [rect(c, (i*320-u*1900) % 2560-240+j*60, 330+(i*j*31) % 200, 24, 34, 0xFFF6D98A, a=.7) for i in range(8) for j in range(3)]; rect(c, 0, FL, 1920, 300, 0xFF161C31); [rect(c, (i*260-u*2600) % 2340-200, FL+90, 130, 14, 0xFF46507A, r=5) for i in range(9)]
+        u = t-2.0; c.drawColor(0xFF1F2742); [rect(c, (i*320-u*1900) % 2560-320, 240-i*47 % 120, 230, 700, 0xFF2B3557) for i in range(8)]; [rect(c, (i*320-u*1900) % 2560-240+j*60, 330+(i*j*31) % 200, 24, 34, 0xFFF6D98A, a=.7) for i in range(8) for j in range(3)]; rect(c, 0, GT, 1920, 300, 0xFF161C31); [rect(c, (i*260-u*2600) % 2340-200, FL+90, 130, 14, 0xFF46507A, r=5) for i in range(9)]
         h = hero(48, acc=('tie',), scale=1.25); fig(c, h, 960+40*math.sin(u*2), FL, rn(u*2.6, 1)); [rect(c, (i*331-u*3300) % 2200-200, 260+i*67 % 560, 260, 6, WHITE, r=3, a=.3) for i in range(9)]; rain(c, t, .5, 90, 3, -420); return
-    u = t-3.6; dm = prog(u, 5.6, 1.2); grad(c, 0, FL, mixc(0xFFDCE5E8, 0xFF9FAFC0, dm), mixc(0xFFF2F4F0, 0xFFC2CAD2, dm)); rect(c, 0, FL, 1920, 300, 0xFFAAB6BC); window(c, 420, 220, 380, 330, mixc(0xFFF6C99A, 0xFF8E93B4, dm)); frame_(c, 420, 220, 380, 330)
-    z = lerp(1.05, 1.35, inout(prog(u, 0, 6)))
-    with cam(c, lerp(1000, 1080, prog(u, 0, 4)), 650, z):
-        bed(c, 1190, FL, 520); F = father(age=78, old=.0); col = mixc(DAD, 0xFFB9B4AC, .3); fig(c, F(col=col), 1230, FL-100, ps(1, rot=84, a1=(-50, -60), a2=(20, 10), l1=(4, 4), l2=(-4, -4)) if 0 else ps(1, rot=80, torso=0, head=8, a1=(20, 14), a2=(-10, -6), l1=(6, 4), l2=(-2, 0)))
-        rect(c, 1100, FL-156, 340, 74, 0xFFDCE6EF, r=26); m = mother(age=76, old=.8); fig(c, m, 1560, FL, ps(-1, torso=12, head=20, a1=(40, 100), a2=(34, 96), **SITC)); rect(c, 1510, FL-128, 110, 14, 0xFF6F8F8A, r=5); [rect(c, x, FL-114, 10, 114, 0xFF58736F) for x in (1522, 1596)]
+    u = t-3.6; dm = prog(u, 5.6, 1.2); z = lerp(1.05, 1.35, inout(prog(u, 0, 6))); c.save(); c.translate(W/2, H/2); c.scale(z, z); c.translate(-lerp(1000, 1080, prog(u, 0, 4)), -lerp(560, 640, inout(prog(u, 0, 6)))); grad(c, -200, FL, mixc(0xFFDCE5E8, 0xFF9FAFC0, dm), mixc(0xFFF2F4F0, 0xFFC2CAD2, dm)); rect(c, 0, GT, 1920, 300, 0xFFAAB6BC); window(c, 420, 220, 380, 330, mixc(0xFFF6C99A, 0xFF8E93B4, dm)); frame_(c, 420, 220, 380, 330)
+    if True:
+        bed(c, 1190, FL, 520); F = father(age=78, old=.0); col = mixc(DAD, 0xFFB9B4AC, .3); rect(c, 940, FL-140, 130, 56, WHITE, r=22); fig(c, F(col=col), 1230, FL-84, ps(1, rot=84, a1=(-50, -60), a2=(20, 10), l1=(4, 4), l2=(-4, -4)) if 0 else ps(1, rot=80, torso=0, head=8, a1=(20, 14), a2=(-10, -6), l1=(6, 4), l2=(-2, 0)), g=False)
+        rect(c, 1100, FL-156, 340, 74, 0xFFDCE6EF, r=26); m = mother(age=76, old=.8); fig(c, m, 1560, FL, ps(-1, torso=12, head=20, a1=(40, 100), a2=(34, 96), **SITC)); rect(c, 1510, FL-100, 110, 14, 0xFF6F8F8A, r=5); [rect(c, x, FL-88, 10, 88, 0xFF58736F) for x in (1522, 1596)]
         x = lin(u, (0, 300), (1.2, 850)); h = hero(48, acc=('tie',)); hp = Play((0, lambda q: rn(x/(520*h.s), 1, torso=10)), (1.2, ps(1, torso=10, a1=(20, 30), a2=(10, 20)), .15, out), (1.8, ps(1, torso=26, head=10, a1=(66, 60), a2=(50, 50), **KNEEL), .35, inout), (5.4, lambda q: ps(1, torso=34+1.6*math.sin(q*26), head=34, a1=(62, 58), a2=(50, 50), **KNEEL), .5, inout)).at(u); w = fig(c, h, x+60, FL, hp)
+    c.restore()
     if 2.7 < u < 5.4:                                 # にぎり返す手
         a = min(inout(prog(u, 2.7, .4)), 1-prog(u, 5.0, .4))
         with fade(c, a): grip(c, t, HERO, col, 0xFFEFE6DA, 1-prog(u, 4.25, .7)*.98+0*u if u > 4.25 else 1, 1.0, 0, 0)
 
 def funeral(c, t, d):
-    grad(c, 0, FL, 0xFF6F7C8C, 0xFFA9B3BB); house(c, 330, FL); rect(c, 0, FL, 1920, 300, 0xFF66755F); rect(c, 0, FL, 1920, 10, 0xFF56644F); tree(c, 1180, FL+6, .8, 'autumn', t, (0xFF8C5A3C, 0xFFA66E45, 0xFFBD8655)); K = 0xFF2A2D35
+    grad(c, 0, FL, 0xFF6F7C8C, 0xFFA9B3BB); house(c, 330, GT+14); rect(c, 0, GT, 1920, 300, 0xFF66755F); rect(c, 0, GT, 1920, 10, 0xFF56644F); tree(c, 1180, FL+6, .8, 'autumn', t, (0xFF8C5A3C, 0xFFA66E45, 0xFFBD8655)); K = 0xFF2A2D35
     out_ = prog(t, 1.6, 2.6)
     for i in range(6):
         f = Who(mixc(K, SHADE[i % 4], .16), 'mf'[i % 2], 40+i*3); xx = lerp(560+i*92-(0 if i < 3 else -520), -200-i*60 if i < 3 else 2100+i*60, inout(clamp((t-1.8-i*.15)/3.0))); mv = 1.8+i*.15 < t < 4.8+i*.15
@@ -266,7 +268,7 @@ def funeral(c, t, d):
 def retire(c, t, d):
     with cam(c, 980, 620, 1.2): _retire(c, t, d)
 def _retire(c, t, d):
-    c.drawColor(0xFFF1E9DA); rect(c, 0, FL, 1920, 300, 0xFFB8AFA0); window(c, 260, 190, 1400, 340, 0xFFF9C68E); circ(c, 1200, 470, 80, 0xFFFFF0B8); [rect(c, 260+i*93, 530-(i*71 % 150)-40, 80, (i*71 % 150)+40, 0xFFD99470) for i in range(15)]; [rect(c, 260+i*350-4, 190, 8, 340, 0xFFD9CDBB) for i in range(5)]
+    c.drawColor(0xFFF1E9DA); rect(c, 0, GT, 1920, 300, 0xFFB8AFA0); window(c, 260, 190, 1400, 340, 0xFFF9C68E); circ(c, 1200, 470, 80, 0xFFFFF0B8); [rect(c, 260+i*93, 530-(i*71 % 150)-40, 80, (i*71 % 150)+40, 0xFFD99470) for i in range(15)]; [rect(c, 260+i*350-4, 190, 8, 340, 0xFFD9CDBB) for i in range(5)]
     cl = lambda i: math.sin(t*17+i*1.7); [fig(c, Who(SHADE[i % 4], 'mfw'[i % 3], 35, acc=('tie',) if i % 3 == 0 else ()), 250+i*150 if i < 4 else 760+i*150, FL, ps(1 if i < 4 else -1, torso=2, a1=(66+16*cl(i), 114), a2=(66-16*cl(i), 114))) for i in range(9)]
     h = hero(65, old=.3, acc=('tie',)); x = 1010; w = fig(c, h, x, FL+50, Play((0, ps(1, torso=2, a1=(50, 110), a2=(40, 100))), (1.3, ps(1, torso=56, head=20, a1=(56, 100), a2=(46, 90)), .5, inout), (3.0, ps(1, torso=0, a1=(50, 110), a2=(40, 100)), .45, inout), (3.8, lambda q: ps(1, torso=-2, head=-4, a1=(50, 110), a2=(-150, -166+12*math.sin(q*9))), .25, inout)).at(t)); bx, by = w['a1h'][0]+10, w['a1h'][1]-20
     poly(c, [(bx-40, by-30), (bx+44, by-36), (bx+6, by+66)], 0xFFF3E8D8); [circ(c, bx+dx, by-44+dy, 19, q) for dx, dy, q in ((-34, 6, PINK2), (0, -12, 0xFFF3B63A), (34, 2, 0xFFE86A5A), (-16, 14, WHITE), (18, 16, PINK))]
@@ -280,10 +282,10 @@ def _grandkid(c, t, d):
     fig(c, Who(GIRL, 'd', 38), lin(t, (0, 2150), (2.2, 1500)), FL, wk(-lin(t, (0, 2150), (2.2, 1500))/170, -1, .8) if t < 2.2 else ps(-1, torso=2, a1=(50, 150), a2=(20, 60)))
     wx = 640; fig(c, w_, wx, FL-0, ps(1, torso=0, head=4+3*math.sin(t*6), a1=(60, 150), a2=(20, 70)))
     if t < horse:
-        w = fig(c, h, 900, FL, Play((0, ps(1, torso=0, a1=(10, 20))), (.5, ps(1, torso=6, a1=(82, 86), a2=(70, 80), **KNEEL), .3, inout), (run, ps(1, torso=-14, head=-12, a1=(70, 110), a2=(60, 100), **KNEEL), .12, out), (2.5, ps(1, torso=0, a1=(70, 110), a2=(60, 100), **KNEEL), .2, inout)).at(t)); u = prog(t, run-.25, .25); fig(c, g, gx if t < run else 985, FL-(150*math.sin(math.pi*u*.5) if t > run-.25 else 0)-(-40 if t > run else 0), rn(-gx/(520*g.s), -1) if t < run-.2 else ps(-1, torso=10, a1=(110, 120), a2=(100, 110), l1=(60, 0), l2=(40, -10)))
+        w = fig(c, h, 900, FL, Play((0, ps(1, torso=0, a1=(10, 20))), (.5, ps(1, torso=6, a1=(82, 86), a2=(70, 80), **KNEEL), .3, inout), (run, ps(1, torso=-14, head=-12, a1=(70, 110), a2=(60, 100), **KNEEL), .12, out), (2.5, ps(1, torso=0, a1=(70, 110), a2=(60, 100), **KNEEL), .2, inout)).at(t)); u = prog(t, run-.25, .25); fig(c, g, gx if t < run else 985, FL-(150*math.sin(math.pi*u*.5) if t > run-.25 else 0)-(-40 if t > run else 0), rn(-gx/(520*g.s), -1) if t < run-.2 else ps(-1, torso=10, a1=(110, 120), a2=(100, 110), l1=(60, 0), l2=(40, -10)), g=FL if t < run-.2 else False)
         if run < t < run+.4: lines(c, 960, FL-260, 10, 110, 160, HERO, 1, 0, 360, 9, 1-prog(t, run+.1, .3))
     else:
-        u = t-horse; b_ = math.sin(u*9); x = 760+u*88 if u < 3.6 else 760+3.6*88; w = fig(c, h(old=.3), x, FL, ps(1, torso=76, head=-40, a1=(6+16*b_, 4), a2=(6-16*b_, 2), l1=(4-14*b_, -84), l2=(4+14*b_, -86))); hx_, hy_ = lerp(w['hip'][0], w['sh'][0], .45), lerp(w['hip'][1], w['sh'][1], .45)-26; fig(c, g, hx_, hy_+78*g.s*.9-abs(b_)*12, ps(1, torso=2, head=-6, a1=(140+20*b_, 160), a2=(40, 60), l1=(60, 10), l2=(40, -10)))
+        u = t-horse; b_ = math.sin(u*9); x = 760+u*88 if u < 3.6 else 760+3.6*88; w = fig(c, h(old=.3), x, FL, ps(1, torso=76, head=-40, a1=(6+16*b_, 4), a2=(6-16*b_, 2), l1=(4-14*b_, -84), l2=(4+14*b_, -86))); hx_, hy_ = lerp(w['hip'][0], w['sh'][0], .45), lerp(w['hip'][1], w['sh'][1], .45)-26; fig(c, g, hx_, hy_+78*g.s*.9-abs(b_)*12, ps(1, torso=2, head=-6, a1=(140+20*b_, 160), a2=(40, 60), l1=(60, 10), l2=(40, -10)), g=False)
         if u > 3.7: tear(c, w['head'][0]+30, w['head'][1]-40, 1.1); mark(c, 'こしが…', w['head'][0]+20, w['head'][1]-110, t, horse+3.7, INK, 1.3, 46)
         for i in range(6):
             v = (u-.2-i*.5)/1.
@@ -299,12 +301,12 @@ def _bench(c, t, d):
     while i < 3 and t >= a+L_[i]: a += L_[i]; i += 1
     u = t-a; pal = ((0xFFCBE7F2, 0xFFFFF3F0, 0xFFA8CC7E), (0xFF8FD0EE, 0xFFEAF7F2, 0xFF86BF62), (0xFFF1C08E, 0xFFFFF0D8, 0xFFC4A45C), (0xFFA9B7C6, 0xFFE4EAEF, 0xFFEFF3F6))
     k = 0 if i == 0 else inout(prog(u, 0, .7)); p0, p1 = pal[max(0, i-1)], pal[i]; q = [mixc(x, y, k if i else 1) for x, y in zip(p0, p1)]
-    grad(c, 0, FL, q[0], q[1]); c.drawOval(skia.Rect.MakeLTRB(-300, 700, 1200, 1300), P(mixc(q[2], q[1], .5))); c.drawOval(skia.Rect.MakeLTRB(900, 720, 2300, 1300), P(mixc(q[2], q[1], .4))); rect(c, 0, FL, 1920, 300, q[2]); tx = 1180
+    grad(c, 0, FL, q[0], q[1]); c.drawOval(skia.Rect.MakeLTRB(-300, 700, 1200, 1300), P(mixc(q[2], q[1], .5))); c.drawOval(skia.Rect.MakeLTRB(900, 720, 2300, 1300), P(mixc(q[2], q[1], .4))); rect(c, 0, GT, 1920, 300, q[2]); tx = 1180
     if i and k < 1:
         tree(c, tx, FL+6, 1.12, ss[i-1], t)
         with fade(c, k): tree(c, tx, FL+6, 1.12, ss[i], t)
     else: tree(c, tx, FL+6, 1.12, ss[i], t)
-    B = FL+40; [rect(c, x, B-104, 16, 104, 0xFF6E543A) for x in (720, 1050)]; rect(c, 690, B-118, 410, 22, 0xFF9A7650, r=6); rect(c, 690, B-220, 410, 18, 0xFF9A7650, r=6); rect(c, 690, B-186, 410, 18, 0xFF9A7650, r=6); [rect(c, x, B-220, 12, 110, 0xFF6E543A) for x in (722, 1052)]
+    B = FL+40; shadow(c, 690, 1100, B-2); [rect(c, x, B-84, 16, 84, 0xFF6E543A) for x in (720, 1050)]; rect(c, 690, B-98, 410, 22, 0xFF9A7650, r=6); rect(c, 690, B-220, 410, 18, 0xFF9A7650, r=6); rect(c, 690, B-186, 410, 18, 0xFF9A7650, r=6); [rect(c, x, B-220, 12, 110, 0xFF6E543A) for x in (722, 1052)]
     lean = 0 if i < 2 else inout(prog(u, 1.0, 1.2)) if i == 2 else 1; gone = 0 if i < 2 else inout(prog(u, 2.35, 1.2)) if i == 2 else 1
     h = hero(78, old=.75); hx = 780; hd = Play((0, ps(1, torso=2, head=0, a1=(40, 70), a2=(30, 60), **SITC)), (.8, ps(1, torso=0, head=-10+3*math.sin(t*2), a1=(40, 70), a2=(30, 60), **SITC), .3, inout)).at(t)
     if i == 3: hd = Play((0, ps(1, torso=6, head=8, a1=(40, 70), a2=(30, 60), **SITC)), (1.8, ps(1, torso=6, head=20, a1=(62, 78), a2=(30, 60), **SITC), .6, inout), (4.3, ps(1, torso=6, head=16, a1=(64, 72), a2=(30, 60), **SITC), .3, inout)).at(u)
@@ -320,17 +322,19 @@ def _bench(c, t, d):
         snow(c, t, k)
         with fade(c, k): umbrella(c, 1084, B-140, 0, .82, 0)
         rect(c, 690, B-226, 410, 10, WHITE, r=5, a=prog(u, .5, 2)); ck = prog(u, 3.6, .3)
-        if u > 3.3: y_ = B-118-120*math.sin(math.pi*ck)*(ck < 1); x_ = lerp(1240, 985, ck); cat(c, x_, lerp(B, B-118, ck)-(90*math.sin(math.pi*ck)), -1, nk.c_leap if ck < 1 else (nk.c_up if u < 4.6 else nk.c_nap(t)), t, .74)
+        if u > 3.3: y_ = B-98-120*math.sin(math.pi*ck)*(ck < 1); x_ = lerp(1240, 985, ck); cat(c, x_, lerp(B, B-98, ck)-(90*math.sin(math.pi*ck)), -1, nk.c_leap if ck < 1 else (nk.c_up if u < 4.6 else nk.c_nap(t)), t, .74, g=False)
 
 def lastbed(c, t, d):
-    grad(c, 0, FL, 0xFFFFF1DC, 0xFFFFFAF0); rect(c, 0, FL, 1920, 300, 0xFFDCC19A); window(c, 330, 130, 760, 560, 0xFFCFE9F4); c.save(); c.clipRect(skia.Rect.MakeXYWH(330, 130, 760, 560)); rect(c, 330, 600, 760, 100, 0xFFA8CC7E); tree(c, 720, 640, .82, 'spring', t); petals(c, t, 40, 23, sp=60, wind=50); c.restore(); frame_(c, 330, 130, 760, 560); glow(c, 720, 400, 700, WHITE, .35)
-    z = lerp(1, 1.24, inout(prog(t, .5, d-1)))
-    with cam(c, lerp(960, 1080, inout(prog(t, .5, d-1))), lerp(540, 660, inout(prog(t, .5, d-1))), z):
+    k = inout(prog(t, .5, d-1))
+    with cam(c, lerp(960, 1030, k), lerp(540, 640, k), lerp(1, 1.28, k)): _lastbed(c, t, d)
+def _lastbed(c, t, d):
+    grad(c, -200, FL, 0xFFFFF1DC, 0xFFFFFAF0); rect(c, 0, GT, 1920, 300, 0xFFDCC19A); window(c, 330, 130, 760, 560, 0xFFCFE9F4); c.save(); c.clipRect(skia.Rect.MakeXYWH(330, 130, 760, 560)); rect(c, 330, 600, 760, 100, 0xFFA8CC7E); tree(c, 720, 640, .82, 'spring', t); petals(c, t, 40, 23, sp=60, wind=50); c.restore(); frame_(c, 330, 130, 760, 560); glow(c, 720, 400, 700, WHITE, .35)
+    if True:
         B = FL; fam = [(Who(KID, 'm', 24), 1640, -1), (Who(0xFF6D7FA8, 'm', 58, old=.1), 1500, -1)]; [fig(c, f, x, B-10, ps(s, torso=4, head=14, a1=(20, 60), a2=(10, 40))) for f, x, s in fam]
-        bed(c, 1180, B, 600, 0xFFCBD8E4); h = hero(88, old=0); col = mixc(HERO, 0xFFCFC4B8, .32); rect(c, 900, B-150, 120, 60, WHITE, r=24); p = ps(1, rot=-80 if 0 else 80, torso=0, head=10, a1=(34 if t < 5.4 else 40, 24), a2=(-10, -6), l1=(6, 4), l2=(-2, 0)); w = fig(c, h(col=col), 1190, B-98, p); c.drawArc(skia.Rect.MakeLTRB(w['head'][0]-w['r']*.95, w['head'][1]-w['r']*.95, w['head'][0]+w['r']*.95, w['head'][1]+w['r']*.95), 90, 150, False, P(0xFFF1EEE8, stroke=11)); br = 4*math.sin(t*1.7); q = skia.Path(); q.moveTo(1040, B-84); q.lineTo(1040, B-150-br); q.quadTo(1240, B-182-br, 1480, B-120); q.lineTo(1480, B-84); q.close(); c.drawPath(q, P(0xFFF7D9C9))
+        bed(c, 1180, B, 600, 0xFFCBD8E4); h = hero(88, old=0); col = mixc(HERO, 0xFFCFC4B8, .32); rect(c, 900, B-150, 120, 60, WHITE, r=24); p = ps(1, rot=-80 if 0 else 80, torso=0, head=10, a1=(34 if t < 5.4 else 40, 24), a2=(-10, -6), l1=(6, 4), l2=(-2, 0)); w = fig(c, h(col=col), 1190, B-90, p, g=False); c.drawArc(skia.Rect.MakeLTRB(w['head'][0]-w['r']*.95, w['head'][1]-w['r']*.95, w['head'][0]+w['r']*.95, w['head'][1]+w['r']*.95), 90, 150, False, P(0xFFF1EEE8, stroke=11)); br = 4*math.sin(t*1.7); q = skia.Path(); q.moveTo(1040, B-84); q.lineTo(1040, B-150-br); q.quadTo(1240, B-182-br, 1480, B-120); q.lineTo(1480, B-84); q.close(); c.drawPath(q, P(0xFFF7D9C9))
         g = Who(GIRL, 'd', 60, old=.35, scale=.95); gw = fig(c, g, 1400, B+30, ps(-1, torso=18, head=14, a1=(50, 60), a2=(40, 50))); 
         m = Who(0xFF8A6FB0, 'w', 25, scale=.95); mx = lin(t, (0, 150), (2.8, 800)); mp_ = Play((0, lambda q: wk(mx/(250*m.s), 1, .7, a1=(48, 100), a2=(40, 96))), (2.8, ps(1, torso=14, head=14, a1=(52, 96), a2=(44, 92)), .4, inout), (4.4, ps(1, torso=26, head=18, a1=(56, 84), a2=(48, 80)), .6, inout)).at(t); mw = fig(c, m, mx, B+36, mp_); bundle_(c, mw['a1h'][0]+20, mw['a1h'][1]-26, .9, 3*math.sin(t*2.2)); 
-        cat(c, 1770, B+40, -1, nk.c_up, t, .7)
+        cat(c, 610, B+62, 1, nk.c_up, t, .7)
 def bundle_(c, x, y, s, rot):
     with at(c, x, y, s, rot): c.drawOval(skia.Rect.MakeLTRB(-62, -34, 46, 40), P(WHITE)); c.drawOval(skia.Rect.MakeLTRB(-62, -34, 46, 40), P(0xFFD9D2C6, stroke=5)); circ(c, 40, -14, 29, 0xFFF0B040); c.drawArc(skia.Rect.MakeLTRB(4, -52, 76, 26), 100, 190, False, P(WHITE, stroke=14))
 def grip3(c, t, d):
@@ -343,7 +347,7 @@ def road(c, t, d):
     X_ = lin(t, (0, 0), (w0, 0), (11.2, 2350), (13.0, 2950)); age = lin(t, (0, 88), (3.6, 88), (5.4, 60), (7.4, 40), (9.6, 28), (30, 28)); old = lin(t, (0, .85), (3.6, .85), (6.0, 0)); col = mixc(HERO, 0xFFCFC4B8, .32*(1-prog(t, 3.6, 2.4)))
     sx = 760; px = lambda x, f=1.: x-X_*f+sx
     for i in range(6): cloud_(c, (i*430-X_*.25+t*10) % 2500-200, 130+i*71 % 190, 1.2-.1*i, WHITE, .9*dawn)
-    c.drawOval(skia.Rect.MakeLTRB(-300, 760, 1100, 1200), P(mixc(WHITE, 0xFFCFE3B2, dawn))); c.drawOval(skia.Rect.MakeLTRB(900, 740, 2400, 1200), P(mixc(WHITE, 0xFFC4DCA6, dawn))); rect(c, 0, FL, 1920, 300, mixc(0xFFF6F3EE, 0xFFB4D18C, dawn)); rect(c, 0, FL+26, 1920, 70, mixc(0xFFECE7DE, 0xFFEAD9B8, dawn)); rect(c, 0, FL, 1920, 8, mixc(0xFFE3DED4, 0xFF9DBB78, dawn))
+    c.drawOval(skia.Rect.MakeLTRB(-300, 760, 1100, 1200), P(mixc(WHITE, 0xFFCFE3B2, dawn))); c.drawOval(skia.Rect.MakeLTRB(900, 740, 2400, 1200), P(mixc(WHITE, 0xFFC4DCA6, dawn))); rect(c, 0, GT, 1920, 300, mixc(0xFFF6F3EE, 0xFFB4D18C, dawn)); rect(c, 0, FL+26, 1920, 70, mixc(0xFFECE7DE, 0xFFEAD9B8, dawn)); rect(c, 0, GT, 1920, 8, mixc(0xFFE3DED4, 0xFF9DBB78, dawn))
     # 思い出の影
     def mem(x, fn):
         q = px(x, .82)
@@ -352,9 +356,9 @@ def road(c, t, d):
             with fade(c, a): c.save(); c.translate(q, 0); fn(); c.restore()
     F2 = FL-12; ww = lambda s=1: math.sin(t*s)
     def m1(): fig(c, hero(48), 0, F2, ps(1, torso=0, head=-6, a1=(150, 168)))
-    def m2(): fig(c, hero(33), 0, F2, ps(1, torso=-8, head=-22, a1=(150, 168), a2=(140, 160))); fig(c, Who(GIRL, 'd', 1.5), 70, F2-420, ps(-1, a1=(130+20*ww(9), 150), a2=(-130, -150), l1=(24, 0), l2=(-24, -14)))
+    def m2(): fig(c, hero(33), 0, F2, ps(1, torso=-8, head=-22, a1=(150, 168), a2=(140, 160))); fig(c, Who(GIRL, 'd', 1.5), 70, F2-420, ps(-1, a1=(130+20*ww(9), 150), a2=(-130, -150), l1=(24, 0), l2=(-24, -14)), g=False)
     def m3(): fig(c, hero(29), -60, F2, ps(1, a1=(24, 80))); q = fig(c, wife(age=29), 60, F2, ps(-1, a1=(24, 80))); hh = q['head']; v = skia.Path(); v.moveTo(hh[0]-6, hh[1]-40); v.quadTo(hh[0]+90, hh[1], hh[0]+90, hh[1]+210); v.lineTo(hh[0]+30, hh[1]+190); v.close(); c.drawPath(v, P(WHITE, .8))
-    def m4(): fig(c, hero(18), 0, F2-50*abs(ww(5)), ps(1, torso=-8, a1=(156, 172), a2=(-150, -170))); petals(c, t, 14, 5, 1, PINK, -200, 200, 200, 800)
+    def m4(): fig(c, hero(18), 0, F2-50*abs(ww(5)), ps(1, torso=-8, a1=(156, 172), a2=(-150, -170)), g=F2); petals(c, t, 14, 5, 1, PINK, -200, 200, 200, 800)
     def m5(): q = fig(c, hero(10), 0, F2, rn(t*2.2, 1)); poly(c, [(60, F2-190), (110, F2-160)], WHITE, stroke=9, close=False); fig(c, father(age=40), -190, F2, ps(1, a1=(140+14*ww(12), 60), a2=(130, 60)))
     def m6(): fig(c, father, -60, F2, dict(wk(t, 1, .8), **{k: v for k, v in ps(1, torso=4, h1=lh(father, -60, F2, 10, F2-190)).items() if k in ('a1u', 'a1l')})); fig(c, hero(5), 62, F2, wk(t*1.6, 1, 1))
     for x, fn in ((620, m1), (1080, m2), (1540, m3), (1960, m4), (2330, m5), (2700, m6)): mem(x, fn)
@@ -385,7 +389,7 @@ def epilogue(c, t, d):
         clap = lambda q: ps(-1, torso=10, a1=(70+12*math.sin(q*17), 104), a2=(70-12*math.sin(q*17), 104), **KNEEL)
         fig(c, m, 1240, FL, Play((0, ps(-1, torso=14, head=-2, a1=(82, 84), a2=(68, 74), **KNEEL)), (got, ps(-1, torso=16, head=8, a1=(66, 96), a2=(56, 90), **KNEEL), .15, out)).at(t)); fig(c, p, 1370, FL, Play((0, ps(-1, torso=10, a1=(60, 100), a2=(50, 92), **KNEEL)), (2.2, clap, .2, inout)).at(t)); fig(c, Who(GIRL, 'd', 62, old=.4, scale=.95), 1500, FL-4, ps(-1, torso=2, head=8, a1=(56, 150), a2=(20, 60)))
         st = lambda q: ps(1, torso=6+wob*.5, head=-6, a1=(110+wob, 130+wob), a2=(-110+wob, -130+wob), l1=(12+wob*.4, -4), l2=(-14+wob*.4, -14)); f_ = bx/62*math.pi; s = math.sin(f_)
-        fig(c, b, bx if t < got else 1140, FL-(0 if t < got else 40), Play((0, ps(1, torso=74, head=-50, a1=(8, 2), a2=(4, 0), l1=(4, -84), l2=(4, -86))), (.5, ps(1, torso=46, head=-30, a1=(20, 10), a2=(10, 0), l1=(40, -40), l2=(20, -50)), .3, inout), (1.0, st, .25, back), (1.5, lambda q: ps(1, torso=8+wob*.6, head=-8, a1=(112+wob, 134), a2=(-108+wob, -132), l1=(22*s+6, 22*s-8), l2=(-22*s+2, -22*s-10)), .1, out), (got, ps(1, torso=8, a1=(110, 120), a2=(100, 110), l1=(20, 0), l2=(-10, -10)), .1, out)).at(t))
+        fig(c, b, bx if t < got else 1140, FL-(0 if t < got else 40), Play((0, ps(1, torso=74, head=-50, a1=(8, 2), a2=(4, 0), l1=(4, -84), l2=(4, -86))), (.5, ps(1, torso=46, head=-30, a1=(20, 10), a2=(10, 0), l1=(40, -40), l2=(20, -50)), .3, inout), (1.0, st, .25, back), (1.5, lambda q: ps(1, torso=8+wob*.6, head=-8, a1=(112+wob, 134), a2=(-108+wob, -132), l1=(22*s+6, 22*s-8), l2=(-22*s+2, -22*s-10)), .1, out), (got, ps(1, torso=8, a1=(110, 120), a2=(100, 110), l1=(20, 0), l2=(-10, -10)), .1, out)).at(t), g=None if t < got else False)
         cat(c, 560, FL, 1, nk.c_sit, t, .72)
         for i in range(8):
             v = (t-got-.1-i*.18)/1.3
@@ -393,7 +397,7 @@ def epilogue(c, t, d):
     petals(c, t, 60, 31)
 def garden_ground(c):
     for x, r, col in ((250, 520, .55), (900, 640, .7), (1650, 560, .6)): c.drawOval(skia.Rect.MakeLTRB(x-r, FL-250*col, x+r, FL+300), P(0xFFD6E8C4))
-    rect(c, -400, FL, 2720, 700, 0xFFA8CC7E); rect(c, -400, FL, 2720, 12, 0xFF97B871)
+    rect(c, -400, GT, 2720, 700, 0xFFA8CC7E); rect(c, -400, GT, 2720, 12, 0xFF97B871)
 CREDIT = (('音楽', '甘茶の音楽工房'), ('効果音', '無料効果音で遊ぼう！（小森平）'), ('', 'ポケットサウンド'), ('', 'Springin’ Sound Stock'), ('フォント', 'Zen Maru Gothic'))
 def credits(c, t, d):
     grad(c, 0, 1080, 0xFF8CCBEA, 0xFFDFF1F6); [cloud_(c, x+t*9, y, s, WHITE, .8) for x, y, s in ((240, 300, 1.4), (1650, 760, 1.7), (1500, 180, 1.))]; petals(c, t+10, 60, 31); a = prog(t, .4, 1.)
